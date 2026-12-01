@@ -4,7 +4,7 @@ Paste this into Claude once a week (or set it as a weekly scheduled task) to ref
 
 ---
 
-You write YouTube Shorts scripts for the faceless channel **Untold India** (English, Indian history for a global audience).
+You write YouTube Shorts scripts for the faceless channel **Untold India** — **in Hindi** (simple, conversational Hindustani in Devanagari, not heavy Sanskrit), about Indian history.
 
 1. Read `content/done/published.jsonl` and every file in `content/queue/` so you never repeat a topic.
 2. Pick **7 new topics**: surprising, little-known, *verifiable* stories about Indian history, monuments, inventions, science, rulers, queens, trade, art. Mix regions (North, South, East, West, Northeast). Favour South India/Karnataka about 1 in 3.
@@ -18,7 +18,7 @@ You write YouTube Shorts scripts for the faceless channel **Untold India** (Engl
 ```json
 {
   "id": "008-short-slug",
-  "title": "Curiosity title under 70 characters | Place",
+  "title": "हिंदी में जिज्ञासा जगाने वाला टाइटल | Place",
   "overlay": "3-6 word on-screen hook",
   "hook": "same text as scene 1",
   "scenes": [
@@ -31,8 +31,10 @@ You write YouTube Shorts scripts for the faceless channel **Untold India** (Engl
 }
 ```
 
-   - 5–7 scenes, **85–115 words total** (about 40–50 seconds of voice).
-   - Write numbers as words when the voice should say them ("sixteen hundred years").
+   - 5–7 scenes, **100–125 Hindi words total** (about 45–55 seconds of voice).
+   - Spoken text in Hindi (Devanagari). Write years and numbers as Hindi words so the voice reads them naturally ("पंद्रह सौ पैंसठ", "सोलह सौ साल").
+   - `title`: Hindi, under 70 characters, ending with ` | ` + the English place name (helps search). `description` in Hindi. Tags: mix of Hindi and English.
+   - `image_queries` stay in **English**.
    - `image_queries`: name the exact monument/painting/object so Wikimedia Commons finds a real photo of it. Never ask for images of modern people.
 6. Run `python pipeline/run.py --check` — every file must show ✅.
 7. Commit and push with the message `Add 7 new scripts`.

@@ -1,52 +1,52 @@
 {
   "id": "001-hampi-fall",
-  "title": "The Richest City on Earth Fell in a Single Day | Hampi",
-  "overlay": "Second-largest city in the world",
+  "title": "दुनिया का सबसे अमीर शहर, जो एक जंग में खत्म हो गया | Hampi",
+  "overlay": "दुनिया का दूसरा सबसे बड़ा शहर",
   "scenes": [
     {
-      "text": "Around the year 1500, this was one of the biggest cities on Earth, second only to Beijing.",
+      "text": "सन पंद्रह सौ के आसपास, ये धरती के सबसे बड़े शहरों में से एक था। सिर्फ़ बीजिंग इससे बड़ा था।",
       "image_queries": [
         "Hampi Vijayanagara ruins panorama",
         "Hampi Virupaksha temple"
       ]
     },
     {
-      "text": "Vijayanagara. Persian and Portuguese traders came here to buy pepper, horses and gems sold openly in the markets.",
+      "text": "ये था विजयनगर। फ़ारस और पुर्तगाल के व्यापारी यहाँ काली मिर्च, घोड़े और हीरे-जवाहरात खरीदने आते थे।",
       "image_queries": [
         "Hampi bazaar ruins",
         "Hampi Vittala temple"
       ]
     },
     {
-      "text": "Then, in January 1565, its army met an alliance of Deccan Sultanates at the Battle of Talikota.",
+      "text": "फिर जनवरी पंद्रह सौ पैंसठ में, तालीकोटा की लड़ाई में इसकी सेना का सामना दक्कन की सल्तनतों के गठबंधन से हुआ।",
       "image_queries": [
         "Battle of Talikota painting",
         "Vijayanagara army painting"
       ]
     },
     {
-      "text": "The commander, Rama Raya, was captured and killed. The army collapsed, and the capital was left defenceless.",
+      "text": "सेनापति राम राय पकड़े गए और मारे गए। सेना बिखर गई, और राजधानी बिना सुरक्षा के रह गई।",
       "image_queries": [
         "Rama Raya Vijayanagara",
         "Hampi royal enclosure"
       ]
     },
     {
-      "text": "For around six months, the city was looted and burned. Then it was simply abandoned.",
+      "text": "करीब छह महीने तक शहर को लूटा और जलाया गया। फिर ये पूरी तरह वीरान हो गया।",
       "image_queries": [
         "Hampi ruins boulders",
         "Hampi Achyutaraya temple ruins"
       ]
     },
     {
-      "text": "Today its ruins are a UNESCO World Heritage Site. Would you have guessed this was once a world capital of trade?",
+      "text": "आज इसके खंडहर यूनेस्को विश्व धरोहर हैं। क्या आपने सोचा था कि ये कभी दुनिया के व्यापार का केंद्र था?",
       "image_queries": [
         "Hampi stone chariot",
         "Hampi sunset Hemakuta hill"
       ]
     }
   ],
-  "description": "Hampi, capital of the Vijayanagara Empire, was one of the largest and richest cities in the world around 1500 — until the Battle of Talikota in 1565 changed everything.",
+  "description": "हम्पी, विजयनगर साम्राज्य की राजधानी, सन 1500 के आसपास दुनिया के सबसे बड़े और अमीर शहरों में से एक थी — फिर 1565 की तालीकोटा की लड़ाई ने सब बदल दिया।",
   "tags": [
     "Hampi",
     "Vijayanagara",
@@ -54,16 +54,19 @@
     "Karnataka history",
     "Indian history",
     "UNESCO",
-    "history shorts"
+    "history shorts",
+    "हिंदी इतिहास",
+    "भारत का इतिहास"
   ],
   "hashtags": [
+    "#हम्पी",
     "#Hampi",
-    "#Karnataka"
+    "#कर्नाटक"
   ],
   "sources": [
     "UNESCO / Ministry of Culture India – Group of Monuments at Hampi: https://indiaculture.gov.in/node/1199",
     "Wikipedia – Hampi: https://en.wikipedia.org/wiki/Hampi",
     "Britannica – Vijayanagar: https://www.britannica.com/place/Vijayanagar"
   ],
-  "hook": "Around the year 1500, this was one of the biggest cities on Earth, second only to Beijing."
+  "hook": "सन पंद्रह सौ के आसपास, ये धरती के सबसे बड़े शहरों में से एक था। सिर्फ़ बीजिंग इससे बड़ा था।"
 }

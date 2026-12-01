@@ -63,7 +63,7 @@ def _fallback_words(text, start, dur):
     return out
 
 
-def build_captions(timed_words, overlay, total, path):
+def build_captions(timed_words, overlay, total, path, font="DejaVu Sans"):
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -72,8 +72,8 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,DejaVu Sans,82,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,3,2,70,70,600,1
-Style: Top,DejaVu Sans,60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,3,18,0,8,80,80,230,1
+Style: Cap,{font},82,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,3,2,70,70,600,1
+Style: Top,{font},60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,3,18,0,8,80,80,230,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -86,7 +86,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     chunks, cur = [], []
     for w in timed_words:
         cur.append(w)
-        if len(cur) == 3 or re.search(r"[.,!?;:]$", w["word"]):
+        if len(cur) == 3 or re.search(r"[.,!?;:।]$", w["word"]):
             chunks.append(cur)
             cur = []
     if cur:
@@ -137,13 +137,17 @@ def render(script, scene_audio, images, music, cfg, workdir, final_path):
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(workdir / "a.txt"),
          "-c", "copy", str(workdir / "narration.wav")])
 
-    build_captions(timed, script.get("overlay", ""), t, workdir / "subs.ass")
+    build_captions(timed, script.get("overlay", ""), t, workdir / "subs.ass",
+                   cfg.get("caption_font", "DejaVu Sans"))
 
     cmd = ["ffmpeg", "-y", "-i", "scenes.mp4", "-i", "narration.wav"]
+    if music is None and cfg.get("auto_music", True):
+        from music import make_ambient
+        music = make_ambient(t, script["id"], workdir / "pad.mp3")
     if music:
         cmd += ["-stream_loop", "-1", "-i", str(Path(music).resolve())]
         fc = (f"[0:v]ass=subs.ass[v];"
-              f"[2:a]volume={cfg['music_volume']},afade=t=out:st={max(0, t - 1.5):.2f}:d=1.5[m];"
+              f"[2:a]loudnorm=I=-20:TP=-2,volume={cfg['music_volume']},afade=t=out:st={max(0, t - 1.5):.2f}:d=1.5[m];"
               f"[1:a][m]amix=inputs=2:duration=first:normalize=0[a]")
     else:
         fc = "[0:v]ass=subs.ass[v];[1:a]anull[a]"

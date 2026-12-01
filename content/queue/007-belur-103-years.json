@@ -1,52 +1,52 @@
 {
   "id": "007-belur-103-years",
-  "title": "This Temple Took 103 Years and 3 Generations to Build | Belur",
-  "overlay": "103 years to finish",
+  "title": "ये मंदिर बनने में लगे 103 साल और तीन पीढ़ियाँ | Belur",
+  "overlay": "बनने में लगे 103 साल",
   "scenes": [
     {
-      "text": "Imagine starting a project that only your grandchildren will see finished.",
+      "text": "सोचिए, आप एक ऐसा काम शुरू करें जिसे पूरा होते सिर्फ़ आपके पोते-पोतियाँ देख पाएँ।",
       "image_queries": [
         "Chennakeshava temple Belur",
         "Belur temple Karnataka"
       ]
     },
     {
-      "text": "In 1117, the Hoysala king Vishnuvardhana commissioned the Chennakeshava temple at Belur, in Karnataka.",
+      "text": "सन ग्यारह सौ सत्रह में होयसल राजा विष्णुवर्धन ने कर्नाटक के बेलूर में चेन्नकेशव मंदिर बनवाना शुरू किया।",
       "image_queries": [
         "Belur Chennakeshava temple facade",
         "Hoysala architecture Belur"
       ]
     },
     {
-      "text": "Tradition says the complex took about one hundred and three years, across three generations, to complete.",
+      "text": "परंपरा के अनुसार इस परिसर को पूरा होने में करीब एक सौ तीन साल और तीन पीढ़ियाँ लगीं।",
       "image_queries": [
         "Belur temple complex",
         "Belur Chennakeshava gopura"
       ]
     },
     {
-      "text": "It's made of soapstone, soft when cut, so carvers could add jewellery, hair and fingernails in fine detail.",
+      "text": "ये सोपस्टोन से बना है, जो काटते समय नरम होता है, इसलिए कारीगर गहने, बाल और नाखून तक बारीकी से तराश पाए।",
       "image_queries": [
         "Belur madanika sculpture",
         "Belur temple bracket figure"
       ]
     },
     {
-      "text": "Look closely at the dancers on the brackets. Each one has a different pose and expression.",
+      "text": "खंभों पर बनी नर्तकियों को ध्यान से देखिए। हर एक की मुद्रा और भाव अलग है।",
       "image_queries": [
         "Darpana Sundari Belur",
         "Belur temple madanakai"
       ]
     },
     {
-      "text": "In 2023, the Hoysala temples became a UNESCO World Heritage Site. Have you visited Belur?",
+      "text": "दो हज़ार तेईस में होयसल मंदिर यूनेस्को विश्व धरोहर बने। क्या आप बेलूर गए हैं?",
       "image_queries": [
         "Belur temple Karnataka pillars",
         "Halebidu Hoysaleswara temple"
       ]
     }
   ],
-  "description": "The Chennakeshava temple at Belur, Karnataka, commissioned in 1117 by Hoysala king Vishnuvardhana, took about 103 years and three generations to complete.",
+  "description": "कर्नाटक के बेलूर का चेन्नकेशव मंदिर, जिसे होयसल राजा विष्णुवर्धन ने 1117 में शुरू करवाया, पूरा होने में करीब 103 साल और तीन पीढ़ियाँ लगीं।",
   "tags": [
     "Belur",
     "Chennakeshava temple",
@@ -54,17 +54,19 @@
     "Karnataka history",
     "UNESCO",
     "Indian architecture",
-    "history shorts"
+    "history shorts",
+    "हिंदी इतिहास",
+    "भारत का इतिहास"
   ],
   "hashtags": [
-    "#Belur",
-    "#Hoysala",
-    "#Karnataka"
+    "#बेलूर",
+    "#होयसल",
+    "#कर्नाटक"
   ],
   "sources": [
     "Wikipedia – Chennakeshava Temple, Belur: https://en.wikipedia.org/wiki/Chennakeshava_Temple,_Belur",
     "Karnataka Tourism – Chennakeshava Temple: https://karnatakatourism.org/en/attractions/chennakeshava-temple",
     "UNESCO – Sacred Ensembles of the Hoysalas: https://whc.unesco.org/en/list/1670"
   ],
-  "hook": "Imagine starting a project that only your grandchildren will see finished."
+  "hook": "सोचिए, आप एक ऐसा काम शुरू करें जिसे पूरा होते सिर्फ़ आपके पोते-पोतियाँ देख पाएँ।"
 }

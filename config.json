@@ -2,24 +2,26 @@
   "channel_name": "Untold India",
   "contact_email": "alvaxpress-bot@users.noreply.github.com",
   "repo_url": "https://github.com/AlvaXpress/untold-india-shorts",
-  "voice": "en-US-AndrewNeural",
-  "voice_rate": "+4%",
-  "voice_pitch": "-2Hz",
+  "voice": "hi-IN-MadhurNeural",
+  "voice_rate": "+8%",
+  "voice_pitch": "+0Hz",
+  "caption_font": "Noto Sans Devanagari",
   "privacy_status": "private",
   "made_for_kids": false,
   "contains_synthetic_media": true,
   "category_id": "27",
-  "default_language": "en",
+  "default_language": "hi",
   "max_uploads_per_run": 1,
   "min_words": 70,
-  "max_words": 150,
-  "max_seconds": 58,
-  "music_volume": 0.1,
+  "max_words": 175,
+  "max_seconds": 70,
+  "auto_music": true,
+  "music_volume": 0.3,
   "allow_cc_by_sa_images": true,
   "base_hashtags": [
     "#Shorts",
+    "#इतिहास",
     "#IndianHistory",
-    "#UntoldIndia",
     "#History"
   ],
   "blocked_words": [
@@ -36,6 +38,12 @@
     "rahul gandhi",
     "riot",
     "pogrom",
-    "conversion"
+    "conversion",
+    "जाति",
+    "दंगा",
+    "धर्मांतरण",
+    "जिहाद",
+    "हिंदू बनाम",
+    "मुस्लिम बनाम"
   ]
 }

@@ -1,52 +1,52 @@
 {
   "id": "002-iron-pillar",
-  "title": "This 1,600-Year-Old Iron Pillar Still Hasn't Rusted | Delhi",
-  "overlay": "1,600 years. Almost no rust.",
+  "title": "1600 साल पुराना लोहे का खंभा, जिसमें आज तक जंग नहीं लगी | Delhi",
+  "overlay": "1600 साल, फिर भी जंग नहीं",
   "scenes": [
     {
-      "text": "This iron pillar has stood outside in the open for about sixteen hundred years. And it has barely rusted.",
+      "text": "ये लोहे का खंभा करीब सोलह सौ साल से खुले आसमान के नीचे खड़ा है। और इसमें लगभग जंग नहीं लगी।",
       "image_queries": [
         "Iron pillar of Delhi",
         "Iron pillar Qutb complex"
       ]
     },
     {
-      "text": "It was made during the Gupta Empire, and an inscription on it is linked to the king Chandragupta the Second.",
+      "text": "इसे गुप्त साम्राज्य के समय बनाया गया था। इस पर लिखा शिलालेख राजा चंद्रगुप्त द्वितीय से जोड़ा जाता है।",
       "image_queries": [
         "Iron pillar Delhi inscription",
         "Gupta empire gold coin Chandragupta II"
       ]
     },
     {
-      "text": "It is over seven metres tall and weighs more than six tonnes, all forged by hand, without modern furnaces.",
+      "text": "ये सात मीटर से ज़्यादा ऊँचा है और इसका वज़न छह टन से ज़्यादा है। सब कुछ हाथ से गढ़ा गया।",
       "image_queries": [
         "Iron pillar of Delhi full view",
         "Qutb complex Delhi"
       ]
     },
     {
-      "text": "So why no rust? Metallurgists found the iron is rich in phosphorus.",
+      "text": "तो इसमें जंग क्यों नहीं लगती? वैज्ञानिकों ने पाया कि इस लोहे में फ़ॉस्फ़ोरस की मात्रा ज़्यादा है।",
       "image_queries": [
         "Iron pillar Delhi close up surface",
         "Iron pillar of Delhi detail"
       ]
     },
     {
-      "text": "Over time, this formed a thin protective layer on the surface that slows corrosion almost to a stop.",
+      "text": "समय के साथ इसकी सतह पर एक पतली सुरक्षा परत बन गई, जो जंग को लगभग रोक देती है।",
       "image_queries": [
         "Iron pillar of Delhi top capital",
         "Iron pillar Delhi"
       ]
     },
     {
-      "text": "Ancient Indian smiths made it, and modern scientists still study it. Did you know about this one?",
+      "text": "प्राचीन भारतीय कारीगरों ने इसे बनाया, और आज के वैज्ञानिक अब भी इस पर रिसर्च करते हैं। क्या आप ये जानते थे?",
       "image_queries": [
         "Qutb Minar complex Delhi",
         "Iron pillar Mehrauli"
       ]
     }
   ],
-  "description": "The Iron Pillar of Delhi has stood for about 1,600 years with very little rust. Here's what scientists found about why.",
+  "description": "दिल्ली का लौह स्तंभ करीब 1600 साल से खड़ा है और इसमें बहुत कम जंग लगी है। जानिए वैज्ञानिकों ने इसका क्या कारण पाया।",
   "tags": [
     "Iron Pillar of Delhi",
     "Gupta Empire",
@@ -54,17 +54,19 @@
     "metallurgy",
     "Indian history",
     "Qutb Minar",
-    "history shorts"
+    "history shorts",
+    "हिंदी इतिहास",
+    "भारत का इतिहास"
   ],
   "hashtags": [
-    "#IronPillar",
+    "#लौहस्तंभ",
     "#Delhi",
-    "#AncientIndia"
+    "#प्राचीनभारत"
   ],
   "sources": [
     "Wikipedia – Iron pillar of Delhi: https://en.wikipedia.org/wiki/Iron_pillar_of_Delhi",
     "R. Balasubramaniam, 'On the corrosion resistance of the Delhi iron pillar', Corrosion Science (2000)",
     "Archaeological Survey of India – Qutb Minar and its Monuments"
   ],
-  "hook": "This iron pillar has stood outside in the open for about sixteen hundred years. And it has barely rusted."
+  "hook": "ये लोहे का खंभा करीब सोलह सौ साल से खुले आसमान के नीचे खड़ा है। और इसमें लगभग जंग नहीं लगी।"
 }

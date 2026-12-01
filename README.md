@@ -77,7 +77,8 @@ The queue has 7 scripts, which is 1 week. Every week, open Claude and paste `CLA
 - **At most 1 upload a day.** No bulk posting.
 
 ## Settings you can change (`config.json`)
-- `voice`: e.g. `en-US-AndrewNeural` (default), `en-US-ChristopherNeural`, `en-GB-RyanNeural`, `en-IN-PrabhatNeural` (Indian English), `en-IN-NeerjaNeural` (female).
+- `voice`: `hi-IN-MadhurNeural` (Hindi male, default) or `hi-IN-SwaraNeural` (Hindi female). For English: `en-US-AndrewNeural`, `en-IN-PrabhatNeural`.
+- Background music: generated automatically for every video (copyright-free). `music_volume` sets how loud it is (0.3 = soft). Add your own YouTube Audio Library mp3s to `assets/music/` to use those instead. Set `auto_music` to false for voice only.
 - `voice_rate`: speed, e.g. `+0%` to `+10%`.
 - `max_uploads_per_run`: keep this at 1.
 - Posting time: change the `cron` line in `.github/workflows/daily-short.yml`. It's in UTC.

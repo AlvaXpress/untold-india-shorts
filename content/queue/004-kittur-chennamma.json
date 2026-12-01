@@ -1,52 +1,52 @@
 {
   "id": "004-kittur-chennamma",
-  "title": "The Queen Who Fought the British 33 Years Before 1857 | Kittur Chennamma",
-  "overlay": "She fought the British in 1824",
+  "title": "1857 से 33 साल पहले अंग्रेज़ों से लड़ने वाली रानी | Kittur Chennamma",
+  "overlay": "1824 में अंग्रेज़ों से टक्कर",
   "scenes": [
     {
-      "text": "Thirty-three years before the revolt of 1857, a queen in Karnataka took up arms against the British East India Company.",
+      "text": "अठारह सौ सत्तावन की क्रांति से तैंतीस साल पहले, कर्नाटक की एक रानी ने ईस्ट इंडिया कंपनी के खिलाफ़ हथियार उठाए।",
       "image_queries": [
         "Kittur Chennamma statue",
         "Kittur fort"
       ]
     },
     {
-      "text": "Her name was Rani Chennamma of Kittur. After her husband and son died, she adopted a boy as heir.",
+      "text": "उनका नाम था कित्तूर की रानी चेन्नम्मा। पति और बेटे की मौत के बाद, उन्होंने एक बच्चे को गोद लेकर वारिस बनाया।",
       "image_queries": [
         "Kittur Chennamma",
         "Kittur palace ruins"
       ]
     },
     {
-      "text": "The Company refused to accept him and moved to take over Kittur and its treasury.",
+      "text": "कंपनी ने उसे वारिस मानने से इनकार कर दिया और कित्तूर और उसके खज़ाने पर कब्ज़ा करना चाहा।",
       "image_queries": [
         "East India Company flag",
         "Kittur fort Belagavi"
       ]
     },
     {
-      "text": "In October 1824, her forces fought back. The British collector, Thackeray, was killed in the battle.",
+      "text": "अक्टूबर अठारह सौ चौबीस में, रानी की सेना ने जवाब दिया। लड़ाई में अंग्रेज़ कलेक्टर थैकरे मारा गया।",
       "image_queries": [
         "Kittur Chennamma painting",
         "Kittur fort walls"
       ]
     },
     {
-      "text": "A larger army returned later. She was captured, and died in Bailhongal fort in 1829.",
+      "text": "बाद में एक बड़ी सेना लौटी। रानी को बंदी बना लिया गया, और अठारह सौ उनतीस में बैलहोंगल किले में उनका निधन हुआ।",
       "image_queries": [
         "Bailhongal Chennamma samadhi",
         "Kittur Chennamma memorial"
       ]
     },
     {
-      "text": "Today her statue stands in India's Parliament complex. Had you heard her story before?",
+      "text": "आज उनकी प्रतिमा भारत के संसद परिसर में खड़ी है। क्या आपने उनकी कहानी पहले सुनी थी?",
       "image_queries": [
         "Kittur Chennamma statue Parliament",
         "Kittur Rani Chennamma statue"
       ]
     }
   ],
-  "description": "Rani Chennamma of Kittur led an armed resistance against the British East India Company in 1824 — decades before 1857.",
+  "description": "कित्तूर की रानी चेन्नम्मा ने 1824 में ईस्ट इंडिया कंपनी के खिलाफ़ सशस्त्र संघर्ष किया — 1857 से कई दशक पहले।",
   "tags": [
     "Kittur Chennamma",
     "Rani Chennamma",
@@ -54,11 +54,13 @@
     "freedom fighter",
     "East India Company",
     "Indian history",
-    "history shorts"
+    "history shorts",
+    "हिंदी इतिहास",
+    "भारत का इतिहास"
   ],
   "hashtags": [
-    "#KitturChennamma",
-    "#Karnataka",
+    "#कित्तूरचेन्नम्मा",
+    "#कर्नाटक",
     "#WomenInHistory"
   ],
   "sources": [
@@ -66,5 +68,5 @@
     "Britannica – Chennamma: https://www.britannica.com/biography/Chennamma",
     "Press Information Bureau, Govt of India – statue of Kittur Rani Chennamma in Parliament complex (2007)"
   ],
-  "hook": "Thirty-three years before the revolt of 1857, a queen in Karnataka took up arms against the British East India Company."
+  "hook": "अठारह सौ सत्तावन की क्रांति से तैंतीस साल पहले, कर्नाटक की एक रानी ने ईस्ट इंडिया कंपनी के खिलाफ़ हथियार उठाए।"
 }

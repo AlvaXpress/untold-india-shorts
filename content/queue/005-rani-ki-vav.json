@@ -1,52 +1,52 @@
 {
   "id": "005-rani-ki-vav",
-  "title": "A Queen's Secret Stepwell Was Buried in Mud for Centuries | Rani ki Vav",
-  "overlay": "Buried for centuries",
+  "title": "सदियों तक मिट्टी में दबी रही रानी की बावड़ी | Rani ki Vav",
+  "overlay": "सदियों तक मिट्टी में दबी",
   "scenes": [
     {
-      "text": "For hundreds of years, this masterpiece was hidden under mud. Nobody could see it.",
+      "text": "सैकड़ों साल तक ये अद्भुत रचना मिट्टी के नीचे दबी रही। किसी को दिखाई नहीं देती थी।",
       "image_queries": [
         "Rani ki vav Patan",
         "Rani ki Vav stepwell"
       ]
     },
     {
-      "text": "Rani ki Vav, the Queen's Stepwell, in Patan, Gujarat, was built in the eleventh century.",
+      "text": "गुजरात के पाटन में रानी की वाव, यानी रानी की बावड़ी, ग्यारहवीं सदी में बनाई गई थी।",
       "image_queries": [
         "Rani ki Vav Patan Gujarat steps",
         "Rani ki vav panorama"
       ]
     },
     {
-      "text": "It is linked to Queen Udayamati, built in memory of her husband, King Bhima the First.",
+      "text": "इसे रानी उदयमती से जोड़ा जाता है, जिन्होंने इसे अपने पति राजा भीमदेव प्रथम की याद में बनवाया।",
       "image_queries": [
         "Rani ki Vav sculptures",
         "Rani ki Vav carvings"
       ]
     },
     {
-      "text": "Floods from the Saraswati river later filled it with silt, and it slowly disappeared.",
+      "text": "बाद में सरस्वती नदी की बाढ़ ने इसे गाद से भर दिया, और ये धीरे-धीरे गायब हो गई।",
       "image_queries": [
         "Rani ki Vav levels",
         "Rani ki vav well shaft"
       ]
     },
     {
-      "text": "Archaeologists dug it out in the twentieth century and found more than five hundred main sculptures still sharp.",
+      "text": "बीसवीं सदी में पुरातत्वविदों ने इसे खोदकर निकाला, और पाँच सौ से ज़्यादा मुख्य मूर्तियाँ आज भी सुरक्षित मिलीं।",
       "image_queries": [
         "Rani ki Vav Vishnu sculpture",
         "Rani ki vav wall carvings"
       ]
     },
     {
-      "text": "It became a UNESCO site in 2014, and it's printed on India's hundred rupee note. Check your wallet!",
+      "text": "दो हज़ार चौदह में ये यूनेस्को धरोहर बनी, और ये सौ रुपये के नोट पर भी छपी है। अपना बटुआ चेक कीजिए!",
       "image_queries": [
         "Rani ki Vav",
         "Rani ki vav Patan pillars"
       ]
     }
   ],
-  "description": "Rani ki Vav in Patan, Gujarat — an 11th-century stepwell that lay buried under silt for centuries before being excavated.",
+  "description": "पाटन, गुजरात की रानी की वाव — ग्यारहवीं सदी की बावड़ी जो सदियों तक गाद में दबी रही और फिर खुदाई में मिली।",
   "tags": [
     "Rani ki Vav",
     "stepwell",
@@ -54,17 +54,19 @@
     "Gujarat",
     "UNESCO",
     "Indian history",
-    "history shorts"
+    "history shorts",
+    "हिंदी इतिहास",
+    "भारत का इतिहास"
   ],
   "hashtags": [
-    "#RaniKiVav",
-    "#Gujarat",
-    "#Stepwell"
+    "#रानीकीवाव",
+    "#गुजरात",
+    "#बावड़ी"
   ],
   "sources": [
     "UNESCO – Rani-ki-Vav (the Queen's Stepwell) at Patan, Gujarat: https://whc.unesco.org/en/list/922",
     "Wikipedia – Rani ki vav: https://en.wikipedia.org/wiki/Rani_ki_vav",
     "Reserve Bank of India – ₹100 note (Mahatma Gandhi New Series) with Rani ki Vav motif, 2018"
   ],
-  "hook": "For hundreds of years, this masterpiece was hidden under mud. Nobody could see it."
+  "hook": "सैकड़ों साल तक ये अद्भुत रचना मिट्टी के नीचे दबी रही। किसी को दिखाई नहीं देती थी।"
 }

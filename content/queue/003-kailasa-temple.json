@@ -1,52 +1,52 @@
 {
   "id": "003-kailasa-temple",
-  "title": "They Carved This Temple From the Top Down | Kailasa, Ellora",
-  "overlay": "Carved from ONE rock",
+  "title": "एक ही चट्टान को ऊपर से काटकर बना ये मंदिर | Kailasa, Ellora",
+  "overlay": "एक ही चट्टान से बना",
   "scenes": [
     {
-      "text": "This is not a building. It was carved out of one single mountain of rock.",
+      "text": "ये कोई इमारत नहीं है। इसे एक ही विशाल चट्टान को काटकर बनाया गया है।",
       "image_queries": [
         "Kailasa temple Ellora aerial",
         "Kailasa temple Ellora"
       ]
     },
     {
-      "text": "The Kailasa temple at Ellora was started in the eighth century, under the Rashtrakuta king Krishna the First.",
+      "text": "एलोरा का कैलाश मंदिर आठवीं सदी में राष्ट्रकूट राजा कृष्ण प्रथम के समय शुरू हुआ।",
       "image_queries": [
         "Ellora cave 16 Kailasa",
         "Ellora caves Maharashtra"
       ]
     },
     {
-      "text": "Workers began at the top of the cliff and cut downwards, with hammers and chisels.",
+      "text": "कारीगरों ने पहाड़ के ऊपर से काम शुरू किया और हथौड़े-छेनी से नीचे की ओर काटते गए।",
       "image_queries": [
         "Kailasa temple Ellora from above",
         "Ellora Kailasanatha trench"
       ]
     },
     {
-      "text": "Historians estimate they removed around two hundred thousand tonnes of rock. One mistake could not be undone.",
+      "text": "इतिहासकारों का अनुमान है कि करीब दो लाख टन पत्थर हटाया गया। एक भी गलती सुधारी नहीं जा सकती थी।",
       "image_queries": [
         "Kailasa temple Ellora courtyard",
         "Kailasa temple elephant sculpture"
       ]
     },
     {
-      "text": "Pillars, bridges, elephants, entire walls of stories, all left standing from the same stone.",
+      "text": "खंभे, पुल, हाथी, और पूरी दीवारों पर कहानियाँ, सब उसी एक पत्थर से तराशे गए।",
       "image_queries": [
         "Kailasa temple Ellora carvings",
         "Ellora Kailasa Ramayana panel"
       ]
     },
     {
-      "text": "No one knows exactly how long it took. How do you think they planned it without computers?",
+      "text": "कोई नहीं जानता कि इसमें ठीक कितना समय लगा। आपको क्या लगता है, बिना कंप्यूटर के इसकी योजना कैसे बनी होगी?",
       "image_queries": [
         "Kailasa temple Ellora panorama",
         "Ellora Kailasa vimana"
       ]
     }
   ],
-  "description": "The Kailasa temple (Cave 16) at Ellora was carved top-down from a single rock in the 8th century — an estimated 200,000 tonnes of stone removed by hand.",
+  "description": "एलोरा का कैलाश मंदिर (गुफा 16) आठवीं सदी में एक ही चट्टान को ऊपर से नीचे काटकर बनाया गया — करीब दो लाख टन पत्थर हाथ से हटाया गया।",
   "tags": [
     "Kailasa temple",
     "Ellora",
@@ -54,17 +54,19 @@
     "rock-cut architecture",
     "ancient India",
     "Maharashtra",
-    "history shorts"
+    "history shorts",
+    "हिंदी इतिहास",
+    "भारत का इतिहास"
   ],
   "hashtags": [
-    "#Ellora",
-    "#KailasaTemple",
-    "#AncientIndia"
+    "#एलोरा",
+    "#कैलाशमंदिर",
+    "#प्राचीनभारत"
   ],
   "sources": [
     "Wikipedia – Kailasa Temple, Ellora: https://en.wikipedia.org/wiki/Kailasa_Temple,_Ellora",
     "Indian Culture (Govt of India) – Kailasa, the majestic temple of Ellora: https://indianculture.gov.in/stories/kailasa-majestic-temple-ellora",
     "UNESCO – Ellora Caves: https://whc.unesco.org/en/list/243"
   ],
-  "hook": "This is not a building. It was carved out of one single mountain of rock."
+  "hook": "ये कोई इमारत नहीं है। इसे एक ही विशाल चट्टान को काटकर बनाया गया है।"
 }
