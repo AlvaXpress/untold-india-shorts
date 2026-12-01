@@ -5,6 +5,7 @@ Every image used is recorded with author + licence + link for the description.
 """
 import html
 import re
+import time
 from pathlib import Path
 
 import requests
@@ -43,7 +44,7 @@ def search(query, cfg, session):
         "gsrnamespace": 6, "gsrlimit": 25,
         "gsrsearch": f"{query} filetype:bitmap",
         "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime",
-        "iiurlwidth": 2000,
+        "iiurlwidth": 1280,
     }
     r = session.get(API, params=params, timeout=30)
     r.raise_for_status()
@@ -73,33 +74,53 @@ def search(query, cfg, session):
     return sorted(top, key=lambda x: x["rank"]) + results[8:]
 
 
+def _download(session, url, path):
+    """Polite download with back-off. Returns True on success."""
+    url = url.split("?")[0]  # drop tracking parameters
+    for wait in (0, 3, 8, 20):
+        if wait:
+            time.sleep(wait)
+        try:
+            r = session.get(url, timeout=60)
+        except requests.RequestException:
+            continue
+        if r.status_code == 200 and r.content:
+            path.write_bytes(r.content)
+            return True
+        if r.status_code not in (403, 429, 500, 502, 503, 504):
+            return False
+    return False
+
+
 def fetch_images(script, cfg, workdir):
     """Download one image per scene. Returns list of (path, credit)."""
     session = requests.Session()
-    session.headers["User-Agent"] = (
-        f"{cfg['channel_name'].replace(' ', '')}ShortsBot/1.0 ({cfg['contact_email']})"
-    )
+    ua = (f"{cfg['channel_name'].replace(' ', '')}ShortsBot/1.1 "
+          f"({cfg.get('repo_url', '')}; {cfg['contact_email']}) python-requests")
+    session.headers.update({"User-Agent": ua, "Api-User-Agent": ua})
     used, picked = set(), []
     workdir = Path(workdir)
     for i, scene in enumerate(script["scenes"]):
-        choice = None
+        got = None
         for q in scene["image_queries"]:
             for cand in search(q, cfg, session):
-                if cand["title"] not in used:
-                    choice = cand
+                if cand["title"] in used:
+                    continue
+                ext = ".png" if cand["url"].lower().split("?")[0].endswith(".png") else ".jpg"
+                path = workdir / f"img_{i:02d}{ext}"
+                time.sleep(1.5)  # be gentle with Wikimedia servers
+                if _download(session, cand["url"], path):
+                    got = (path, cand)
                     break
-            if choice:
+                print(f"   skipped {cand['title']} (download refused)")
+            if got:
                 break
-        if choice is None and picked:  # reuse previous image rather than fail
+        if got is None and picked:  # reuse previous image rather than fail
+            print(f"   scene {i + 1}: reusing previous image")
             picked.append(picked[-1])
             continue
-        if choice is None:
+        if got is None:
             raise RuntimeError(f"No licensed image found for scene {i + 1}: {scene['image_queries']}")
-        used.add(choice["title"])
-        ext = ".png" if choice["url"].lower().endswith(".png") else ".jpg"
-        path = workdir / f"img_{i:02d}{ext}"
-        data = session.get(choice["url"], timeout=60)
-        data.raise_for_status()
-        path.write_bytes(data.content)
-        picked.append((path, choice))
+        used.add(got[1]["title"])
+        picked.append(got)
     return picked

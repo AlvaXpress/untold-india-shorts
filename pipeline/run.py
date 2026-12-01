@@ -6,6 +6,7 @@ Usage:
   python pipeline/run.py --check      # only validate every queued script
 """
 import json
+import os
 import random
 import shutil
 import sys
@@ -85,6 +86,9 @@ def main():
         print("⚠️  Queue is empty — ask Claude to write the next batch of scripts.")
         return
     do_upload = "--no-upload" not in sys.argv
+    if do_upload and not os.environ.get("YT_REFRESH_TOKEN"):
+        print("ℹ️  No YouTube keys saved yet — making the video only (no upload).")
+        do_upload = False
     for path in queue[: cfg["max_uploads_per_run"]]:
         make_one(path, cfg, do_upload)
 
