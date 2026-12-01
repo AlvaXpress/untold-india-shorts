@@ -1,0 +1,70 @@
+name: Daily Short
+
+on:
+  schedule:
+    - cron: "37 13 * * *"   # every day 13:37 UTC = 7:07 pm India, 5:37 pm Dubai
+  workflow_dispatch:         # "Run workflow" button for a manual run
+    inputs:
+      upload:
+        description: "Upload to YouTube? (no = just make the video to check it)"
+        default: "yes"
+        type: choice
+        options: ["yes", "no"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-short
+  cancel-in-progress: false
+
+jobs:
+  make-and-post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg and fonts
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Safety check of queued scripts
+        run: python pipeline/run.py --check
+
+      - name: Make and upload the Short
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          if [ "${{ github.event.inputs.upload }}" = "no" ]; then
+            python pipeline/run.py --no-upload
+          else
+            python pipeline/run.py
+          fi
+
+      - name: Keep a copy of the video (downloadable for 7 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-video
+          path: out/*.mp4
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Mark script as published
+        if: success()
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          git add -A content
+          git diff --cached --quiet || git commit -m "Published a Short [skip ci]"
+          git push

@@ -1,0 +1,70 @@
+{
+  "id": "006-samrat-yantra",
+  "title": "A 300-Year-Old Stone Clock Accurate to 2 Seconds | Jaipur",
+  "overlay": "A clock made of stone",
+  "scenes": [
+    {
+      "text": "Three hundred years ago, an Indian king built a clock out of stone. And it's accurate to about two seconds.",
+      "image_queries": [
+        "Samrat Yantra Jaipur",
+        "Jantar Mantar Jaipur sundial"
+      ]
+    },
+    {
+      "text": "This is the Vrihat Samrat Yantra at Jantar Mantar, Jaipur, built by Maharaja Sawai Jai Singh the Second.",
+      "image_queries": [
+        "Jantar Mantar Jaipur",
+        "Sawai Jai Singh II portrait"
+      ]
+    },
+    {
+      "text": "It's a giant sundial, twenty-seven metres tall, one of the largest in the world.",
+      "image_queries": [
+        "Jantar Mantar Jaipur giant sundial",
+        "Vrihat Samrat Yantra"
+      ]
+    },
+    {
+      "text": "Its huge size is the secret. The shadow moves about one millimetre every second, so you can almost watch time pass.",
+      "image_queries": [
+        "Samrat Yantra shadow scale",
+        "Jantar Mantar Jaipur quadrant"
+      ]
+    },
+    {
+      "text": "The angle of its slope matches Jaipur's latitude, twenty-seven degrees, so it points straight at the pole star.",
+      "image_queries": [
+        "Jantar Mantar Jaipur instruments",
+        "Samrat Yantra steps"
+      ]
+    },
+    {
+      "text": "It's now a UNESCO World Heritage Site. Would you trust a stone clock over your phone?",
+      "image_queries": [
+        "Jantar Mantar Jaipur panorama",
+        "Jantar Mantar Jaipur"
+      ]
+    }
+  ],
+  "description": "The Vrihat Samrat Yantra at Jantar Mantar, Jaipur — a 27-metre stone sundial built by Sawai Jai Singh II that can tell local time to about two seconds.",
+  "tags": [
+    "Jantar Mantar",
+    "Jaipur",
+    "Samrat Yantra",
+    "sundial",
+    "Sawai Jai Singh",
+    "Indian astronomy",
+    "history shorts"
+  ],
+  "hashtags": [
+    "#JantarMantar",
+    "#Jaipur",
+    "#Astronomy"
+  ],
+  "sources": [
+    "UNESCO – The Jantar Mantar, Jaipur: https://whc.unesco.org/en/list/1338",
+    "Wikipedia – Jantar Mantar, Jaipur: https://en.wikipedia.org/wiki/Jantar_Mantar,_Jaipur",
+    "jantarmantar.org – Samrat Yantra: https://jantarmantar.org/learn/observatories/instruments/samrat/index.html"
+  ],
+  "hook": "Three hundred years ago, an Indian king built a clock out of stone. And it's accurate to about two seconds."
+}

@@ -1,0 +1,29 @@
+{
+  "channel_name": "Untold India",
+  "contact_email": "CHANGE_ME@example.com",
+
+  "voice": "en-US-AndrewNeural",
+  "voice_rate": "+4%",
+  "voice_pitch": "-2Hz",
+
+  "privacy_status": "private",
+  "made_for_kids": false,
+  "contains_synthetic_media": true,
+  "category_id": "27",
+  "default_language": "en",
+
+  "max_uploads_per_run": 1,
+  "min_words": 70,
+  "max_words": 150,
+  "max_seconds": 58,
+
+  "music_volume": 0.10,
+  "allow_cc_by_sa_images": true,
+  "base_hashtags": ["#Shorts", "#IndianHistory", "#UntoldIndia", "#History"],
+
+  "blocked_words": [
+    "hindu vs", "muslim vs", "invader religion", "jihad", "love jihad",
+    "caste", "pakistan", "bjp", "congress party", "modi", "rahul gandhi",
+    "riot", "pogrom", "conversion"
+  ]
+}
