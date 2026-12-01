@@ -6,7 +6,7 @@ on:
   workflow_dispatch:         # "Run workflow" button for a manual run
     inputs:
       upload:
-        description: "Upload to YouTube? (no = just make the video to check it)"
+        description: "Publish? (no = just make the video to check it)"
         default: "yes"
         type: choice
         options: ["yes", "no"]
@@ -59,6 +59,17 @@ jobs:
           path: out/*.mp4
           retention-days: 7
           if-no-files-found: ignore
+
+      - name: Publish video as a GitHub Release (ready to post)
+        if: success() && github.event.inputs.upload != 'no' && hashFiles('out/*.mp4') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in out/*.mp4; do
+            id=$(basename "$f" .mp4)
+            gh release create "short-$(date -u +%Y%m%d)-$id" "$f" "out/$id.txt" \
+              --title "$(head -n 1 out/$id.txt)" --notes-file "out/$id.txt"
+          done
 
       - name: Mark script as published
         if: success()

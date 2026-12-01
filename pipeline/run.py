@@ -64,10 +64,19 @@ def make_one(path, cfg, do_upload):
 
     record = {"id": script["id"], "title": script["title"], "seconds": round(seconds, 1),
               "made_at": datetime.now(timezone.utc).isoformat(), "image_credits": credits}
+
+    # Title + description ready to copy-paste into the YouTube app
+    from upload import build_description
+    (OUT / f"{script['id']}.txt").write_text(
+        script["title"] + "\n\n" + build_description(script, credits, cfg) + "\n", encoding="utf-8")
+
     if do_upload:
-        from upload import upload
-        record["youtube_id"] = upload(final, script, credits, cfg)
-        print(f"📤 Uploaded: https://youtube.com/shorts/{record['youtube_id']} ({cfg['privacy_status']})")
+        if cfg.get("youtube_api_upload"):
+            from upload import upload
+            record["youtube_id"] = upload(final, script, credits, cfg)
+            print(f"📤 Uploaded: https://youtube.com/shorts/{record['youtube_id']} ({cfg['privacy_status']})")
+        else:
+            print("📦 Ready to post: video + title/description will be published as a GitHub Release")
         DONE.mkdir(parents=True, exist_ok=True)
         shutil.move(str(path), DONE / path.name)
         log = DONE / "published.jsonl"
@@ -86,7 +95,7 @@ def main():
         print("⚠️  Queue is empty — ask Claude to write the next batch of scripts.")
         return
     do_upload = "--no-upload" not in sys.argv
-    if do_upload and not os.environ.get("YT_REFRESH_TOKEN"):
+    if do_upload and cfg.get("youtube_api_upload") and not os.environ.get("YT_REFRESH_TOKEN"):
         print("ℹ️  No YouTube keys saved yet — making the video only (no upload).")
         do_upload = False
     for path in queue[: cfg["max_uploads_per_run"]]:
