@@ -6,7 +6,7 @@
   "voice_rate": "+8%",
   "voice_pitch": "+0Hz",
   "caption_font": "Noto Sans Devanagari",
-  "youtube_api_upload": false,
+  "youtube_api_upload": true,
   "privacy_status": "private",
   "made_for_kids": false,
   "contains_synthetic_media": true,
