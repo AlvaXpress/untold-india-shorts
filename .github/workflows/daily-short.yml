@@ -2,7 +2,7 @@ name: Daily Short
 
 on:
   schedule:
-    - cron: "37 13 * * *"   # every day 13:37 UTC = 7:07 pm India, 5:37 pm Dubai
+    - cron: "23 11 * * *"   # every day 11:23 UTC = 3:23 pm Dubai, 4:53 pm India
   workflow_dispatch:         # "Run workflow" button for a manual run
     inputs:
       upload:
