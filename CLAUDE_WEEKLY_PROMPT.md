@@ -20,6 +20,7 @@ You write YouTube Shorts scripts for the faceless channel **Untold India** — *
   "id": "008-short-slug",
   "title": "हिंदी में जिज्ञासा जगाने वाला टाइटल | Place",
   "overlay": "3-6 word on-screen hook",
+  "thumb_text": "2 short Hindi lines for the thumbnail\n*yellow words in stars*",
   "hook": "same text as scene 1",
   "scenes": [
     {"text": "One or two spoken sentences.", "image_queries": ["specific Wikimedia Commons search", "backup search"]}
@@ -34,7 +35,8 @@ You write YouTube Shorts scripts for the faceless channel **Untold India** — *
    - 5–7 scenes, **100–125 Hindi words total** (about 45–55 seconds of voice).
    - Spoken text in Hindi (Devanagari). Write years and numbers as Hindi words so the voice reads them naturally ("पंद्रह सौ पैंसठ", "सोलह सौ साल").
    - `title`: Hindi, under 70 characters, ending with ` | ` + the English place name (helps search). `description` in Hindi. Tags: mix of Hindi and English.
-   - `image_queries` stay in **English**.
+   - `image_queries` stay in **English**. Scene 1's image becomes the thumbnail background, so make scene 1's query the most striking photo of the subject.
+   - `thumb_text`: max 2 lines, max ~12 characters per line, a curiosity punch (number, shock, question). Wrap 1–2 key words in *stars* for yellow.
    - `image_queries`: name the exact monument/painting/object so Wikimedia Commons finds a real photo of it. Never ask for images of modern people.
 6. Run `python pipeline/run.py --check` — every file must show ✅.
 7. Commit and push with the message `Add 7 new scripts`.

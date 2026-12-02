@@ -56,7 +56,9 @@ jobs:
         uses: actions/upload-artifact@v5
         with:
           name: short-video
-          path: out/*.mp4
+          path: |
+            out/*.mp4
+            out/*-thumbnail.jpg
           retention-days: 7
           if-no-files-found: ignore
 
@@ -67,7 +69,7 @@ jobs:
         run: |
           for f in out/*.mp4; do
             id=$(basename "$f" .mp4)
-            gh release create "short-$(date -u +%Y%m%d)-$id" "$f" "out/$id.txt" \
+            gh release create "short-$(date -u +%Y%m%d)-$id" "$f" "out/$id.txt" "out/$id-thumbnail.jpg" \
               --title "$(head -n 1 out/$id.txt)" --notes-file "out/$id.txt"
           done
 

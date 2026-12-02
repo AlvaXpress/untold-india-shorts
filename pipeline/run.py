@@ -62,6 +62,11 @@ def make_one(path, cfg, do_upload):
     credits = [c for _, c in picked]
     print(f"✅ Made {final.name} ({seconds:.1f}s)")
 
+    from thumbnail import make_thumbnail
+    thumb = OUT / f"{script['id']}-thumbnail.jpg"
+    make_thumbnail(script, picked[0][0], cfg, thumb, work)
+    print(f"🖼  Thumbnail {thumb.name}")
+
     record = {"id": script["id"], "title": script["title"], "seconds": round(seconds, 1),
               "made_at": datetime.now(timezone.utc).isoformat(), "image_credits": credits}
 
@@ -73,7 +78,7 @@ def make_one(path, cfg, do_upload):
     if do_upload:
         if cfg.get("youtube_api_upload"):
             from upload import upload
-            record["youtube_id"] = upload(final, script, credits, cfg)
+            record["youtube_id"] = upload(final, script, credits, cfg, thumb)
             print(f"📤 Uploaded: https://youtube.com/shorts/{record['youtube_id']} ({cfg['privacy_status']})")
         else:
             print("📦 Ready to post: video + title/description will be published as a GitHub Release")

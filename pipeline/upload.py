@@ -1,5 +1,6 @@
 """Upload to YouTube with the free YouTube Data API (OAuth refresh token from GitHub Secrets)."""
 import os
+import time
 
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
@@ -39,7 +40,7 @@ def build_description(script, credits, cfg):
     return "\n".join(lines)[:4900]
 
 
-def upload(video_path, script, credits, cfg):
+def upload(video_path, script, credits, cfg, thumb_path=None):
     body = {
         "snippet": {
             "title": script["title"][:100],
@@ -63,4 +64,28 @@ def upload(video_path, script, credits, cfg):
     resp = None
     while resp is None:
         _, resp = req.next_chunk()
-    return resp["id"]
+    vid = resp["id"]
+    if thumb_path and cfg.get("set_thumbnail", True):
+        set_thumbnail(yt, vid, thumb_path)
+    return vid
+
+
+def set_thumbnail(yt, video_id, thumb_path, tries=8, wait=45):
+    """Best effort: Shorts accept a custom thumbnail only after processing,
+    and only on verified channels. Never fails the run."""
+    for i in range(tries):
+        time.sleep(wait)
+        try:
+            yt.thumbnails().set(videoId=video_id,
+                                media_body=MediaFileUpload(str(thumb_path), mimetype="image/jpeg")).execute()
+            print("🖼  Custom thumbnail set on YouTube")
+            return True
+        except Exception as e:  # noqa: BLE001
+            msg = str(e)
+            if "forbidden" in msg.lower() or "403" in msg:
+                print("ℹ️  YouTube didn't allow a custom thumbnail (channel not verified or not eligible yet). "
+                      "Thumbnail is on the Releases page to add by hand.")
+                return False
+            print(f"   thumbnail not accepted yet (try {i + 1}/{tries}): {msg[:120]}")
+    print("ℹ️  Thumbnail not set automatically — it's on the Releases page to add by hand.")
+    return False
