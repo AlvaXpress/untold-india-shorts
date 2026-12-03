@@ -1,0 +1,26 @@
+name: AlvaXpress shop reel
+
+on:
+  workflow_dispatch:   # run by hand: makes the "how to shop" reel from the live website
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install ffmpeg, fonts, browser
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q playwright edge-tts
+          python -m playwright install --with-deps chromium
+      - name: Film the website and make the reel
+        run: python tools/store_reel/reel.py --site https://alvaxpress.store --out out/alvaxpress-how-to-shop.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alvaxpress-reel
+          path: out/alvaxpress-how-to-shop.mp4
+          retention-days: 7
