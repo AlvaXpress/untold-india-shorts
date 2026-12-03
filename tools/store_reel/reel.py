@@ -118,8 +118,8 @@ async def record(site, durs, work, logo_path):
             await ctx.route("**/tst/*", lambda r: r.fulfill(path="/home/claude/pod-app/img/" + r.request.url.split("/tst/")[1]))
             await ctx.route("**/fonts.g*/**", lambda r: r.abort())
         page = await ctx.new_page()
-        await page.goto(site + "/", wait_until="networkidle", timeout=60000)
-        await page.wait_for_timeout(1500)
+        await page.goto(site + "/", wait_until="load", timeout=90000)
+        await page.wait_for_timeout(4000)
         await clean(page)
         prods = await page.evaluate("fetch('/api/products').then(r=>r.json())")
         # a product with real photo, colours/sizes, in stock, not a design/calendar/print product
@@ -202,8 +202,8 @@ async def record(site, durs, work, logo_path):
             await page.evaluate("()=>{const p=document.getElementById('panel');if(p)p.scrollBy({top:500,behavior:'smooth'})}")
 
         async def s_dz():
-            r = await page.goto(site + "/design" + (f"#p={dzp['id']}" if dzp else ""), wait_until="networkidle", timeout=60000)
-            if r and r.status >= 400: await page.goto(site + "/design.html" + (f"#p={dzp['id']}" if dzp else ""), wait_until="networkidle", timeout=60000)
+            r = await page.goto(site + "/design" + (f"#p={dzp['id']}" if dzp else ""), wait_until="load", timeout=60000)
+            if r and r.status >= 400: await page.goto(site + "/design.html" + (f"#p={dzp['id']}" if dzp else ""), wait_until="load", timeout=60000)
             await page.add_style_tag(content=CLEAN_CSS)
             await page.wait_for_timeout(1200)
             if await page.locator('[data-col]').count():
