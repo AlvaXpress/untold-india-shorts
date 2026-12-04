@@ -53,7 +53,7 @@ def llm(msg):
                      "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
         try:
             with urllib.request.urlopen(req, timeout=120) as f:
-                raw = f.read().decode()
+                raw = f.read().decode(); print("LLM status", f.status, "len", len(raw), repr(raw[:300]))
             msgc = (json.loads(raw)["choices"][0]["message"].get("content") or "")
             m = re.search(r"\{.*\}", msgc, re.S)
             if not m: print("LLM EMPTY/NO JSON, raw:", raw[:400]); time.sleep(10); continue
