@@ -1,0 +1,72 @@
+{
+  "id": "022-lothal",
+  "title": "चार हज़ार साल पुराना बंदरगाह, जहाँ से व्यापार होता था | Lothal",
+  "overlay": "चार हज़ार साल पुराना बंदरगाह",
+  "thumb_text": "लोथल का\n*पुराना बंदरगाह*",
+  "hook": "चार हज़ार साल से भी पहले भारत में एक ऐसा बंदरगाह-शहर था जहाँ से व्यापार होता था।",
+  "scenes": [
+    {
+      "text": "चार हज़ार साल से भी पहले भारत में एक ऐसा बंदरगाह-शहर था जहाँ से व्यापार होता था।",
+      "image_queries": [
+        "Lothal",
+        "Lothal dockyard"
+      ]
+    },
+    {
+      "text": "यह था लोथल, जो आज गुजरात में है और सिंधु घाटी सभ्यता का एक बड़ा शहर था।",
+      "image_queries": [
+        "Lothal excavation",
+        "Lothal Gujarat"
+      ]
+    },
+    {
+      "text": "यहाँ ईंटों से बना एक बड़ा बाड़ा मिला है, जिसे कई विद्वान दुनिया की सबसे पुरानी ज्ञात गोदी में गिनते हैं।",
+      "image_queries": [
+        "Lothal dock",
+        "Lothal brick structure"
+      ]
+    },
+    {
+      "text": "खुदाई में मनकों की कार्यशाला, नापने के औज़ार और मुहरें भी मिली हैं, जो व्यापार की ओर इशारा करती हैं।",
+      "image_queries": [
+        "Lothal beads",
+        "Indus seal"
+      ]
+    },
+    {
+      "text": "इतिहासकारों में इस बात पर बहस भी है कि यह सच में गोदी थी या पानी का बड़ा भंडार।",
+      "image_queries": [
+        "Lothal site",
+        "Lothal archaeology"
+      ]
+    },
+    {
+      "text": "यूनेस्को की संभावित सूची में लोथल का नाम है। क्या आप इसे देखना चाहेंगे?",
+      "image_queries": [
+        "Lothal ruins",
+        "Lothal museum"
+      ]
+    }
+  ],
+  "description": "लोथल, गुजरात का सिंधु घाटी बंदरगाह-शहर, जिसकी गोदी दुनिया की सबसे पुरानी ज्ञात गोदियों में गिनी जाती है।",
+  "tags": [
+    "Lothal",
+    "Indus Valley Civilisation",
+    "Gujarat history",
+    "ancient India",
+    "archaeology",
+    "Indian history",
+    "history shorts",
+    "हिंदी इतिहास"
+  ],
+  "hashtags": [
+    "#लोथल",
+    "#सिंधुघाटी",
+    "#IndianHistory"
+  ],
+  "sources": [
+    "UNESCO World Heritage Centre – Lothal (tentative list): https://whc.unesco.org/en/tentativelists/5918",
+    "Indian Culture Portal – Lothal: https://www.indianculture.gov.in/archaeological-sites-of-india/lothal",
+    "Wikipedia – Lothal: https://en.wikipedia.org/wiki/Lothal"
+  ]
+}

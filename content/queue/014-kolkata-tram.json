@@ -1,0 +1,71 @@
+{
+  "id": "014-kolkata-tram",
+  "title": "डेढ़ सौ साल पुरानी ट्राम, जो आज भी चलती है | Kolkata",
+  "overlay": "डेढ़ सौ साल की ट्राम",
+  "thumb_text": "कोलकाता की\n*ट्राम*",
+  "hook": "एक ट्राम, जो डेढ़ सौ साल से ज़्यादा पुराने शहर की सड़कों पर चलती आई है।",
+  "scenes": [
+    {
+      "text": "एक ट्राम, जो डेढ़ सौ साल से ज़्यादा पुराने शहर की सड़कों पर चलती आई है।",
+      "image_queries": [
+        "Kolkata tram",
+        "Trams in Kolkata"
+      ]
+    },
+    {
+      "text": "कोलकाता में ट्राम की शुरुआत अठारह सौ तिहत्तर में हुई, पहले घोड़ों से खींची जाने वाली गाड़ी के रूप में।",
+      "image_queries": [
+        "Calcutta tram old",
+        "Kolkata tram history"
+      ]
+    },
+    {
+      "text": "बाद में बीसवीं सदी की शुरुआत में बिजली से चलने वाली ट्राम आई।",
+      "image_queries": [
+        "Kolkata electric tram",
+        "Calcutta tramways"
+      ]
+    },
+    {
+      "text": "इसे एशिया की सबसे पुरानी चलती बिजली वाली ट्रामों में गिना जाता है।",
+      "image_queries": [
+        "Kolkata tram Esplanade",
+        "Kolkata tram street"
+      ]
+    },
+    {
+      "text": "भारत में ट्राम अब सिर्फ़ कोलकाता में मिलती है, पर समय के साथ इसके रास्ते बहुत कम रह गए हैं।",
+      "image_queries": [
+        "Kolkata tram route",
+        "Kolkata tram depot"
+      ]
+    },
+    {
+      "text": "फिर भी लोग इसे शहर की पहचान मानते हैं। क्या आप कभी ट्राम में बैठे हैं?",
+      "image_queries": [
+        "Kolkata tram heritage",
+        "Kolkata tram evening"
+      ]
+    }
+  ],
+  "description": "कोलकाता की ट्राम 1873 में शुरू हुई और आज भी शहर की पहचान मानी जाती है।",
+  "tags": [
+    "Kolkata tram",
+    "Calcutta",
+    "Indian heritage",
+    "tram India",
+    "Kolkata",
+    "history shorts",
+    "हिंदी",
+    "कोलकाता"
+  ],
+  "hashtags": [
+    "#कोलकाता",
+    "#KolkataTram",
+    "#IndianHeritage"
+  ],
+  "sources": [
+    "Wikipedia – Trams in Kolkata: https://en.wikipedia.org/wiki/Trams_in_Kolkata",
+    "Urban Rail – Kolkata tram history: https://www.urbanrail.net/as/in/kolk/kolkata-tram-history.pdf"
+  ]
+}

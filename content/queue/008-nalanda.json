@@ -1,0 +1,73 @@
+{
+  "id": "008-nalanda",
+  "title": "पंद्रह सौ साल पुराना विश्वविद्यालय, जहाँ दुनिया पढ़ने आती थी | Nalanda",
+  "overlay": "1500 साल पुराना विश्वविद्यालय",
+  "thumb_text": "दुनिया का\n*पुराना कॉलेज*",
+  "hook": "आज से करीब पंद्रह सौ साल पहले, बिहार में एक ऐसा विश्वविद्यालय था जहाँ दूर-दूर से छात्र पढ़ने आते थे।",
+  "scenes": [
+    {
+      "text": "आज से करीब पंद्रह सौ साल पहले, बिहार में एक ऐसा विश्वविद्यालय था जहाँ दूर-दूर से छात्र पढ़ने आते थे।",
+      "image_queries": [
+        "Nalanda mahavihara ruins",
+        "Nalanda Bihar archaeological site"
+      ]
+    },
+    {
+      "text": "नाम था नालंदा। इसकी शुरुआत पाँचवीं सदी में हुई, और यह कई सौ साल तक पढ़ाई का बड़ा केंद्र बना रहा।",
+      "image_queries": [
+        "Nalanda ruins monastery",
+        "Nalanda excavated site"
+      ]
+    },
+    {
+      "text": "सातवीं सदी में चीन के विद्वान ह्वेनसांग यहाँ आए और सालों तक पढ़ाई की। उन्होंने यहाँ के शिक्षकों और नियमों के बारे में लिखा।",
+      "image_queries": [
+        "Xuanzang statue",
+        "Xuanzang Nalanda memorial"
+      ]
+    },
+    {
+      "text": "यहाँ बौद्ध दर्शन के साथ तर्कशास्त्र, व्याकरण और चिकित्सा जैसे विषय भी पढ़ाए जाते थे।",
+      "image_queries": [
+        "Nalanda temple 3",
+        "Nalanda monastery cells"
+      ]
+    },
+    {
+      "text": "बारहवीं सदी के अंत तक यह विश्वविद्यालय उजड़ गया, और बाद में इसके खंडहर मिट्टी में दब गए।",
+      "image_queries": [
+        "Nalanda ruins brick",
+        "Nalanda Sariputta stupa"
+      ]
+    },
+    {
+      "text": "खुदाई के बाद ये खंडहर सामने आए, और दो हज़ार सोलह में यूनेस्को ने इन्हें विश्व धरोहर घोषित किया। क्या आपने नालंदा देखा है?",
+      "image_queries": [
+        "Nalanda UNESCO",
+        "Nalanda Mahavihara aerial"
+      ]
+    }
+  ],
+  "description": "नालंदा महाविहार, बिहार का प्राचीन शिक्षा केंद्र, जो पाँचवीं सदी में शुरू हुआ और 2016 में यूनेस्को विश्व धरोहर बना।",
+  "tags": [
+    "Nalanda",
+    "Nalanda University",
+    "Bihar history",
+    "ancient India",
+    "UNESCO",
+    "Indian history",
+    "history shorts",
+    "हिंदी इतिहास",
+    "भारत का इतिहास"
+  ],
+  "hashtags": [
+    "#नालंदा",
+    "#बिहार",
+    "#IndianHistory"
+  ],
+  "sources": [
+    "Britannica – Nalanda: https://www.britannica.com/topic/Nalanda",
+    "Wikipedia – Nalanda mahavihara: https://en.wikipedia.org/wiki/Nalanda_mahavihara",
+    "Indian Culture Portal, Govt of India: https://www.indianculture.gov.in/node/2520607"
+  ]
+}

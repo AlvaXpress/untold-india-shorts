@@ -1,0 +1,71 @@
+{
+  "id": "023-hyderabadi-biryani",
+  "title": "हैदराबादी बिरयानी का राज़ मसाले में नहीं, 'दम' में है | Hyderabad",
+  "overlay": "बिरयानी का दम",
+  "thumb_text": "हैदराबादी\n*बिरयानी का राज़*",
+  "hook": "हैदराबादी बिरयानी की ख़ासियत सिर्फ़ मसाले नहीं, पकाने का तरीक़ा भी है।",
+  "scenes": [
+    {
+      "text": "हैदराबादी बिरयानी की ख़ासियत सिर्फ़ मसाले नहीं, पकाने का तरीक़ा भी है।",
+      "image_queries": [
+        "Hyderabadi biryani",
+        "Biryani Hyderabad"
+      ]
+    },
+    {
+      "text": "इसकी मशहूर शैली 'कच्ची' बिरयानी है, जिसमें मसाले में लिपटा कच्चा मांस और चावल एक ही बर्तन में पकते हैं।",
+      "image_queries": [
+        "Kacchi biryani",
+        "Biryani handi"
+      ]
+    },
+    {
+      "text": "बर्तन का मुँह आटे से बंद करके धीमी आँच पर 'दम' दिया जाता है, ताकि भाप अंदर ही रहे।",
+      "image_queries": [
+        "Dum cooking",
+        "Biryani dum sealed"
+      ]
+    },
+    {
+      "text": "माना जाता है कि इसकी जड़ें हैदराबाद के निज़ामों की रसोई और दक्कन की स्थानीय शैली के मेल में हैं।",
+      "image_queries": [
+        "Hyderabad old city",
+        "Charminar"
+      ]
+    },
+    {
+      "text": "इसके साथ मिर्ची का सालन और दही का रायता परोसा जाता है।",
+      "image_queries": [
+        "Mirchi ka salan",
+        "Biryani raita"
+      ]
+    },
+    {
+      "text": "आज यह शहर की पहचान है। आपको बिरयानी के साथ सबसे ज़्यादा क्या पसंद है?",
+      "image_queries": [
+        "Hyderabadi biryani plate",
+        "Biryani serving"
+      ]
+    }
+  ],
+  "description": "हैदराबादी बिरयानी की 'कच्ची' और 'दम' शैली, और इसकी निज़ामों की रसोई से जुड़ी जड़ें।",
+  "tags": [
+    "Hyderabadi biryani",
+    "Biryani",
+    "Hyderabad",
+    "Indian food",
+    "food history",
+    "dum cooking",
+    "हिंदी",
+    "बिरयानी"
+  ],
+  "hashtags": [
+    "#बिरयानी",
+    "#Hyderabad",
+    "#FoodHistory"
+  ],
+  "sources": [
+    "Wikipedia – Hyderabadi biryani: https://en.wikipedia.org/wiki/Hyderabadi_biryani",
+    "Sahapedia – Hyderabadi cuisine, tracing its history through culinary texts: https://www.sahapedia.org/hyderabadi-cuisine-tracing-its-history-through-culinary-texts"
+  ]
+}

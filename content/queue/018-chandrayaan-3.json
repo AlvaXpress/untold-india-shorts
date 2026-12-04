@@ -1,0 +1,72 @@
+{
+  "id": "018-chandrayaan-3",
+  "title": "चाँद के दक्षिणी ध्रुव के पास उतरने वाला पहला देश | Chandrayaan-3",
+  "overlay": "चाँद पर पहला",
+  "thumb_text": "चाँद पर\n*भारत*",
+  "hook": "तेईस अगस्त दो हज़ार तेईस की शाम, भारत चाँद के दक्षिणी ध्रुव के पास उतरने वाला पहला देश बना।",
+  "scenes": [
+    {
+      "text": "तेईस अगस्त दो हज़ार तेईस की शाम, भारत चाँद के दक्षिणी ध्रुव के पास उतरने वाला पहला देश बना।",
+      "image_queries": [
+        "Chandrayaan-3",
+        "Chandrayaan-3 Vikram lander"
+      ]
+    },
+    {
+      "text": "विक्रम लैंडर शाम क़रीब छह बजकर चार मिनट पर चाँद की सतह पर उतरा।",
+      "image_queries": [
+        "Vikram lander",
+        "Chandrayaan-3 landing site"
+      ]
+    },
+    {
+      "text": "उसके अंदर प्रज्ञान नाम का छोटा रोवर था, जो चाँद की सतह पर चला।",
+      "image_queries": [
+        "Pragyan rover",
+        "Chandrayaan-3 Pragyan"
+      ]
+    },
+    {
+      "text": "इसके साथ भारत चाँद पर सफलतापूर्वक उतरने वाला चौथा देश बना।",
+      "image_queries": [
+        "Moon surface",
+        "Chandrayaan-3 moon image"
+      ]
+    },
+    {
+      "text": "मिशन को बहुत कम लागत वाला माना गया, और इसकी सफलता ने दुनिया भर के वैज्ञानिकों का ध्यान खींचा।",
+      "image_queries": [
+        "ISRO control room",
+        "LVM3 launch"
+      ]
+    },
+    {
+      "text": "यह सफ़र लंबा और मेहनत भरा रहा। आप चाँद के बारे में सबसे ज़्यादा क्या जानना चाहते हैं?",
+      "image_queries": [
+        "Chandrayaan-3 launch",
+        "Moon south pole"
+      ]
+    }
+  ],
+  "description": "चंद्रयान-3 ने 23 अगस्त 2023 को चाँद के दक्षिणी ध्रुव के पास सफल लैंडिंग की।",
+  "tags": [
+    "Chandrayaan-3",
+    "ISRO",
+    "Moon landing",
+    "science India",
+    "space",
+    "history shorts",
+    "हिंदी",
+    "चंद्रयान"
+  ],
+  "hashtags": [
+    "#चंद्रयान3",
+    "#ISRO",
+    "#IndiaInSpace"
+  ],
+  "sources": [
+    "Wikipedia – Chandrayaan-3: https://en.wikipedia.org/wiki/Chandrayaan-3",
+    "Nature news – Chandrayaan-3: https://www.nature.com/articles/d44151-023-00116-x",
+    "ISRO – National Space Day: https://www.isro.gov.in/NSPD2025/"
+  ]
+}

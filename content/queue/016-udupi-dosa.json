@@ -1,0 +1,72 @@
+{
+  "id": "016-udupi-dosa",
+  "title": "मसाला डोसा की कहानी में एक छोटा शहर है | Udupi",
+  "overlay": "डोसा और उडुपी",
+  "thumb_text": "डोसा का\n*उडुपी कनेक्शन*",
+  "hook": "मसाला डोसा का नाम आते ही दक्षिण भारत याद आता है, पर इसकी कहानी में एक छोटा शहर है, उडुपी।",
+  "scenes": [
+    {
+      "text": "मसाला डोसा का नाम आते ही दक्षिण भारत याद आता है, पर इसकी कहानी में एक छोटा शहर है, उडुपी।",
+      "image_queries": [
+        "Masala dosa",
+        "Udupi"
+      ]
+    },
+    {
+      "text": "कर्नाटक का उडुपी अपने कृष्ण मंदिर और शाकाहारी खाने के लिए जाना जाता है।",
+      "image_queries": [
+        "Udupi Krishna Temple",
+        "Udupi cuisine"
+      ]
+    },
+    {
+      "text": "यहाँ के रेस्तराँ वाले डोसा, इडली और सांभर को दूर-दूर तक ले गए, और 'उडुपी होटल' एक नाम बन गया।",
+      "image_queries": [
+        "Udupi restaurant",
+        "Idli sambar"
+      ]
+    },
+    {
+      "text": "मसाला डोसा की ठीक-ठीक शुरुआत को लेकर कई कहानियाँ हैं, और खाने के इतिहासकार भी एकमत नहीं हैं।",
+      "image_queries": [
+        "Dosa making",
+        "Masala dosa plate"
+      ]
+    },
+    {
+      "text": "इतना ज़रूर है कि उडुपी के रेस्तराँ ने इसे मुंबई और दिल्ली से लेकर विदेश तक पहुँचाया।",
+      "image_queries": [
+        "Udupi hotel Mumbai",
+        "South Indian breakfast"
+      ]
+    },
+    {
+      "text": "आज यह नाश्ता भारत की पहचान है। आप डोसा किसके साथ खाना पसंद करते हैं?",
+      "image_queries": [
+        "Dosa chutney",
+        "Dosa sambar"
+      ]
+    }
+  ],
+  "description": "उडुपी के रेस्तराँ और मसाला डोसा का सफ़र, जो पूरे भारत और विदेश तक पहुँचा।",
+  "tags": [
+    "Masala dosa",
+    "Udupi",
+    "Karnataka food",
+    "South Indian food",
+    "dosa",
+    "food history",
+    "हिंदी",
+    "डोसा"
+  ],
+  "hashtags": [
+    "#डोसा",
+    "#उडुपी",
+    "#FoodHistory"
+  ],
+  "sources": [
+    "Wikipedia – Udupi cuisine: https://en.wikipedia.org/wiki/Udupi_cuisine",
+    "Gulf News – Crispy masala dosa, a dish with mysterious origins: https://gulfnews.com/food/crispy-masala-dosa-an-indian-breakfast-dish-with-mysterious-origins-1.1645453006485",
+    "SCMP – From Udupi to Hong Kong: https://www.scmp.com/print/week-asia/lifestyle-culture/article/3137569/udupi-hong-kong-how-indian-temple-towns-vegetarian"
+  ]
+}

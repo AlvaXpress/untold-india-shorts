@@ -1,0 +1,2210 @@
+[
+ {
+  "date": "2026-12-05",
+  "category": "history",
+  "topic": "Rani Chennamma of Kittur",
+  "wiki": "Kittur Chennamma",
+  "script": "004-kittur-chennamma"
+ },
+ {
+  "date": "2026-12-06",
+  "category": "places",
+  "topic": "Rani ki Vav",
+  "wiki": "Rani ki vav",
+  "script": "005-rani-ki-vav"
+ },
+ {
+  "date": "2026-12-07",
+  "category": "science",
+  "topic": "Samrat Yantra, Jaipur",
+  "wiki": "Jantar Mantar, Jaipur",
+  "script": "006-samrat-yantra"
+ },
+ {
+  "date": "2026-12-08",
+  "category": "history",
+  "topic": "Belur in 103 years",
+  "wiki": "Chennakeshava Temple, Belur",
+  "script": "007-belur-103-years"
+ },
+ {
+  "date": "2026-12-09",
+  "category": "history",
+  "topic": "Nalanda University",
+  "wiki": "Nalanda",
+  "script": "008-nalanda"
+ },
+ {
+  "date": "2026-12-10",
+  "category": "food",
+  "topic": "Jalebi's long journey",
+  "wiki": "Jalebi",
+  "script": "009-jalebi"
+ },
+ {
+  "date": "2026-12-11",
+  "category": "places",
+  "topic": "Gokarna beaches",
+  "wiki": "Gokarna"
+ },
+ {
+  "date": "2026-12-12",
+  "category": "science",
+  "topic": "India's Mars mission",
+  "wiki": "Mars Orbiter Mission",
+  "script": "011-mangalyaan"
+ },
+ {
+  "date": "2026-12-13",
+  "category": "culture",
+  "topic": "Kathak",
+  "wiki": "Kathak",
+  "script": "012-kathak"
+ },
+ {
+  "date": "2026-12-14",
+  "category": "nature",
+  "topic": "Bengal tiger",
+  "wiki": "Bengal tiger",
+  "script": "013-bengal-tiger"
+ },
+ {
+  "date": "2026-12-15",
+  "category": "mixed",
+  "topic": "Kolkata trams",
+  "wiki": "Trams in Kolkata",
+  "script": "014-kolkata-tram"
+ },
+ {
+  "date": "2026-12-16",
+  "category": "history",
+  "topic": "Chola navy and Southeast Asia",
+  "wiki": "Chola dynasty",
+  "script": "015-chola-navy"
+ },
+ {
+  "date": "2026-12-17",
+  "category": "food",
+  "topic": "Dosa of Udupi",
+  "wiki": "Masala dosa",
+  "script": "016-udupi-dosa"
+ },
+ {
+  "date": "2026-12-18",
+  "category": "places",
+  "topic": "Coorg coffee hills",
+  "wiki": "Kodagu district"
+ },
+ {
+  "date": "2026-12-19",
+  "category": "science",
+  "topic": "Chandrayaan landing",
+  "wiki": "Chandrayaan-3",
+  "script": "018-chandrayaan-3"
+ },
+ {
+  "date": "2026-12-20",
+  "category": "culture",
+  "topic": "Bharatanatyam",
+  "wiki": "Bharatanatyam",
+  "script": "019-bharatanatyam"
+ },
+ {
+  "date": "2026-12-21",
+  "category": "nature",
+  "topic": "Asiatic lion",
+  "wiki": "Asiatic lion",
+  "script": "020-asiatic-lion"
+ },
+ {
+  "date": "2026-12-22",
+  "category": "mixed",
+  "topic": "Mumbai dabbawalas",
+  "wiki": "Mumbai Dabbawalas",
+  "script": "021-dabbawala"
+ },
+ {
+  "date": "2026-12-23",
+  "category": "history",
+  "topic": "Lothal dockyard",
+  "wiki": "Lothal",
+  "script": "022-lothal"
+ },
+ {
+  "date": "2026-12-24",
+  "category": "food",
+  "topic": "Hyderabadi dum biryani",
+  "wiki": "Hyderabadi biryani",
+  "script": "023-hyderabadi-biryani"
+ },
+ {
+  "date": "2026-12-25",
+  "category": "events",
+  "topic": "Christmas in Goa and Kerala",
+  "wiki": "Christmas"
+ },
+ {
+  "date": "2026-12-26",
+  "category": "places",
+  "topic": "Chikkamagaluru Mullayanagiri",
+  "wiki": "Mullayanagiri"
+ },
+ {
+  "date": "2026-12-27",
+  "category": "science",
+  "topic": "ISRO's low-cost rockets",
+  "wiki": "Indian Space Research Organisation"
+ },
+ {
+  "date": "2026-12-28",
+  "category": "culture",
+  "topic": "Kuchipudi",
+  "wiki": "Kuchipudi"
+ },
+ {
+  "date": "2026-12-29",
+  "category": "nature",
+  "topic": "One-horned rhino of Kaziranga",
+  "wiki": "Kaziranga National Park"
+ },
+ {
+  "date": "2026-12-30",
+  "category": "mixed",
+  "topic": "Marina Beach",
+  "wiki": "Marina Beach"
+ },
+ {
+  "date": "2026-12-31",
+  "category": "history",
+  "topic": "Dholavira water system",
+  "wiki": "Dholavira"
+ },
+ {
+  "date": "2027-01-01",
+  "category": "events",
+  "topic": "New Year across India",
+  "wiki": "New Year"
+ },
+ {
+  "date": "2027-01-02",
+  "category": "food",
+  "topic": "Mysore Pak invented in a palace kitchen",
+  "wiki": "Mysore pak"
+ },
+ {
+  "date": "2027-01-03",
+  "category": "places",
+  "topic": "Jog Falls",
+  "wiki": "Jog Falls"
+ },
+ {
+  "date": "2027-01-04",
+  "category": "science",
+  "topic": "Aryabhatta satellite",
+  "wiki": "Aryabhata (satellite)"
+ },
+ {
+  "date": "2027-01-05",
+  "category": "culture",
+  "topic": "Yakshagana",
+  "wiki": "Yakshagana"
+ },
+ {
+  "date": "2027-01-06",
+  "category": "nature",
+  "topic": "Snow leopard",
+  "wiki": "Snow leopard"
+ },
+ {
+  "date": "2027-01-07",
+  "category": "mixed",
+  "topic": "Charminar",
+  "wiki": "Charminar"
+ },
+ {
+  "date": "2027-01-08",
+  "category": "history",
+  "topic": "Rakhigarhi ancient city",
+  "wiki": "Rakhigarhi"
+ },
+ {
+  "date": "2027-01-09",
+  "category": "food",
+  "topic": "Rasgulla and the Odisha-Bengal story",
+  "wiki": "Rasgulla"
+ },
+ {
+  "date": "2027-01-10",
+  "category": "places",
+  "topic": "Badami and Aihole",
+  "wiki": "Aihole"
+ },
+ {
+  "date": "2027-01-11",
+  "category": "science",
+  "topic": "Wootz steel of India",
+  "wiki": "Wootz steel"
+ },
+ {
+  "date": "2027-01-12",
+  "category": "culture",
+  "topic": "Kathakali",
+  "wiki": "Kathakali"
+ },
+ {
+  "date": "2027-01-13",
+  "category": "nature",
+  "topic": "Indian elephant",
+  "wiki": "Indian elephant"
+ },
+ {
+  "date": "2027-01-14",
+  "category": "events",
+  "topic": "Makar Sankranti and kite flying",
+  "wiki": "Makar Sankranti"
+ },
+ {
+  "date": "2027-01-15",
+  "category": "events",
+  "topic": "Pongal harvest festival",
+  "wiki": "Pongal"
+ },
+ {
+  "date": "2027-01-16",
+  "category": "mixed",
+  "topic": "Golconda fort claps",
+  "wiki": "Golconda"
+ },
+ {
+  "date": "2027-01-17",
+  "category": "history",
+  "topic": "Sanchi Stupa",
+  "wiki": "Sanchi"
+ },
+ {
+  "date": "2027-01-18",
+  "category": "food",
+  "topic": "Vada pav of Mumbai",
+  "wiki": "Vada pav"
+ },
+ {
+  "date": "2027-01-19",
+  "category": "places",
+  "topic": "Gandikota, India's Grand Canyon",
+  "wiki": "Gandikota"
+ },
+ {
+  "date": "2027-01-20",
+  "category": "science",
+  "topic": "Zinc smelting at Zawar",
+  "wiki": "Zawar"
+ },
+ {
+  "date": "2027-01-21",
+  "category": "culture",
+  "topic": "Odissi",
+  "wiki": "Odissi"
+ },
+ {
+  "date": "2027-01-22",
+  "category": "nature",
+  "topic": "Great Indian bustard",
+  "wiki": "Great Indian bustard"
+ },
+ {
+  "date": "2027-01-23",
+  "category": "events",
+  "topic": "Hampi Utsav and Kambala season",
+  "wiki": "Kambala"
+ },
+ {
+  "date": "2027-01-24",
+  "category": "mixed",
+  "topic": "Bidar Fort",
+  "wiki": "Bidar Fort"
+ },
+ {
+  "date": "2027-01-25",
+  "category": "history",
+  "topic": "Ashoka's rock edicts",
+  "wiki": "Edicts of Ashoka"
+ },
+ {
+  "date": "2027-01-26",
+  "category": "events",
+  "topic": "Republic Day parade",
+  "wiki": "Republic Day (India)"
+ },
+ {
+  "date": "2027-01-27",
+  "category": "food",
+  "topic": "Pani puri names across India",
+  "wiki": "Pani puri"
+ },
+ {
+  "date": "2027-01-28",
+  "category": "places",
+  "topic": "Lepakshi's hanging pillar",
+  "wiki": "Lepakshi"
+ },
+ {
+  "date": "2027-01-29",
+  "category": "science",
+  "topic": "Indian numerals",
+  "wiki": "Hindu–Arabic numeral system"
+ },
+ {
+  "date": "2027-01-30",
+  "category": "culture",
+  "topic": "Madhubani painting",
+  "wiki": "Madhubani art"
+ },
+ {
+  "date": "2027-01-31",
+  "category": "nature",
+  "topic": "Olive ridley turtles of Odisha",
+  "wiki": "Olive ridley sea turtle"
+ },
+ {
+  "date": "2027-02-01",
+  "category": "mixed",
+  "topic": "Mysore silk",
+  "wiki": "Mysore silk"
+ },
+ {
+  "date": "2027-02-02",
+  "category": "history",
+  "topic": "Gol Gumbaz whispering gallery",
+  "wiki": "Gol Gumbaz"
+ },
+ {
+  "date": "2027-02-03",
+  "category": "food",
+  "topic": "Litti chokha of Bihar",
+  "wiki": "Litti chokha"
+ },
+ {
+  "date": "2027-02-04",
+  "category": "places",
+  "topic": "Araku Valley",
+  "wiki": "Araku Valley"
+ },
+ {
+  "date": "2027-02-05",
+  "category": "science",
+  "topic": "Chess from India",
+  "wiki": "Chaturanga"
+ },
+ {
+  "date": "2027-02-06",
+  "category": "culture",
+  "topic": "Warli painting",
+  "wiki": "Warli painting"
+ },
+ {
+  "date": "2027-02-07",
+  "category": "nature",
+  "topic": "Ganges river dolphin",
+  "wiki": "Ganges river dolphin"
+ },
+ {
+  "date": "2027-02-08",
+  "category": "mixed",
+  "topic": "Kolhapuri chappal",
+  "wiki": "Kolhapuri chappal"
+ },
+ {
+  "date": "2027-02-09",
+  "category": "history",
+  "topic": "Vijayanagara bazaars",
+  "wiki": "Vijayanagara Empire"
+ },
+ {
+  "date": "2027-02-10",
+  "category": "food",
+  "topic": "Dal baati churma",
+  "wiki": "Dal baati churma"
+ },
+ {
+  "date": "2027-02-11",
+  "category": "events",
+  "topic": "Vasant Panchami",
+  "wiki": "Vasant Panchami"
+ },
+ {
+  "date": "2027-02-12",
+  "category": "places",
+  "topic": "Munnar tea hills",
+  "wiki": "Munnar"
+ },
+ {
+  "date": "2027-02-13",
+  "category": "science",
+  "topic": "Yoga as exercise science",
+  "wiki": "Yoga"
+ },
+ {
+  "date": "2027-02-14",
+  "category": "events",
+  "topic": "Konark dance festival",
+  "wiki": "Konark Dance Festival"
+ },
+ {
+  "date": "2027-02-15",
+  "category": "culture",
+  "topic": "Pattachitra",
+  "wiki": "Pattachitra"
+ },
+ {
+  "date": "2027-02-16",
+  "category": "nature",
+  "topic": "Red panda",
+  "wiki": "Red panda"
+ },
+ {
+  "date": "2027-02-17",
+  "category": "mixed",
+  "topic": "Paithani saree",
+  "wiki": "Paithani"
+ },
+ {
+  "date": "2027-02-18",
+  "category": "history",
+  "topic": "Rani Abbakka of Ullal",
+  "wiki": "Abbakka Chowta"
+ },
+ {
+  "date": "2027-02-19",
+  "category": "food",
+  "topic": "Kerala sadya on a banana leaf",
+  "wiki": "Sadya"
+ },
+ {
+  "date": "2027-02-20",
+  "category": "places",
+  "topic": "Alleppey backwaters",
+  "wiki": "Alappuzha"
+ },
+ {
+  "date": "2027-02-21",
+  "category": "science",
+  "topic": "Ayurveda texts",
+  "wiki": "Ayurveda"
+ },
+ {
+  "date": "2027-02-22",
+  "category": "culture",
+  "topic": "Tanjore painting",
+  "wiki": "Tanjore painting"
+ },
+ {
+  "date": "2027-02-23",
+  "category": "nature",
+  "topic": "Hornbill",
+  "wiki": "Great hornbill"
+ },
+ {
+  "date": "2027-02-24",
+  "category": "mixed",
+  "topic": "Pochampally ikat",
+  "wiki": "Pochampally Ikat"
+ },
+ {
+  "date": "2027-02-25",
+  "category": "history",
+  "topic": "Lachit Borphukan and Saraighat",
+  "wiki": "Lachit Borphukan"
+ },
+ {
+  "date": "2027-02-26",
+  "category": "food",
+  "topic": "Idli, the steamed wonder",
+  "wiki": "Idli"
+ },
+ {
+  "date": "2027-02-27",
+  "category": "places",
+  "topic": "Varkala cliff",
+  "wiki": "Varkala"
+ },
+ {
+  "date": "2027-02-28",
+  "category": "science",
+  "topic": "Cataract surgery in ancient India",
+  "wiki": "Sushruta Samhita"
+ },
+ {
+  "date": "2027-03-01",
+  "category": "culture",
+  "topic": "Channapatna toys",
+  "wiki": "Channapatna toys"
+ },
+ {
+  "date": "2027-03-02",
+  "category": "nature",
+  "topic": "Peacock",
+  "wiki": "Indian peafowl"
+ },
+ {
+  "date": "2027-03-03",
+  "category": "mixed",
+  "topic": "Thrissur Pooram",
+  "wiki": "Thrissur Pooram"
+ },
+ {
+  "date": "2027-03-04",
+  "category": "history",
+  "topic": "Ahom Moidams of Charaideo",
+  "wiki": "Charaideo Moidams"
+ },
+ {
+  "date": "2027-03-05",
+  "category": "food",
+  "topic": "Bisi bele bath",
+  "wiki": "Bisi bele bath"
+ },
+ {
+  "date": "2027-03-06",
+  "category": "events",
+  "topic": "Maha Shivratri fairs",
+  "wiki": "Maha Shivaratri"
+ },
+ {
+  "date": "2027-03-07",
+  "category": "places",
+  "topic": "Pondicherry's French quarter",
+  "wiki": "Pondicherry"
+ },
+ {
+  "date": "2027-03-08",
+  "category": "science",
+  "topic": "Rust-free Iron Pillar science",
+  "wiki": "Iron Pillar of Delhi"
+ },
+ {
+  "date": "2027-03-09",
+  "category": "culture",
+  "topic": "Kondapalli toys",
+  "wiki": "Kondapalli Toys"
+ },
+ {
+  "date": "2027-03-10",
+  "category": "events",
+  "topic": "Eid food traditions",
+  "wiki": "Eid al-Fitr"
+ },
+ {
+  "date": "2027-03-11",
+  "category": "nature",
+  "topic": "Indian cobra",
+  "wiki": "Indian cobra"
+ },
+ {
+  "date": "2027-03-12",
+  "category": "mixed",
+  "topic": "Nehru Trophy snake boat race",
+  "wiki": "Nehru Trophy Boat Race"
+ },
+ {
+  "date": "2027-03-13",
+  "category": "history",
+  "topic": "Grand Trunk Road",
+  "wiki": "Grand Trunk Road"
+ },
+ {
+  "date": "2027-03-14",
+  "category": "food",
+  "topic": "Ragi mudde of Karnataka",
+  "wiki": "Ragi mudde"
+ },
+ {
+  "date": "2027-03-15",
+  "category": "places",
+  "topic": "Dhanushkodi",
+  "wiki": "Dhanushkodi"
+ },
+ {
+  "date": "2027-03-16",
+  "category": "science",
+  "topic": "Kerala School of astronomy",
+  "wiki": "Kerala school of astronomy and mathematics"
+ },
+ {
+  "date": "2027-03-17",
+  "category": "culture",
+  "topic": "Banarasi silk",
+  "wiki": "Banarasi sari"
+ },
+ {
+  "date": "2027-03-18",
+  "category": "nature",
+  "topic": "Gharial",
+  "wiki": "Gharial"
+ },
+ {
+  "date": "2027-03-19",
+  "category": "mixed",
+  "topic": "Irani chai of Hyderabad",
+  "wiki": "Irani chai"
+ },
+ {
+  "date": "2027-03-20",
+  "category": "history",
+  "topic": "Chanakya's Arthashastra",
+  "wiki": "Arthashastra"
+ },
+ {
+  "date": "2027-03-21",
+  "category": "events",
+  "topic": "Holi colours of Braj",
+  "wiki": "Holi"
+ },
+ {
+  "date": "2027-03-22",
+  "category": "food",
+  "topic": "Chole bhature of Delhi",
+  "wiki": "Chole bhature"
+ },
+ {
+  "date": "2027-03-23",
+  "category": "places",
+  "topic": "Hogenakkal Falls",
+  "wiki": "Hogenakkal Falls"
+ },
+ {
+  "date": "2027-03-24",
+  "category": "science",
+  "topic": "Ramanujan",
+  "wiki": "Srinivasa Ramanujan"
+ },
+ {
+  "date": "2027-03-25",
+  "category": "culture",
+  "topic": "Kanjivaram silk",
+  "wiki": "Kanchipuram sari"
+ },
+ {
+  "date": "2027-03-26",
+  "category": "nature",
+  "topic": "Nilgiri tahr",
+  "wiki": "Nilgiri tahr"
+ },
+ {
+  "date": "2027-03-27",
+  "category": "mixed",
+  "topic": "Banana chips of Kerala",
+  "wiki": "Banana chips"
+ },
+ {
+  "date": "2027-03-28",
+  "category": "events",
+  "topic": "Jaipur Elephant festival",
+  "wiki": "Elephant Festival"
+ },
+ {
+  "date": "2027-03-29",
+  "category": "history",
+  "topic": "Aryabhata and the Earth's spin",
+  "wiki": "Aryabhata"
+ },
+ {
+  "date": "2027-03-30",
+  "category": "food",
+  "topic": "Samosa's travel from Central Asia",
+  "wiki": "Samosa"
+ },
+ {
+  "date": "2027-03-31",
+  "category": "places",
+  "topic": "Lonar crater lake",
+  "wiki": "Lonar crater"
+ },
+ {
+  "date": "2027-04-01",
+  "category": "science",
+  "topic": "C. V. Raman effect",
+  "wiki": "C. V. Raman"
+ },
+ {
+  "date": "2027-04-02",
+  "category": "culture",
+  "topic": "Ikat weaving",
+  "wiki": "Ikat"
+ },
+ {
+  "date": "2027-04-03",
+  "category": "nature",
+  "topic": "Lion-tailed macaque",
+  "wiki": "Lion-tailed macaque"
+ },
+ {
+  "date": "2027-04-04",
+  "category": "mixed",
+  "topic": "Tirupati laddu",
+  "wiki": "Tirupati laddu"
+ },
+ {
+  "date": "2027-04-05",
+  "category": "history",
+  "topic": "Sushruta, ancient surgeon",
+  "wiki": "Sushruta"
+ },
+ {
+  "date": "2027-04-06",
+  "category": "food",
+  "topic": "Kolkata kathi roll",
+  "wiki": "Kati roll"
+ },
+ {
+  "date": "2027-04-07",
+  "category": "events",
+  "topic": "Ugadi and Gudi Padwa",
+  "wiki": "Ugadi"
+ },
+ {
+  "date": "2027-04-08",
+  "category": "places",
+  "topic": "Ellora and Ajanta region",
+  "wiki": "Aurangabad, Maharashtra"
+ },
+ {
+  "date": "2027-04-09",
+  "category": "science",
+  "topic": "Jagadish Chandra Bose",
+  "wiki": "Jagadish Chandra Bose"
+ },
+ {
+  "date": "2027-04-10",
+  "category": "culture",
+  "topic": "Bandhani tie and dye",
+  "wiki": "Bandhani"
+ },
+ {
+  "date": "2027-04-11",
+  "category": "nature",
+  "topic": "Flamingos of Pulicat",
+  "wiki": "Pulicat Lake"
+ },
+ {
+  "date": "2027-04-12",
+  "category": "mixed",
+  "topic": "Lotus Mahal Hampi",
+  "wiki": "Lotus Mahal"
+ },
+ {
+  "date": "2027-04-13",
+  "category": "history",
+  "topic": "Indus script mystery",
+  "wiki": "Indus script"
+ },
+ {
+  "date": "2027-04-14",
+  "category": "events",
+  "topic": "Baisakhi and Vaisakhi",
+  "wiki": "Vaisakhi"
+ },
+ {
+  "date": "2027-04-15",
+  "category": "events",
+  "topic": "Bihu and Pohela Boishakh",
+  "wiki": "Bohag Bihu"
+ },
+ {
+  "date": "2027-04-16",
+  "category": "food",
+  "topic": "Gujarati dhokla",
+  "wiki": "Dhokla"
+ },
+ {
+  "date": "2027-04-17",
+  "category": "places",
+  "topic": "Rann of Kutch",
+  "wiki": "Rann of Kutch"
+ },
+ {
+  "date": "2027-04-18",
+  "category": "science",
+  "topic": "Satyendra Nath Bose",
+  "wiki": "Satyendra Nath Bose"
+ },
+ {
+  "date": "2027-04-19",
+  "category": "culture",
+  "topic": "Block printing Sanganer",
+  "wiki": "Block printing"
+ },
+ {
+  "date": "2027-04-20",
+  "category": "nature",
+  "topic": "Keoladeo bird sanctuary",
+  "wiki": "Keoladeo National Park"
+ },
+ {
+  "date": "2027-04-21",
+  "category": "mixed",
+  "topic": "Gwalior Fort",
+  "wiki": "Gwalior Fort"
+ },
+ {
+  "date": "2027-04-22",
+  "category": "history",
+  "topic": "Ajanta Caves paintings",
+  "wiki": "Ajanta Caves"
+ },
+ {
+  "date": "2027-04-23",
+  "category": "food",
+  "topic": "Rajasthani ghevar",
+  "wiki": "Ghevar"
+ },
+ {
+  "date": "2027-04-24",
+  "category": "places",
+  "topic": "Gir forest",
+  "wiki": "Gir National Park"
+ },
+ {
+  "date": "2027-04-25",
+  "category": "science",
+  "topic": "Homi Bhabha",
+  "wiki": "Homi J. Bhabha"
+ },
+ {
+  "date": "2027-04-26",
+  "category": "culture",
+  "topic": "Kalamkari",
+  "wiki": "Kalamkari"
+ },
+ {
+  "date": "2027-04-27",
+  "category": "nature",
+  "topic": "Western Ghats",
+  "wiki": "Western Ghats"
+ },
+ {
+  "date": "2027-04-28",
+  "category": "mixed",
+  "topic": "Fatehpur Sikri",
+  "wiki": "Fatehpur Sikri"
+ },
+ {
+  "date": "2027-04-29",
+  "category": "history",
+  "topic": "Konark Sun Temple wheels",
+  "wiki": "Konark Sun Temple"
+ },
+ {
+  "date": "2027-04-30",
+  "category": "food",
+  "topic": "Banaras paan and chaat",
+  "wiki": "Paan"
+ },
+ {
+  "date": "2027-05-01",
+  "category": "places",
+  "topic": "Mount Abu",
+  "wiki": "Mount Abu"
+ },
+ {
+  "date": "2027-05-02",
+  "category": "science",
+  "topic": "Vikram Sarabhai",
+  "wiki": "Vikram Sarabhai"
+ },
+ {
+  "date": "2027-05-03",
+  "category": "culture",
+  "topic": "Bidri ware",
+  "wiki": "Bidriware"
+ },
+ {
+  "date": "2027-05-04",
+  "category": "nature",
+  "topic": "Eastern Ghats",
+  "wiki": "Eastern Ghats"
+ },
+ {
+  "date": "2027-05-05",
+  "category": "mixed",
+  "topic": "Taj Mahal",
+  "wiki": "Taj Mahal"
+ },
+ {
+  "date": "2027-05-06",
+  "category": "history",
+  "topic": "Brihadisvara Temple's shadow",
+  "wiki": "Brihadisvara Temple, Thanjavur"
+ },
+ {
+  "date": "2027-05-07",
+  "category": "food",
+  "topic": "Lucknowi galouti kebab",
+  "wiki": "Galouti kebab"
+ },
+ {
+  "date": "2027-05-08",
+  "category": "places",
+  "topic": "Pushkar",
+  "wiki": "Pushkar"
+ },
+ {
+  "date": "2027-05-09",
+  "category": "science",
+  "topic": "Meghnad Saha",
+  "wiki": "Meghnad Saha"
+ },
+ {
+  "date": "2027-05-10",
+  "category": "culture",
+  "topic": "Dhokra metal casting",
+  "wiki": "Dhokra"
+ },
+ {
+  "date": "2027-05-11",
+  "category": "nature",
+  "topic": "Deccan Plateau",
+  "wiki": "Deccan Plateau"
+ },
+ {
+  "date": "2027-05-12",
+  "category": "mixed",
+  "topic": "Humayun's Tomb",
+  "wiki": "Humayun's Tomb"
+ },
+ {
+  "date": "2027-05-13",
+  "category": "history",
+  "topic": "Gangaikonda Cholapuram",
+  "wiki": "Gangaikonda Cholapuram"
+ },
+ {
+  "date": "2027-05-14",
+  "category": "food",
+  "topic": "Kashmiri wazwan",
+  "wiki": "Wazwan"
+ },
+ {
+  "date": "2027-05-15",
+  "category": "places",
+  "topic": "Jaisalmer fort",
+  "wiki": "Jaisalmer Fort"
+ },
+ {
+  "date": "2027-05-16",
+  "category": "science",
+  "topic": "Birbal Sahni",
+  "wiki": "Birbal Sahni"
+ },
+ {
+  "date": "2027-05-17",
+  "category": "events",
+  "topic": "Eid al-Adha",
+  "wiki": "Eid al-Adha"
+ },
+ {
+  "date": "2027-05-18",
+  "category": "culture",
+  "topic": "Blue pottery of Jaipur",
+  "wiki": "Jaipur Blue Pottery"
+ },
+ {
+  "date": "2027-05-19",
+  "category": "nature",
+  "topic": "Thar desert",
+  "wiki": "Thar Desert"
+ },
+ {
+  "date": "2027-05-20",
+  "category": "mixed",
+  "topic": "Agra Fort",
+  "wiki": "Agra Fort"
+ },
+ {
+  "date": "2027-05-21",
+  "category": "history",
+  "topic": "Mahabalipuram shore monuments",
+  "wiki": "Mahabalipuram"
+ },
+ {
+  "date": "2027-05-22",
+  "category": "food",
+  "topic": "Goan vindaloo's Portuguese roots",
+  "wiki": "Vindaloo"
+ },
+ {
+  "date": "2027-05-23",
+  "category": "places",
+  "topic": "Hawa Mahal",
+  "wiki": "Hawa Mahal"
+ },
+ {
+  "date": "2027-05-24",
+  "category": "science",
+  "topic": "Indian Railways story",
+  "wiki": "Indian Railways"
+ },
+ {
+  "date": "2027-05-25",
+  "category": "culture",
+  "topic": "Phulkari",
+  "wiki": "Phulkari"
+ },
+ {
+  "date": "2027-05-26",
+  "category": "nature",
+  "topic": "Himalaya",
+  "wiki": "Himalayas"
+ },
+ {
+  "date": "2027-05-27",
+  "category": "mixed",
+  "topic": "Old Goa churches",
+  "wiki": "Churches and convents of Goa"
+ },
+ {
+  "date": "2027-05-28",
+  "category": "history",
+  "topic": "Pattadakal temples",
+  "wiki": "Pattadakal"
+ },
+ {
+  "date": "2027-05-29",
+  "category": "food",
+  "topic": "Assam tea and tea gardens",
+  "wiki": "Assam tea"
+ },
+ {
+  "date": "2027-05-30",
+  "category": "places",
+  "topic": "Orchha",
+  "wiki": "Orchha"
+ },
+ {
+  "date": "2027-05-31",
+  "category": "science",
+  "topic": "Pamban Bridge",
+  "wiki": "Pamban Bridge"
+ },
+ {
+  "date": "2027-06-01",
+  "category": "culture",
+  "topic": "Chikankari",
+  "wiki": "Chikankari"
+ },
+ {
+  "date": "2027-06-02",
+  "category": "nature",
+  "topic": "Ganga river",
+  "wiki": "Ganges"
+ },
+ {
+  "date": "2027-06-03",
+  "category": "mixed",
+  "topic": "Cellular Jail",
+  "wiki": "Cellular Jail"
+ },
+ {
+  "date": "2027-06-04",
+  "category": "history",
+  "topic": "Badami cave temples",
+  "wiki": "Badami cave temples"
+ },
+ {
+  "date": "2027-06-05",
+  "category": "food",
+  "topic": "Darjeeling tea",
+  "wiki": "Darjeeling tea"
+ },
+ {
+  "date": "2027-06-06",
+  "category": "places",
+  "topic": "Khajuraho",
+  "wiki": "Khajuraho Group of Monuments"
+ },
+ {
+  "date": "2027-06-07",
+  "category": "science",
+  "topic": "Howrah Bridge",
+  "wiki": "Howrah Bridge"
+ },
+ {
+  "date": "2027-06-08",
+  "category": "culture",
+  "topic": "Carpet of Kashmir",
+  "wiki": "Kashmir carpet"
+ },
+ {
+  "date": "2027-06-09",
+  "category": "nature",
+  "topic": "Yamuna",
+  "wiki": "Yamuna"
+ },
+ {
+  "date": "2027-06-10",
+  "category": "mixed",
+  "topic": "Dandi Salt March",
+  "wiki": "Salt March"
+ },
+ {
+  "date": "2027-06-11",
+  "category": "history",
+  "topic": "Halebidu Hoysaleswara",
+  "wiki": "Hoysaleswara Temple"
+ },
+ {
+  "date": "2027-06-12",
+  "category": "food",
+  "topic": "Filter coffee of South India",
+  "wiki": "Indian filter coffee"
+ },
+ {
+  "date": "2027-06-13",
+  "category": "places",
+  "topic": "Pachmarhi",
+  "wiki": "Pachmarhi"
+ },
+ {
+  "date": "2027-06-14",
+  "category": "science",
+  "topic": "Mumbai suburban railway",
+  "wiki": "Mumbai Suburban Railway"
+ },
+ {
+  "date": "2027-06-15",
+  "category": "culture",
+  "topic": "Sitar",
+  "wiki": "Sitar"
+ },
+ {
+  "date": "2027-06-16",
+  "category": "nature",
+  "topic": "Godavari",
+  "wiki": "Godavari"
+ },
+ {
+  "date": "2027-06-17",
+  "category": "mixed",
+  "topic": "Champaran Satyagraha",
+  "wiki": "Champaran Satyagraha"
+ },
+ {
+  "date": "2027-06-18",
+  "category": "history",
+  "topic": "Shravanabelagola",
+  "wiki": "Shravanabelagola"
+ },
+ {
+  "date": "2027-06-19",
+  "category": "food",
+  "topic": "Chikki of Lonavala",
+  "wiki": "Chikki"
+ },
+ {
+  "date": "2027-06-20",
+  "category": "places",
+  "topic": "Chitrakote Falls",
+  "wiki": "Chitrakote Falls"
+ },
+ {
+  "date": "2027-06-21",
+  "category": "events",
+  "topic": "International Yoga Day",
+  "wiki": "International Day of Yoga"
+ },
+ {
+  "date": "2027-06-22",
+  "category": "science",
+  "topic": "Delhi Metro",
+  "wiki": "Delhi Metro"
+ },
+ {
+  "date": "2027-06-23",
+  "category": "culture",
+  "topic": "Tabla",
+  "wiki": "Tabla"
+ },
+ {
+  "date": "2027-06-24",
+  "category": "nature",
+  "topic": "Kaveri",
+  "wiki": "Kaveri"
+ },
+ {
+  "date": "2027-06-25",
+  "category": "mixed",
+  "topic": "Sabarmati Ashram",
+  "wiki": "Sabarmati Ashram"
+ },
+ {
+  "date": "2027-06-26",
+  "category": "history",
+  "topic": "Velu Nachiyar, first queen to fight the British",
+  "wiki": "Velu Nachiyar"
+ },
+ {
+  "date": "2027-06-27",
+  "category": "food",
+  "topic": "Puran poli",
+  "wiki": "Puran poli"
+ },
+ {
+  "date": "2027-06-28",
+  "category": "places",
+  "topic": "Hirakud Dam and Chilika Lake",
+  "wiki": "Chilika Lake"
+ },
+ {
+  "date": "2027-06-29",
+  "category": "science",
+  "topic": "Bhakra Nangal Dam",
+  "wiki": "Bhakra Dam"
+ },
+ {
+  "date": "2027-06-30",
+  "category": "culture",
+  "topic": "Veena",
+  "wiki": "Saraswati veena"
+ },
+ {
+  "date": "2027-07-01",
+  "category": "nature",
+  "topic": "Krishna river",
+  "wiki": "Krishna River"
+ },
+ {
+  "date": "2027-07-02",
+  "category": "mixed",
+  "topic": "Kumbh Mela, the largest gathering",
+  "wiki": "Kumbh Mela"
+ },
+ {
+  "date": "2027-07-03",
+  "category": "history",
+  "topic": "Tipu Sultan's war rockets",
+  "wiki": "Mysorean rockets"
+ },
+ {
+  "date": "2027-07-04",
+  "category": "food",
+  "topic": "Misal pav of Maharashtra",
+  "wiki": "Misal pav"
+ },
+ {
+  "date": "2027-07-05",
+  "category": "events",
+  "topic": "Rath Yatra of Puri",
+  "wiki": "Puri Rath Yatra"
+ },
+ {
+  "date": "2027-07-06",
+  "category": "places",
+  "topic": "Puri beach and Konark",
+  "wiki": "Puri"
+ },
+ {
+  "date": "2027-07-07",
+  "category": "science",
+  "topic": "Kallanai Dam, 2000 years old",
+  "wiki": "Kallanai Dam"
+ },
+ {
+  "date": "2027-07-08",
+  "category": "culture",
+  "topic": "Shehnai",
+  "wiki": "Shehnai"
+ },
+ {
+  "date": "2027-07-09",
+  "category": "nature",
+  "topic": "Narmada",
+  "wiki": "Narmada River"
+ },
+ {
+  "date": "2027-07-10",
+  "category": "mixed",
+  "topic": "Nizam's Falaknuma Palace",
+  "wiki": "Falaknuma Palace"
+ },
+ {
+  "date": "2027-07-11",
+  "category": "history",
+  "topic": "Muziris spice port",
+  "wiki": "Muziris"
+ },
+ {
+  "date": "2027-07-12",
+  "category": "food",
+  "topic": "Pesarattu of Andhra",
+  "wiki": "Pesarattu"
+ },
+ {
+  "date": "2027-07-13",
+  "category": "places",
+  "topic": "Sundarbans",
+  "wiki": "Sundarbans"
+ },
+ {
+  "date": "2027-07-14",
+  "category": "science",
+  "topic": "Stepwell engineering",
+  "wiki": "Chand Baori"
+ },
+ {
+  "date": "2027-07-15",
+  "category": "culture",
+  "topic": "Carnatic music",
+  "wiki": "Carnatic music"
+ },
+ {
+  "date": "2027-07-16",
+  "category": "nature",
+  "topic": "Brahmaputra",
+  "wiki": "Brahmaputra River"
+ },
+ {
+  "date": "2027-07-17",
+  "category": "mixed",
+  "topic": "Jim Corbett National Park",
+  "wiki": "Jim Corbett National Park"
+ },
+ {
+  "date": "2027-07-18",
+  "category": "history",
+  "topic": "Qutb Minar",
+  "wiki": "Qutb Minar"
+ },
+ {
+  "date": "2027-07-19",
+  "category": "food",
+  "topic": "Gongura pickle",
+  "wiki": "Gongura"
+ },
+ {
+  "date": "2027-07-20",
+  "category": "places",
+  "topic": "Darjeeling toy train",
+  "wiki": "Darjeeling Himalayan Railway"
+ },
+ {
+  "date": "2027-07-21",
+  "category": "science",
+  "topic": "Indus water engineering",
+  "wiki": "Indus Valley Civilisation"
+ },
+ {
+  "date": "2027-07-22",
+  "category": "culture",
+  "topic": "Hindustani classical",
+  "wiki": "Hindustani classical music"
+ },
+ {
+  "date": "2027-07-23",
+  "category": "nature",
+  "topic": "Wular Lake",
+  "wiki": "Wular Lake"
+ },
+ {
+  "date": "2027-07-24",
+  "category": "mixed",
+  "topic": "Ranthambore tigers",
+  "wiki": "Ranthambore National Park"
+ },
+ {
+  "date": "2027-07-25",
+  "category": "history",
+  "topic": "Chittorgarh Fort",
+  "wiki": "Chittorgarh Fort"
+ },
+ {
+  "date": "2027-07-26",
+  "category": "food",
+  "topic": "Appam and stew",
+  "wiki": "Appam"
+ },
+ {
+  "date": "2027-07-27",
+  "category": "places",
+  "topic": "Living root bridges of Meghalaya",
+  "wiki": "Living root bridge"
+ },
+ {
+  "date": "2027-07-28",
+  "category": "science",
+  "topic": "Vedic mathematics myths and facts",
+  "wiki": "Vedic Mathematics"
+ },
+ {
+  "date": "2027-07-29",
+  "category": "culture",
+  "topic": "Baul singers",
+  "wiki": "Baul"
+ },
+ {
+  "date": "2027-07-30",
+  "category": "nature",
+  "topic": "Dal Lake",
+  "wiki": "Dal Lake"
+ },
+ {
+  "date": "2027-07-31",
+  "category": "history",
+  "topic": "Kumbhalgarh's long wall",
+  "wiki": "Kumbhalgarh"
+ },
+ {
+  "date": "2027-08-01",
+  "category": "food",
+  "topic": "Malabar parotta",
+  "wiki": "Parotta"
+ },
+ {
+  "date": "2027-08-02",
+  "category": "places",
+  "topic": "Dawki river",
+  "wiki": "Umngot River"
+ },
+ {
+  "date": "2027-08-03",
+  "category": "science",
+  "topic": "Pi in Indian mathematics",
+  "wiki": "Pi"
+ },
+ {
+  "date": "2027-08-04",
+  "category": "culture",
+  "topic": "Lavani",
+  "wiki": "Lavani"
+ },
+ {
+  "date": "2027-08-05",
+  "category": "nature",
+  "topic": "Western Ghats monsoon",
+  "wiki": "Monsoon of India"
+ },
+ {
+  "date": "2027-08-06",
+  "category": "history",
+  "topic": "Jantar Mantar Delhi",
+  "wiki": "Jantar Mantar, New Delhi"
+ },
+ {
+  "date": "2027-08-07",
+  "category": "food",
+  "topic": "Thalassery biryani",
+  "wiki": "Thalassery biryani"
+ },
+ {
+  "date": "2027-08-08",
+  "category": "places",
+  "topic": "Majuli island",
+  "wiki": "Majuli"
+ },
+ {
+  "date": "2027-08-09",
+  "category": "science",
+  "topic": "Sine and cosine in India",
+  "wiki": "Sine and cosine"
+ },
+ {
+  "date": "2027-08-10",
+  "category": "culture",
+  "topic": "Garba and dandiya",
+  "wiki": "Garba"
+ },
+ {
+  "date": "2027-08-11",
+  "category": "nature",
+  "topic": "Cherrapunji rain",
+  "wiki": "Cherrapunji"
+ },
+ {
+  "date": "2027-08-12",
+  "category": "history",
+  "topic": "Gujarat stepwells",
+  "wiki": "Stepwell"
+ },
+ {
+  "date": "2027-08-13",
+  "category": "food",
+  "topic": "Chettinad cuisine",
+  "wiki": "Chettinad cuisine"
+ },
+ {
+  "date": "2027-08-14",
+  "category": "places",
+  "topic": "Ziro valley",
+  "wiki": "Ziro"
+ },
+ {
+  "date": "2027-08-15",
+  "category": "events",
+  "topic": "Independence Day",
+  "wiki": "Independence Day (India)"
+ },
+ {
+  "date": "2027-08-16",
+  "category": "science",
+  "topic": "Decimal system",
+  "wiki": "Decimal"
+ },
+ {
+  "date": "2027-08-17",
+  "category": "culture",
+  "topic": "Bhangra",
+  "wiki": "Bhangra (dance)"
+ },
+ {
+  "date": "2027-08-18",
+  "category": "nature",
+  "topic": "Bamboo of the Northeast",
+  "wiki": "Bamboo"
+ },
+ {
+  "date": "2027-08-19",
+  "category": "history",
+  "topic": "Amaravati Stupa",
+  "wiki": "Amaravati Stupa"
+ },
+ {
+  "date": "2027-08-20",
+  "category": "events",
+  "topic": "Raksha Bandhan",
+  "wiki": "Raksha Bandhan"
+ },
+ {
+  "date": "2027-08-21",
+  "category": "food",
+  "topic": "Pongal dish of Tamil Nadu",
+  "wiki": "Pongal (dish)"
+ },
+ {
+  "date": "2027-08-22",
+  "category": "places",
+  "topic": "Tawang monastery",
+  "wiki": "Tawang Monastery"
+ },
+ {
+  "date": "2027-08-23",
+  "category": "science",
+  "topic": "Ancient Indian ships",
+  "wiki": "Maritime history of India"
+ },
+ {
+  "date": "2027-08-24",
+  "category": "culture",
+  "topic": "Ghoomar",
+  "wiki": "Ghoomar"
+ },
+ {
+  "date": "2027-08-25",
+  "category": "events",
+  "topic": "Janmashtami dahi handi",
+  "wiki": "Dahi Handi"
+ },
+ {
+  "date": "2027-08-26",
+  "category": "nature",
+  "topic": "Banyan tree of Kolkata",
+  "wiki": "Great Banyan"
+ },
+ {
+  "date": "2027-08-27",
+  "category": "history",
+  "topic": "Bhimbetka rock shelters",
+  "wiki": "Bhimbetka rock shelters"
+ },
+ {
+  "date": "2027-08-28",
+  "category": "food",
+  "topic": "Baingan bharta",
+  "wiki": "Baingan bharta"
+ },
+ {
+  "date": "2027-08-29",
+  "category": "places",
+  "topic": "Loktak Lake floating islands",
+  "wiki": "Loktak Lake"
+ },
+ {
+  "date": "2027-08-30",
+  "category": "science",
+  "topic": "Sanskrit grammar of Panini",
+  "wiki": "Pāṇini"
+ },
+ {
+  "date": "2027-08-31",
+  "category": "culture",
+  "topic": "Chhau dance",
+  "wiki": "Chhau"
+ },
+ {
+  "date": "2027-09-01",
+  "category": "nature",
+  "topic": "Coffee plant of Chikmagalur",
+  "wiki": "Coffee production in India"
+ },
+ {
+  "date": "2027-09-02",
+  "category": "history",
+  "topic": "Kalinga War",
+  "wiki": "Kalinga War"
+ },
+ {
+  "date": "2027-09-03",
+  "category": "food",
+  "topic": "Poha of Indore",
+  "wiki": "Poha"
+ },
+ {
+  "date": "2027-09-04",
+  "category": "events",
+  "topic": "Ganesh Chaturthi in Pune and Mumbai",
+  "wiki": "Ganesh Chaturthi"
+ },
+ {
+  "date": "2027-09-05",
+  "category": "places",
+  "topic": "Gurez valley",
+  "wiki": "Gurez"
+ },
+ {
+  "date": "2027-09-06",
+  "category": "science",
+  "topic": "Cotton and muslin of Dhaka",
+  "wiki": "Muslin"
+ },
+ {
+  "date": "2027-09-07",
+  "category": "culture",
+  "topic": "Bihu dance",
+  "wiki": "Bihu"
+ },
+ {
+  "date": "2027-09-08",
+  "category": "nature",
+  "topic": "Cardamom hills",
+  "wiki": "Cardamom Hills"
+ },
+ {
+  "date": "2027-09-09",
+  "category": "history",
+  "topic": "Pataliputra, the Mauryan capital",
+  "wiki": "Pataliputra"
+ },
+ {
+  "date": "2027-09-10",
+  "category": "food",
+  "topic": "Indore Sarafa night market",
+  "wiki": "Sarafa Bazaar"
+ },
+ {
+  "date": "2027-09-11",
+  "category": "places",
+  "topic": "Spiti Valley",
+  "wiki": "Spiti Valley"
+ },
+ {
+  "date": "2027-09-12",
+  "category": "events",
+  "topic": "Onam and the pookalam",
+  "wiki": "Onam"
+ },
+ {
+  "date": "2027-09-13",
+  "category": "science",
+  "topic": "Kashmiri shawl pashmina",
+  "wiki": "Pashmina"
+ },
+ {
+  "date": "2027-09-14",
+  "category": "culture",
+  "topic": "Theyyam",
+  "wiki": "Theyyam"
+ },
+ {
+  "date": "2027-09-15",
+  "category": "nature",
+  "topic": "Spice garden",
+  "wiki": "Spice"
+ },
+ {
+  "date": "2027-09-16",
+  "category": "history",
+  "topic": "Gupta gold coins",
+  "wiki": "Gupta Empire"
+ },
+ {
+  "date": "2027-09-17",
+  "category": "food",
+  "topic": "Momos of the Himalaya",
+  "wiki": "Momo (food)"
+ },
+ {
+  "date": "2027-09-18",
+  "category": "places",
+  "topic": "Leh Ladakh",
+  "wiki": "Ladakh"
+ },
+ {
+  "date": "2027-09-19",
+  "category": "science",
+  "topic": "Coir industry",
+  "wiki": "Coir"
+ },
+ {
+  "date": "2027-09-20",
+  "category": "culture",
+  "topic": "Pandavani",
+  "wiki": "Pandavani"
+ },
+ {
+  "date": "2027-09-21",
+  "category": "nature",
+  "topic": "Neem",
+  "wiki": "Azadirachta indica"
+ },
+ {
+  "date": "2027-09-22",
+  "category": "history",
+  "topic": "Mamankam festival of Kerala",
+  "wiki": "Mamankam"
+ },
+ {
+  "date": "2027-09-23",
+  "category": "food",
+  "topic": "Thukpa",
+  "wiki": "Thukpa"
+ },
+ {
+  "date": "2027-09-24",
+  "category": "places",
+  "topic": "Pangong Lake",
+  "wiki": "Pangong Tso"
+ },
+ {
+  "date": "2027-09-25",
+  "category": "science",
+  "topic": "Spices trade",
+  "wiki": "Spice trade"
+ },
+ {
+  "date": "2027-09-26",
+  "category": "culture",
+  "topic": "Puppetry of Rajasthan",
+  "wiki": "Kathputli"
+ },
+ {
+  "date": "2027-09-27",
+  "category": "nature",
+  "topic": "Tulsi",
+  "wiki": "Ocimum tenuiflorum"
+ },
+ {
+  "date": "2027-09-28",
+  "category": "history",
+  "topic": "Krishnadevaraya",
+  "wiki": "Krishnadevaraya"
+ },
+ {
+  "date": "2027-09-29",
+  "category": "food",
+  "topic": "Bamboo shoot cooking in Northeast",
+  "wiki": "Bamboo shoot"
+ },
+ {
+  "date": "2027-09-30",
+  "category": "places",
+  "topic": "Rishikesh",
+  "wiki": "Rishikesh"
+ },
+ {
+  "date": "2027-10-01",
+  "category": "science",
+  "topic": "Green revolution",
+  "wiki": "Green Revolution in India"
+ },
+ {
+  "date": "2027-10-02",
+  "category": "events",
+  "topic": "Gandhi Jayanti",
+  "wiki": "Mahatma Gandhi"
+ },
+ {
+  "date": "2027-10-03",
+  "category": "culture",
+  "topic": "Tholu bommalata",
+  "wiki": "Tholu Bommalata"
+ },
+ {
+  "date": "2027-10-04",
+  "category": "nature",
+  "topic": "Mahua",
+  "wiki": "Madhuca longifolia"
+ },
+ {
+  "date": "2027-10-05",
+  "category": "history",
+  "topic": "Rani Durgavati",
+  "wiki": "Rani Durgavati"
+ },
+ {
+  "date": "2027-10-06",
+  "category": "food",
+  "topic": "Black rice of Manipur",
+  "wiki": "Chak-hao"
+ },
+ {
+  "date": "2027-10-07",
+  "category": "places",
+  "topic": "Valley of Flowers",
+  "wiki": "Valley of Flowers National Park"
+ },
+ {
+  "date": "2027-10-08",
+  "category": "science",
+  "topic": "White revolution Amul",
+  "wiki": "Amul"
+ },
+ {
+  "date": "2027-10-09",
+  "category": "events",
+  "topic": "Mysuru Dasara",
+  "wiki": "Mysore Dasara"
+ },
+ {
+  "date": "2027-10-10",
+  "category": "events",
+  "topic": "Durga Puja in Kolkata",
+  "wiki": "Durga Puja"
+ },
+ {
+  "date": "2027-10-11",
+  "category": "culture",
+  "topic": "Gond art",
+  "wiki": "Gond art"
+ },
+ {
+  "date": "2027-10-12",
+  "category": "nature",
+  "topic": "Sal forests",
+  "wiki": "Shorea robusta"
+ },
+ {
+  "date": "2027-10-13",
+  "category": "history",
+  "topic": "Bhaskaracharya",
+  "wiki": "Bhāskara II"
+ },
+ {
+  "date": "2027-10-14",
+  "category": "food",
+  "topic": "Sandesh of Bengal",
+  "wiki": "Sandesh (confectionery)"
+ },
+ {
+  "date": "2027-10-15",
+  "category": "places",
+  "topic": "Kasol and Parvati valley",
+  "wiki": "Parvati Valley"
+ },
+ {
+  "date": "2027-10-16",
+  "category": "science",
+  "topic": "UPI payments",
+  "wiki": "Unified Payments Interface"
+ },
+ {
+  "date": "2027-10-17",
+  "category": "culture",
+  "topic": "Miniature paintings",
+  "wiki": "Rajput painting"
+ },
+ {
+  "date": "2027-10-18",
+  "category": "nature",
+  "topic": "Teak of Kerala",
+  "wiki": "Teak"
+ },
+ {
+  "date": "2027-10-19",
+  "category": "history",
+  "topic": "Madhava and early calculus",
+  "wiki": "Madhava of Sangamagrama"
+ },
+ {
+  "date": "2027-10-20",
+  "category": "food",
+  "topic": "Mishti doi",
+  "wiki": "Mishti doi"
+ },
+ {
+  "date": "2027-10-21",
+  "category": "places",
+  "topic": "Chail",
+  "wiki": "Chail"
+ },
+ {
+  "date": "2027-10-22",
+  "category": "science",
+  "topic": "Aadhaar",
+  "wiki": "Aadhaar"
+ },
+ {
+  "date": "2027-10-23",
+  "category": "culture",
+  "topic": "Mughal gardens",
+  "wiki": "Mughal gardens"
+ },
+ {
+  "date": "2027-10-24",
+  "category": "nature",
+  "topic": "Sandalwood tree",
+  "wiki": "Santalum album"
+ },
+ {
+  "date": "2027-10-25",
+  "category": "history",
+  "topic": "Bakhshali manuscript and zero",
+  "wiki": "Bakhshali manuscript"
+ },
+ {
+  "date": "2027-10-26",
+  "category": "food",
+  "topic": "Litchi of Muzaffarpur",
+  "wiki": "Lychee"
+ },
+ {
+  "date": "2027-10-27",
+  "category": "places",
+  "topic": "Andaman Radhanagar beach",
+  "wiki": "Radhanagar Beach"
+ },
+ {
+  "date": "2027-10-28",
+  "category": "science",
+  "topic": "Cricket in India",
+  "wiki": "Cricket in India"
+ },
+ {
+  "date": "2027-10-29",
+  "category": "events",
+  "topic": "Diwali around India",
+  "wiki": "Diwali"
+ },
+ {
+  "date": "2027-10-30",
+  "category": "culture",
+  "topic": "Sandalwood carving",
+  "wiki": "Sandalwood"
+ },
+ {
+  "date": "2027-10-31",
+  "category": "nature",
+  "topic": "Coconut",
+  "wiki": "Coconut"
+ },
+ {
+  "date": "2027-11-01",
+  "category": "history",
+  "topic": "Hampi Vittala stone chariot",
+  "wiki": "Vittala Temple"
+ },
+ {
+  "date": "2027-11-02",
+  "category": "food",
+  "topic": "Alphonso mango",
+  "wiki": "Alphonso (mango)"
+ },
+ {
+  "date": "2027-11-03",
+  "category": "places",
+  "topic": "Lakshadweep",
+  "wiki": "Lakshadweep"
+ },
+ {
+  "date": "2027-11-04",
+  "category": "science",
+  "topic": "Hockey golden era",
+  "wiki": "India men's national field hockey team"
+ },
+ {
+  "date": "2027-11-05",
+  "category": "culture",
+  "topic": "Rosewood inlay",
+  "wiki": "Mysore rosewood inlay"
+ },
+ {
+  "date": "2027-11-06",
+  "category": "nature",
+  "topic": "Bamboo flowering in Mizoram",
+  "wiki": "Mautam"
+ },
+ {
+  "date": "2027-11-07",
+  "category": "history",
+  "topic": "Daulatabad Fort",
+  "wiki": "Daulatabad Fort"
+ },
+ {
+  "date": "2027-11-08",
+  "category": "food",
+  "topic": "Banarasi lassi and kulhad",
+  "wiki": "Lassi"
+ },
+ {
+  "date": "2027-11-09",
+  "category": "places",
+  "topic": "Hemis monastery",
+  "wiki": "Hemis Monastery"
+ },
+ {
+  "date": "2027-11-10",
+  "category": "science",
+  "topic": "Kabaddi",
+  "wiki": "Kabaddi"
+ },
+ {
+  "date": "2027-11-11",
+  "category": "culture",
+  "topic": "Kolam and rangoli",
+  "wiki": "Kolam"
+ },
+ {
+  "date": "2027-11-12",
+  "category": "events",
+  "topic": "Hornbill festival of Nagaland",
+  "wiki": "Hornbill Festival"
+ },
+ {
+  "date": "2027-11-13",
+  "category": "nature",
+  "topic": "Fireflies of Western Ghats",
+  "wiki": "Firefly"
+ },
+ {
+  "date": "2027-11-14",
+  "category": "events",
+  "topic": "Children's Day",
+  "wiki": "Children's Day"
+ },
+ {
+  "date": "2027-11-15",
+  "category": "events",
+  "topic": "Kartik Purnima and Pushkar fair",
+  "wiki": "Pushkar Fair"
+ },
+ {
+  "date": "2027-11-16",
+  "category": "history",
+  "topic": "Gingee Fort",
+  "wiki": "Gingee Fort"
+ },
+ {
+  "date": "2027-11-17",
+  "category": "food",
+  "topic": "Amritsari kulcha",
+  "wiki": "Kulcha"
+ },
+ {
+  "date": "2027-11-18",
+  "category": "places",
+  "topic": "Mysuru Palace",
+  "wiki": "Mysore Palace"
+ },
+ {
+  "date": "2027-11-19",
+  "category": "science",
+  "topic": "Mallakhamba",
+  "wiki": "Mallakhamba"
+ },
+ {
+  "date": "2027-11-20",
+  "category": "culture",
+  "topic": "Mehndi",
+  "wiki": "Henna"
+ },
+ {
+  "date": "2027-11-21",
+  "category": "nature",
+  "topic": "Monsoon waterfalls",
+  "wiki": "Waterfall"
+ },
+ {
+  "date": "2027-11-22",
+  "category": "history",
+  "topic": "Kangra Fort",
+  "wiki": "Kangra Fort"
+ },
+ {
+  "date": "2027-11-23",
+  "category": "food",
+  "topic": "Kachori of Jodhpur",
+  "wiki": "Kachori"
+ },
+ {
+  "date": "2027-11-24",
+  "category": "places",
+  "topic": "Udaipur lakes",
+  "wiki": "Lake Pichola"
+ },
+ {
+  "date": "2027-11-25",
+  "category": "science",
+  "topic": "Kalaripayattu",
+  "wiki": "Kalaripayattu"
+ },
+ {
+  "date": "2027-11-26",
+  "category": "culture",
+  "topic": "Bindi and jewellery",
+  "wiki": "Indian jewellery"
+ },
+ {
+  "date": "2027-11-27",
+  "category": "nature",
+  "topic": "Kerala houseboat",
+  "wiki": "Kettuvallam"
+ },
+ {
+  "date": "2027-11-28",
+  "category": "history",
+  "topic": "Raigad Fort",
+  "wiki": "Raigad Fort"
+ },
+ {
+  "date": "2027-11-29",
+  "category": "food",
+  "topic": "Peda of Mathura",
+  "wiki": "Peda"
+ },
+ {
+  "date": "2027-11-30",
+  "category": "places",
+  "topic": "Mandu",
+  "wiki": "Mandu, India"
+ },
+ {
+  "date": "2027-12-01",
+  "category": "culture",
+  "topic": "Temple jewellery",
+  "wiki": "Temple jewellery"
+ },
+ {
+  "date": "2027-12-02",
+  "category": "nature",
+  "topic": "Monsoon trek Kudremukh",
+  "wiki": "Kudremukh"
+ },
+ {
+  "date": "2027-12-03",
+  "category": "history",
+  "topic": "Vikramshila University",
+  "wiki": "Vikramashila"
+ },
+ {
+  "date": "2027-12-04",
+  "category": "food",
+  "topic": "Thali, a full meal on one plate",
+  "wiki": "Thali"
+ }
+]

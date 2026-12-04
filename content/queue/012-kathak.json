@@ -1,0 +1,71 @@
+{
+  "id": "012-kathak",
+  "title": "कथा सुनाने वाला नृत्य, जो दरबार तक पहुँचा | Kathak",
+  "overlay": "कहानी सुनाता नृत्य",
+  "thumb_text": "कथक की\n*कहानी*",
+  "hook": "एक नृत्य, जो कभी कथा सुनाता था और फिर बड़े दरबारों तक पहुँचा।",
+  "scenes": [
+    {
+      "text": "एक नृत्य, जो कभी कथा सुनाता था और फिर बड़े दरबारों तक पहुँचा।",
+      "image_queries": [
+        "Kathak dance",
+        "Kathak performer"
+      ]
+    },
+    {
+      "text": "इसका नाम कथक है, जो 'कथा' शब्द से जुड़ा है, यानी कहानी सुनाने वाले कलाकार।",
+      "image_queries": [
+        "Kathak dancer pose",
+        "Kathak ghungroo"
+      ]
+    },
+    {
+      "text": "उत्तर भारत में कथावाचक गाकर, हाव-भाव दिखाकर और ताल के साथ कहानियाँ सुनाते थे। यहीं से यह नृत्य बना।",
+      "image_queries": [
+        "Kathak storytelling",
+        "Kathak recital"
+      ]
+    },
+    {
+      "text": "समय के साथ कथक की कई घराना शैलियाँ बनीं, जैसे जयपुर, लखनऊ और बनारस।",
+      "image_queries": [
+        "Birju Maharaj Kathak",
+        "Kathak Lucknow gharana"
+      ]
+    },
+    {
+      "text": "इसमें तेज़ चक्कर, पैरों की थाप और घुँघरुओं की आवाज़, तबले के साथ मुकाबला करती है।",
+      "image_queries": [
+        "Kathak spin",
+        "Kathak tabla"
+      ]
+    },
+    {
+      "text": "आज कथक भारत के शास्त्रीय नृत्यों में गिना जाता है। क्या आपने कभी कथक देखा है?",
+      "image_queries": [
+        "Kathak Sangeet Natak Akademi",
+        "Kathak stage"
+      ]
+    }
+  ],
+  "description": "कथक, उत्तर भारत का शास्त्रीय नृत्य, जिसकी जड़ें कथा सुनाने की परंपरा में हैं।",
+  "tags": [
+    "Kathak",
+    "Indian classical dance",
+    "Kathak dance",
+    "Indian culture",
+    "dance India",
+    "history shorts",
+    "हिंदी",
+    "कथक"
+  ],
+  "hashtags": [
+    "#कथक",
+    "#IndianDance",
+    "#IndianCulture"
+  ],
+  "sources": [
+    "Wikipedia – Kathak: https://en.wikipedia.org/wiki/Kathak",
+    "Indian Culture Portal – Kathak: https://indianculture.gov.in/classical-dances-of-india/title=Kathak/nid=3001152"
+  ]
+}

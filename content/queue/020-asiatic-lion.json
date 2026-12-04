@@ -1,0 +1,72 @@
+{
+  "id": "020-asiatic-lion",
+  "title": "दुनिया में जंगली एशियाई शेर सिर्फ़ यहीं हैं | Gir",
+  "overlay": "सिर्फ़ गुजरात में शेर",
+  "thumb_text": "जंगली शेर\n*सिर्फ़ एक जगह*",
+  "hook": "पूरी दुनिया में जंगली एशियाई शेर सिर्फ़ भारत के एक राज्य में मिलते हैं।",
+  "scenes": [
+    {
+      "text": "पूरी दुनिया में जंगली एशियाई शेर सिर्फ़ भारत के एक राज्य में मिलते हैं।",
+      "image_queries": [
+        "Asiatic lion",
+        "Asiatic lion Gir"
+      ]
+    },
+    {
+      "text": "यह राज्य है गुजरात, और सबसे मशहूर ठिकाना है गिर राष्ट्रीय उद्यान।",
+      "image_queries": [
+        "Gir National Park",
+        "Gir forest lion"
+      ]
+    },
+    {
+      "text": "कभी इनकी संख्या बहुत कम बची थी, और इन्हें बचाने की कोशिशें बीसवीं सदी में तेज़ हुईं।",
+      "image_queries": [
+        "Asiatic lioness",
+        "Gir lion pride"
+      ]
+    },
+    {
+      "text": "साल दो हज़ार बीस की गणना में गुजरात में छह सौ चौहत्तर शेर गिने गए।",
+      "image_queries": [
+        "Lion Gujarat",
+        "Asiatic lion cub"
+      ]
+    },
+    {
+      "text": "दो हज़ार पच्चीस की गणना में यह संख्या बढ़कर क़रीब आठ सौ इक्यानवे बताई गई।",
+      "image_queries": [
+        "Gir safari",
+        "Asiatic lion male"
+      ]
+    },
+    {
+      "text": "अब ये शेर गिर के बाहर भी दिखने लगे हैं। क्या आप गिर जाना चाहेंगे?",
+      "image_queries": [
+        "Gir jungle",
+        "Asiatic lion walking"
+      ]
+    }
+  ],
+  "description": "एशियाई शेर जंगल में सिर्फ़ गुजरात में मिलते हैं; 2020 में 674 और 2025 की गणना में लगभग 891 शेर बताए गए।",
+  "tags": [
+    "Asiatic lion",
+    "Gir National Park",
+    "Gujarat",
+    "wildlife India",
+    "nature",
+    "history shorts",
+    "हिंदी",
+    "शेर"
+  ],
+  "hashtags": [
+    "#गिर",
+    "#AsiaticLion",
+    "#WildlifeIndia"
+  ],
+  "sources": [
+    "Business Standard – Gujarat's lion count rises to 674 (2020): https://business-standard.com/article/current-affairs/guj-s-lion-count-rises-to-674-from-523-pm-hopes-positive-trend-continues-120061100126_1.html",
+    "Tribune – Asiatic lion numbers touch 891: https://www.tribuneindia.com/news/delhi/asiatic-lion-numbers-in-gujarat-increase-32-in-5-yrs-touch-891/amp",
+    "Wikipedia – Asiatic lion: https://en.wikipedia.org/wiki/Asiatic_lion"
+  ]
+}

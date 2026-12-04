@@ -1,0 +1,72 @@
+{
+  "id": "019-bharatanatyam",
+  "title": "जिस नृत्य की थाप सदियों से मंदिरों में गूँजी | Bharatanatyam",
+  "overlay": "तमिल मंदिर का नृत्य",
+  "thumb_text": "भरतनाट्यम\n*की जड़ें*",
+  "hook": "एक नृत्य, जिसकी थाप सदियों से तमिलनाडु के मंदिरों में गूँजती रही है।",
+  "scenes": [
+    {
+      "text": "एक नृत्य, जिसकी थाप सदियों से तमिलनाडु के मंदिरों में गूँजती रही है।",
+      "image_queries": [
+        "Bharatanatyam",
+        "Bharatanatyam dancer"
+      ]
+    },
+    {
+      "text": "इसका नाम है भरतनाट्यम, और इसकी जड़ें दक्षिण भारत की पुरानी मंदिर कला में हैं।",
+      "image_queries": [
+        "Bharatanatyam pose",
+        "Tamil temple dance"
+      ]
+    },
+    {
+      "text": "यह नृत्य नाट्यशास्त्र की परंपरा से जुड़ा है, जिसमें भाव, ताल और कथा तीनों साथ चलते हैं।",
+      "image_queries": [
+        "Bharatanatyam mudra",
+        "Bharatanatyam costume"
+      ]
+    },
+    {
+      "text": "पुराने समय में इसे सदिर या दासी अट्टम जैसे नामों से जाना जाता था।",
+      "image_queries": [
+        "Sadir attam",
+        "Bharatanatyam temple"
+      ]
+    },
+    {
+      "text": "बीसवीं सदी में रुक्मिणी देवी अरुंडेल और कलाक्षेत्र जैसी संस्थाओं ने इसे नए रूप में मंच तक पहुँचाया।",
+      "image_queries": [
+        "Kalakshetra Chennai",
+        "Rukmini Devi Arundale"
+      ]
+    },
+    {
+      "text": "आज दुनिया भर में लोग इसे सीखते हैं। क्या आप भरतनाट्यम की कोई मुद्रा पहचानते हैं?",
+      "image_queries": [
+        "Bharatanatyam stage",
+        "Bharatanatyam arangetram"
+      ]
+    }
+  ],
+  "description": "भरतनाट्यम, तमिलनाडु का शास्त्रीय नृत्य, जिसकी जड़ें मंदिर कला और नाट्यशास्त्र में हैं।",
+  "tags": [
+    "Bharatanatyam",
+    "Indian classical dance",
+    "Tamil Nadu",
+    "Indian culture",
+    "dance India",
+    "history shorts",
+    "हिंदी",
+    "भरतनाट्यम"
+  ],
+  "hashtags": [
+    "#भरतनाट्यम",
+    "#IndianDance",
+    "#TamilNadu"
+  ],
+  "sources": [
+    "Wikipedia – Bharatanatyam: https://en.wikipedia.org/wiki/Bharatanatyam",
+    "Indian Culture Portal – Sadir Attam to Bharatanatyam: https://indianculture.gov.in/stories/sadir-attam-bharatanatyam",
+    "Britannica – The Bharata natyam school: https://www.britannica.com/art/South-Asian-arts/The-bharata-natyam-school"
+  ]
+}

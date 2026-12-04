@@ -1,0 +1,71 @@
+{
+  "id": "009-jalebi",
+  "title": "जलेबी सचमुच भारतीय है? इसका सफ़र चौंका देगा | Jalebi",
+  "overlay": "जलेबी कहाँ से आई?",
+  "thumb_text": "जलेबी का\n*सच*",
+  "hook": "क्या जलेबी सच में पूरी तरह भारतीय मिठाई है? इसकी कहानी इतनी सीधी नहीं है।",
+  "scenes": [
+    {
+      "text": "क्या जलेबी सच में पूरी तरह भारतीय मिठाई है? इसकी कहानी इतनी सीधी नहीं है।",
+      "image_queries": [
+        "Jalebi",
+        "Jalebi sweet frying"
+      ]
+    },
+    {
+      "text": "मध्य-पूर्व की पुरानी रसोई-किताबों में ज़लाबिया नाम की एक तली हुई मीठी चीज़ मिलती है, जो जलेबी से मिलती-जुलती है।",
+      "image_queries": [
+        "Zalabiya sweet",
+        "Jalebi Indian sweet"
+      ]
+    },
+    {
+      "text": "माना जाता है कि सदियों पहले व्यापार और यात्राओं के साथ ऐसे नुस्ख़े एक देश से दूसरे देश तक पहुँचते रहे।",
+      "image_queries": [
+        "Spice trade route map",
+        "Indian sweet shop"
+      ]
+    },
+    {
+      "text": "पंद्रहवीं सदी के आसपास के एक भारतीय ग्रंथ में भी जलेबी जैसी मिठाई का ज़िक्र मिलता है।",
+      "image_queries": [
+        "Jalebi syrup",
+        "Jalebi street stall"
+      ]
+    },
+    {
+      "text": "भारत में इसमें नए स्वाद जुड़े। कहीं इसे रबड़ी के साथ खाते हैं, तो कहीं दही या गुजरात के फाफड़े के साथ।",
+      "image_queries": [
+        "Jalebi fafda",
+        "Jalebi rabri"
+      ]
+    },
+    {
+      "text": "यानी जलेबी सफ़र करके आई, और भारत की अपनी बन गई। आप इसे किसके साथ खाना पसंद करते हैं?",
+      "image_queries": [
+        "Jalebi plate",
+        "Jalebi Indian street food"
+      ]
+    }
+  ],
+  "description": "जलेबी का सफ़र: मध्य-पूर्व की ज़लाबिया से भारत की मशहूर मिठाई तक।",
+  "tags": [
+    "Jalebi",
+    "Indian sweets",
+    "food history",
+    "street food India",
+    "Indian food",
+    "history shorts",
+    "हिंदी",
+    "जलेबी"
+  ],
+  "hashtags": [
+    "#जलेबी",
+    "#IndianFood",
+    "#FoodHistory"
+  ],
+  "sources": [
+    "Wikipedia – Jalebi: https://en.wikipedia.org/wiki/Jalebi",
+    "The Better India – history of jalebi: https://thebetterindia.com/229721/jalebi-food-history-origin-persia-indian-desserts-recipe-say143"
+  ]
+}

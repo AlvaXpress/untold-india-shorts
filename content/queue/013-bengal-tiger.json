@@ -1,0 +1,72 @@
+{
+  "id": "013-bengal-tiger",
+  "title": "दुनिया के हर चार में से तीन बाघ भारत में हैं | Bengal Tiger",
+  "overlay": "3 में से 3 बाघ",
+  "thumb_text": "भारत के\n*3682 बाघ*",
+  "hook": "दुनिया के क़रीब हर चार में से तीन बाघ भारत में रहते हैं।",
+  "scenes": [
+    {
+      "text": "दुनिया के क़रीब हर चार में से तीन बाघ भारत में रहते हैं।",
+      "image_queries": [
+        "Bengal tiger",
+        "Bengal tiger India"
+      ]
+    },
+    {
+      "text": "साल दो हज़ार बाईस की गणना में भारत में तीन हज़ार छह सौ बयासी बाघ गिने गए।",
+      "image_queries": [
+        "Tiger Bandhavgarh",
+        "Royal Bengal tiger"
+      ]
+    },
+    {
+      "text": "सत्तर के दशक की शुरुआत में हालत बहुत ख़राब थी। शिकार और जंगल कटने से बाघ तेज़ी से घट रहे थे।",
+      "image_queries": [
+        "Tiger in forest India",
+        "Tiger cub India"
+      ]
+    },
+    {
+      "text": "तब उन्नीस सौ तिहत्तर में भारत ने 'प्रोजेक्ट टाइगर' शुरू किया, ताकि बाघों के लिए सुरक्षित जंगल बनें।",
+      "image_queries": [
+        "Project Tiger",
+        "Tiger reserve India"
+      ]
+    },
+    {
+      "text": "बाघ को देखने के लिए लोग कान्हा, बांधवगढ़, रणथंभौर और सुंदरबन जैसी जगहों पर जाते हैं।",
+      "image_queries": [
+        "Ranthambore tiger",
+        "Kanha tiger reserve"
+      ]
+    },
+    {
+      "text": "बाघ बचेंगे तो जंगल बचेंगे। आपका पसंदीदा टाइगर रिज़र्व कौन सा है?",
+      "image_queries": [
+        "Tiger jungle India",
+        "Sundarbans tiger"
+      ]
+    }
+  ],
+  "description": "भारत में 2022 की गणना में 3,682 बाघ गिने गए। प्रोजेक्ट टाइगर 1973 में शुरू हुआ था।",
+  "tags": [
+    "Bengal tiger",
+    "Project Tiger",
+    "tiger India",
+    "wildlife India",
+    "nature",
+    "history shorts",
+    "हिंदी",
+    "बाघ"
+  ],
+  "hashtags": [
+    "#बाघ",
+    "#BengalTiger",
+    "#WildlifeIndia"
+  ],
+  "sources": [
+    "Business Standard – India has 3,682 tigers (2023): https://www.business-standard.com/india-news/india-has-3682-tigers-home-to-75-of-global-numbers-tiger-census-data-123072900501_1.html",
+    "WWF – In India, a massive survey holds good news for tigers: https://www.worldwildlife.org/news/magazine/winter-2023/in-india-a-massive-survey-holds-good-news-for-tigers/",
+    "Wikipedia – Bengal tiger: https://en.wikipedia.org/wiki/Bengal_tiger"
+  ]
+}

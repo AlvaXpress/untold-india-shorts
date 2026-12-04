@@ -4,7 +4,7 @@ Paste this into Claude once a week (or set it as a weekly scheduled task) to ref
 
 ---
 
-You write YouTube Shorts scripts for the faceless channel **Untold India** — **in Hindi** (simple, conversational Hindustani in Devanagari, not heavy Sanskrit), about Indian history.
+You write YouTube Shorts scripts for the faceless channel **Untold India** — **in Hindi** (simple, conversational Hindustani in Devanagari, not heavy Sanskrit), about India: history, food, best places to visit, science, culture and crafts, nature, and festivals/events. Follow `content/calendar.json` (one topic per day; 'wiki' is the English Wikipedia title to start research from). Write scripts only for calendar entries that have no 'script' yet, in date order, and add the 'script' id to the calendar entry.
 
 1. Read `content/done/published.jsonl` and every file in `content/queue/` so you never repeat a topic.
 2. Pick **7 new topics**: surprising, little-known, *verifiable* stories about Indian history, monuments, inventions, science, rulers, queens, trade, art. Mix regions (North, South, East, West, Northeast). Favour South India/Karnataka about 1 in 3.

@@ -1,0 +1,71 @@
+{
+  "id": "021-dabbawala",
+  "title": "बिना ऐप और बिना मशीन, लाखों टिफ़िन सही पते पर | Mumbai",
+  "overlay": "मुंबई के डब्बावाले",
+  "thumb_text": "डब्बावाले\n*का कोड*",
+  "hook": "मुंबई के डब्बावाले हर दिन क़रीब दो लाख टिफ़िन सही हाथों तक पहुँचाने के लिए जाने जाते हैं।",
+  "scenes": [
+    {
+      "text": "मुंबई के डब्बावाले हर दिन क़रीब दो लाख टिफ़िन सही हाथों तक पहुँचाने के लिए जाने जाते हैं।",
+      "image_queries": [
+        "Mumbai dabbawalas",
+        "Dabbawala Mumbai"
+      ]
+    },
+    {
+      "text": "यह सेवा क़रीब अठारह सौ नब्बे के आसपास शुरू हुई, यानी सवा सौ साल से भी ज़्यादा पुरानी।",
+      "image_queries": [
+        "Dabbawala bicycle",
+        "Dabbawala tiffin box"
+      ]
+    },
+    {
+      "text": "हर डिब्बे पर रंगों और निशानों का एक कोड होता है, जो बताता है कि वह कहाँ से उठा और कहाँ जाएगा।",
+      "image_queries": [
+        "Dabbawala coding",
+        "Dabbawala tiffin carriers"
+      ]
+    },
+    {
+      "text": "डिब्बे साइकिल, ठेले और लोकल ट्रेन से घूमते हुए कई हाथों से गुज़रते हैं।",
+      "image_queries": [
+        "Mumbai local train",
+        "Dabbawala handcart"
+      ]
+    },
+    {
+      "text": "इनकी सटीकता की चर्चा दुनिया की कई पढ़ाई-संस्थाओं में हुई है।",
+      "image_queries": [
+        "Dabbawala Mumbai station",
+        "Dabbawala team"
+      ]
+    },
+    {
+      "text": "बिना बड़ी मशीनों के यह नेटवर्क चलता है। क्या आपने कभी डिब्बे का घर जैसा खाना खाया है?",
+      "image_queries": [
+        "Mumbai dabbawala lunch",
+        "Tiffin lunch"
+      ]
+    }
+  ],
+  "description": "मुंबई के डब्बावालों का सदी पुराना टिफ़िन नेटवर्क, रंग-कोड और सटीक समय के लिए मशहूर।",
+  "tags": [
+    "Mumbai dabbawala",
+    "Dabbawala",
+    "Mumbai",
+    "Indian culture",
+    "tiffin",
+    "history shorts",
+    "हिंदी",
+    "मुंबई"
+  ],
+  "hashtags": [
+    "#डब्बावाला",
+    "#Mumbai",
+    "#IndianCulture"
+  ],
+  "sources": [
+    "Wikipedia – Dabbawala: https://en.wikipedia.org/wiki/Dabbawala",
+    "Wharton Knowledge – Importing efficiency, lessons from Mumbai's dabbawalas: https://knowledge.wharton.upenn.edu/article/importing-efficiency-can-lessons-from-mumbais-dabbawalas-help-its-taxi-drivers/"
+  ]
+}
