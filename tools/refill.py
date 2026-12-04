@@ -45,7 +45,7 @@ SOURCE TEXT (Wikipedia: {w['title']}):
 {w['text']}"""
 
 def llm(msg):
-    body = json.dumps({"model": MODEL, "temperature": 0.4, "response_format": {"type": "json_object"},
+    body = json.dumps({"model": MODEL, "temperature": 0.4,
                        "messages": [{"role": "user", "content": msg}]}).encode()
     for attempt in range(4):
         req = urllib.request.Request("https://models.github.ai/inference/chat/completions", data=body, method="POST",
@@ -53,7 +53,11 @@ def llm(msg):
                      "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
         try:
             with urllib.request.urlopen(req, timeout=120) as f:
-                return json.loads(json.loads(f.read().decode())["choices"][0]["message"]["content"])
+                raw = f.read().decode()
+            msgc = (json.loads(raw)["choices"][0]["message"].get("content") or "")
+            m = re.search(r"\{.*\}", msgc, re.S)
+            if not m: print("LLM EMPTY/NO JSON, raw:", raw[:400]); time.sleep(10); continue
+            return json.loads(m.group(0))
         except urllib.error.HTTPError as e:
             err = e.read().decode()[:300]; print("LLM HTTP", e.code, err)
             if e.code in (429, 500, 502, 503): time.sleep(20 * (attempt + 1)); continue
