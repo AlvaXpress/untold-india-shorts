@@ -64,6 +64,7 @@ def llm(msg):
             raise
     raise RuntimeError("model unavailable")
 
+sys.stdout.reconfigure(line_buffering=True)
 def main():
     have = sorted(p.stem for p in QUEUE.glob("*.json"))
     print("in queue:", len(have))
@@ -90,7 +91,7 @@ def main():
             (QUEUE / (s["id"] + ".json")).write_text(json.dumps(s, ensure_ascii=False, indent=2), encoding="utf-8")
             e["script"] = s["id"]; made += 1; print("OK", s["id"], s["title"])
         except Exception as ex:
-            print("failed:", repr(ex)[:300])
+            import traceback; print("failed:", repr(ex)[:300]); traceback.print_exc()
     CAL.write_text(json.dumps(cal, ensure_ascii=False, indent=1), encoding="utf-8")
     print("\nmade", made); return 0
 sys.exit(main())
