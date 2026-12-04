@@ -267,7 +267,8 @@
   "date": "2027-01-15",
   "category": "events",
   "topic": "Pongal harvest festival",
-  "wiki": "Pongal"
+  "wiki": "Pongal",
+  "skipped": "thin source"
  },
  {
   "date": "2027-01-16",
@@ -345,7 +346,8 @@
   "date": "2027-01-28",
   "category": "places",
   "topic": "Lepakshi's hanging pillar",
-  "wiki": "Lepakshi"
+  "wiki": "Lepakshi",
+  "skipped": "thin source"
  },
  {
   "date": "2027-01-29",
@@ -423,7 +425,8 @@
   "date": "2027-02-10",
   "category": "food",
   "topic": "Dal baati churma",
-  "wiki": "Dal baati churma"
+  "wiki": "Dal baati churma",
+  "skipped": "thin source"
  },
  {
   "date": "2027-02-11",
@@ -555,7 +558,8 @@
   "date": "2027-03-04",
   "category": "history",
   "topic": "Ahom Moidams of Charaideo",
-  "wiki": "Charaideo Moidams"
+  "wiki": "Charaideo Moidams",
+  "skipped": "thin source"
  },
  {
   "date": "2027-03-05",
@@ -1005,7 +1009,8 @@
   "date": "2027-05-18",
   "category": "culture",
   "topic": "Blue pottery of Jaipur",
-  "wiki": "Jaipur Blue Pottery"
+  "wiki": "Jaipur Blue Pottery",
+  "skipped": "thin source"
  },
  {
   "date": "2027-05-19",
@@ -1131,7 +1136,8 @@
   "date": "2027-06-08",
   "category": "culture",
   "topic": "Carpet of Kashmir",
-  "wiki": "Kashmir carpet"
+  "wiki": "Kashmir carpet",
+  "skipped": "thin source"
  },
  {
   "date": "2027-06-09",
@@ -1293,13 +1299,15 @@
   "date": "2027-07-05",
   "category": "events",
   "topic": "Rath Yatra of Puri",
-  "wiki": "Puri Rath Yatra"
+  "wiki": "Puri Rath Yatra",
+  "skipped": "thin source"
  },
  {
   "date": "2027-07-06",
   "category": "places",
   "topic": "Puri beach and Konark",
-  "wiki": "Puri"
+  "wiki": "Puri",
+  "skipped": "no second source"
  },
  {
   "date": "2027-07-07",
@@ -1509,7 +1517,8 @@
   "date": "2027-08-10",
   "category": "culture",
   "topic": "Garba and dandiya",
-  "wiki": "Garba"
+  "wiki": "Garba",
+  "skipped": "no second source"
  },
  {
   "date": "2027-08-11",
@@ -1605,7 +1614,8 @@
   "date": "2027-08-26",
   "category": "nature",
   "topic": "Banyan tree of Kolkata",
-  "wiki": "Great Banyan"
+  "wiki": "Great Banyan",
+  "skipped": "thin source"
  },
  {
   "date": "2027-08-27",
@@ -1653,7 +1663,8 @@
   "date": "2027-09-03",
   "category": "food",
   "topic": "Poha of Indore",
-  "wiki": "Poha"
+  "wiki": "Poha",
+  "skipped": "thin source"
  },
  {
   "date": "2027-09-04",
@@ -1791,7 +1802,8 @@
   "date": "2027-09-26",
   "category": "culture",
   "topic": "Puppetry of Rajasthan",
-  "wiki": "Kathputli"
+  "wiki": "Kathputli",
+  "skipped": "thin source"
  },
  {
   "date": "2027-09-27",
@@ -1851,7 +1863,8 @@
   "date": "2027-10-06",
   "category": "food",
   "topic": "Black rice of Manipur",
-  "wiki": "Chak-hao"
+  "wiki": "Chak-hao",
+  "skipped": "thin source"
  },
  {
   "date": "2027-10-07",
@@ -1881,7 +1894,8 @@
   "date": "2027-10-11",
   "category": "culture",
   "topic": "Gond art",
-  "wiki": "Gond art"
+  "wiki": "Gond art",
+  "skipped": "thin source"
  },
  {
   "date": "2027-10-12",
@@ -1941,7 +1955,8 @@
   "date": "2027-10-21",
   "category": "places",
   "topic": "Chail",
-  "wiki": "Chail"
+  "wiki": "Chail",
+  "skipped": "thin source"
  },
  {
   "date": "2027-10-22",
@@ -2007,7 +2022,8 @@
   "date": "2027-11-01",
   "category": "history",
   "topic": "Hampi Vittala stone chariot",
-  "wiki": "Vittala Temple"
+  "wiki": "Vittala Temple",
+  "skipped": "thin source"
  },
  {
   "date": "2027-11-02",
@@ -2031,7 +2047,8 @@
   "date": "2027-11-05",
   "category": "culture",
   "topic": "Rosewood inlay",
-  "wiki": "Mysore rosewood inlay"
+  "wiki": "Mysore rosewood inlay",
+  "skipped": "thin source"
  },
  {
   "date": "2027-11-06",
@@ -2181,13 +2198,15 @@
   "date": "2027-11-30",
   "category": "places",
   "topic": "Mandu",
-  "wiki": "Mandu, India"
+  "wiki": "Mandu, India",
+  "skipped": "thin source"
  },
  {
   "date": "2027-12-01",
   "category": "culture",
   "topic": "Temple jewellery",
-  "wiki": "Temple jewellery"
+  "wiki": "Temple jewellery",
+  "skipped": "thin source"
  },
  {
   "date": "2027-12-02",
