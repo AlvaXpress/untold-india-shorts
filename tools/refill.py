@@ -12,7 +12,11 @@ UA = {"User-Agent": "untold-india-shorts/1.0 (https://github.com/AlvaXpress/unto
 def get(url):
     r = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(r, timeout=30) as f:
-        return json.loads(f.read().decode())
+        raw = f.read().decode()
+    try:
+        return json.loads(raw)
+    except Exception:
+        print("WIKI NOT JSON:", repr(raw[:200])); raise
 
 def wiki(title):
     q = urllib.parse.urlencode({"action": "query", "prop": "extracts|extlinks|langlinks", "explaintext": 1, "exchars": 7000,
@@ -60,11 +64,11 @@ def main():
     have = sorted(p.stem for p in QUEUE.glob("*.json"))
     print("in queue:", len(have))
     if len(have) > TRIGGER and not os.environ.get("FORCE"): print("Queue is fine, nothing to do."); return 0
-    cal = json.loads(CAL.read_text(encoding="utf-8")); cfg = load_config(); made = 0
+    cal = json.loads(CAL.read_text(encoding="utf-8")); cfg = load_config(); made = 0; tries = 0
     for i, e in enumerate(cal, 1):
-        if made >= BATCH: break
+        if made >= BATCH or tries >= BATCH * 2: break
         if e.get("script") or e.get("skipped"): continue
-        n = i + 3; print(f"\n== {e['date']} {e['topic']}")
+        n = i + 3; tries += 1; print(f"\n== {e['date']} {e['topic']}")
         try:
             w = wiki(e["wiki"])
             if not w or len(w["text"]) < 800: print("source too thin, skipping"); e["skipped"] = "thin source"; continue
