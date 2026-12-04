@@ -1,4 +1,4 @@
-"""Refills content/queue from content/calendar.json using GitHub Models (free) and Wikipedia text.
+"""Refills content/queue from content/calendar.json using a free Gemini API key and Wikipedia text.
 Run by .github/workflows/refill.yml. Every script must pass pipeline/run.py --check rules before it is kept."""
 import json, os, re, sys, time, urllib.parse, urllib.request, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -6,7 +6,6 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 from common import load_config, validate  # noqa
 QUEUE = ROOT / "content" / "queue"; CAL = ROOT / "content" / "calendar.json"
 TRIGGER = int(os.environ.get("TRIGGER_AT", "4")); BATCH = int(os.environ.get("BATCH", "10"))
-MODEL = os.environ.get("MODEL", "openai/gpt-4.1"); TOKEN = os.environ["GITHUB_TOKEN"]
 UA = {"User-Agent": "untold-india-shorts/1.0 (https://github.com/AlvaXpress/untold-india-shorts)"}
 
 def get(url):
@@ -45,24 +44,29 @@ SOURCE TEXT (Wikipedia: {w['title']}):
 {w['text']}"""
 
 def llm(msg):
-    body = json.dumps({"model": MODEL, "temperature": 0.4,
-                       "messages": [{"role": "user", "content": msg}]}).encode()
-    for attempt in range(4):
-        req = urllib.request.Request("https://models.github.ai/inference/chat/completions", data=body, method="POST",
-            headers={"Authorization": "Bearer " + TOKEN, "Content-Type": "application/json",
-                     "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
-        try:
-            with urllib.request.urlopen(req, timeout=120) as f:
-                raw = f.read().decode(); print("LLM status", f.status, "len", len(raw), repr(raw[:300]))
-            msgc = (json.loads(raw)["choices"][0]["message"].get("content") or "")
-            m = re.search(r"\{.*\}", msgc, re.S)
-            if not m: print("LLM EMPTY/NO JSON, raw:", raw[:400]); time.sleep(10); continue
-            return json.loads(m.group(0))
-        except urllib.error.HTTPError as e:
-            err = e.read().decode()[:300]; print("LLM HTTP", e.code, err)
-            if e.code in (429, 500, 502, 503): time.sleep(20 * (attempt + 1)); continue
-            raise
-    raise RuntimeError("model unavailable")
+    """Uses a free Gemini API key (secret GEMINI_API_KEY) when present. Returns a parsed JSON object."""
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key: raise RuntimeError("NO_KEY")
+    last = None
+    for model in [os.environ.get("GEMINI_MODEL") or "gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash"]:
+        body = json.dumps({"contents": [{"parts": [{"text": msg}]}],
+                           "generationConfig": {"temperature": 0.4, "responseMimeType": "application/json"}}).encode()
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        for attempt in range(3):
+            req = urllib.request.Request(url, data=body, method="POST", headers={"Content-Type": "application/json", "x-goog-api-key": key})
+            try:
+                with urllib.request.urlopen(req, timeout=120) as f:
+                    d = json.loads(f.read().decode())
+                txt = d["candidates"][0]["content"]["parts"][0]["text"]
+                m = re.search(r"\{.*\}", txt, re.S)
+                return json.loads(m.group(0))
+            except urllib.error.HTTPError as e:
+                last = f"{model} HTTP {e.code} {e.read().decode()[:200]}"; print("LLM", last)
+                if e.code in (429, 500, 503): time.sleep(25 * (attempt + 1)); continue
+                break
+            except Exception as e:
+                last = f"{model} {e!r}"; print("LLM", last); time.sleep(5)
+    raise RuntimeError("model unavailable: " + str(last))
 
 sys.stdout.reconfigure(line_buffering=True)
 def main():
@@ -91,7 +95,8 @@ def main():
             (QUEUE / (s["id"] + ".json")).write_text(json.dumps(s, ensure_ascii=False, indent=2), encoding="utf-8")
             e["script"] = s["id"]; made += 1; print("OK", s["id"], s["title"])
         except Exception as ex:
-            import traceback; print("failed:", repr(ex)[:300]); traceback.print_exc()
+            if "NO_KEY" in str(ex): print("No GEMINI_API_KEY secret set - cannot write scripts automatically."); break
+            print("failed:", repr(ex)[:300])
     CAL.write_text(json.dumps(cal, ensure_ascii=False, indent=1), encoding="utf-8")
     print("\nmade", made); return 0
 sys.exit(main())
