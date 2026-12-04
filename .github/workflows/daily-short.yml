@@ -2,7 +2,12 @@ name: Daily Short
 
 on:
   schedule:
-    - cron: "23 11 * * *"   # every day 11:23 UTC = 3:23 pm Dubai, 4:53 pm India
+    - cron: "23 11 * * *"   # 4:53 pm India first try
+    - cron: "43 11 * * *"   # backup try, skipped if a Short already went out in the last 20 hours
+    - cron: "3 12 * * *"   # backup try, skipped if a Short already went out in the last 20 hours
+    - cron: "23 12 * * *"   # backup try, skipped if a Short already went out in the last 20 hours
+    - cron: "53 12 * * *"   # backup try, skipped if a Short already went out in the last 20 hours
+    - cron: "23 13 * * *"   # backup try, skipped if a Short already went out in the last 20 hours
   workflow_dispatch:         # "Run workflow" button for a manual run
     inputs:
       upload:
@@ -25,21 +30,44 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Already posted today? (backup timers stop here)
+        if: github.event_name == 'schedule'
+        run: |
+          python3 - <<'PY' >> "$GITHUB_ENV"
+          import json, datetime, pathlib
+          p = pathlib.Path("content/done/published.jsonl")
+          last = None
+          if p.exists():
+              for line in p.read_text(encoding="utf-8").splitlines():
+                  if line.strip():
+                      last = json.loads(line).get("made_at")
+          if last:
+              age = datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(last)
+              if age < datetime.timedelta(hours=20):
+                  print("SKIP=1")
+          PY
+          echo "Skip flag: $(grep -c SKIP=1 "$GITHUB_ENV" || true)"
+
       - uses: actions/setup-python@v6
+        if: env.SKIP != '1'
         with:
           python-version: "3.12"
           cache: pip
 
       - name: Install ffmpeg and fonts
+        if: env.SKIP != '1'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core
 
       - name: Install Python packages
+        if: env.SKIP != '1'
         run: pip install -r requirements.txt
 
       - name: Safety check of queued scripts
+        if: env.SKIP != '1'
         run: python pipeline/run.py --check
 
       - name: Make and upload the Short
+        if: env.SKIP != '1'
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -52,7 +80,7 @@ jobs:
           fi
 
       - name: Keep a copy of the video (downloadable for 7 days)
-        if: always()
+        if: always() && env.SKIP != '1'
         uses: actions/upload-artifact@v5
         with:
           name: short-video
@@ -63,7 +91,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Publish video as a GitHub Release (ready to post)
-        if: success() && github.event.inputs.upload != 'no' && hashFiles('out/*.mp4') != ''
+        if: success() && env.SKIP != '1' && github.event.inputs.upload != 'no' && hashFiles('out/*.mp4') != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -74,7 +102,7 @@ jobs:
           done
 
       - name: Mark script as published
-        if: success()
+        if: success() && env.SKIP != '1'
         run: |
           git config user.name "shorts-bot"
           git config user.email "shorts-bot@users.noreply.github.com"
