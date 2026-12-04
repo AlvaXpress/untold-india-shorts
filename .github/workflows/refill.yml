@@ -1,0 +1,45 @@
+name: Refill script queue
+# Keeps 4+ scripts ready. When the queue is down to 4 or fewer, writes the next batch of scripts from content/calendar.json
+# using GitHub's free AI models and Wikipedia text. Nothing is posted here; the daily Short workflow does that.
+on:
+  schedule:
+    - cron: "17 2 * * *"
+    - cron: "47 8 * * *"
+    - cron: "17 15 * * *"
+    - cron: "47 20 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Write scripts even if the queue is full (1 = yes)"
+        default: "0"
+      batch:
+        description: "How many scripts to write"
+        default: "10"
+permissions:
+  contents: write
+  models: read
+concurrency:
+  group: refill
+  cancel-in-progress: false
+jobs:
+  refill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Write the next batch if the queue is low
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BATCH: ${{ github.event.inputs.batch || '10' }}
+          FORCE: ${{ github.event.inputs.force == '1' && '1' || '' }}
+        run: python tools/refill.py
+      - name: Safety check of every queued script
+        run: python pipeline/run.py --check
+      - name: Save new scripts
+        run: |
+          git config user.name "shorts-bot"; git config user.email "shorts-bot@users.noreply.github.com"
+          git add -A content
+          if git diff --cached --quiet; then echo "Nothing new."; else git commit -m "Refill queue: new scripts (auto)" && git pull --rebase -q origin main && git push; fi
