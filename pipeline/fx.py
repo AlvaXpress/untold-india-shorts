@@ -65,7 +65,7 @@ def scene_events(fx_list, start, end):
         if b <= a:
             continue
         if kind == "date":
-            out.append(f"Dialogue: 5,{_t(a)},{_t(b)},FxTag,,0,0,0,,{{\\move(-420,300,70,300,0,350)\\fad(0,200)}}{_esc(fx.get('text', ''))}")
+            out.append(f"Dialogue: 5,{_t(a)},{_t(b)},FxTag,,0,0,0,,{{\\move(-420,430,70,430,0,350)\\fad(0,200)}}{_esc(fx.get('text', ''))}")
         elif kind == "label":
             txt = _esc(fx.get("text", ""))
             if _latin(txt):

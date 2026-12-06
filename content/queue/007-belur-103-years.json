@@ -5,45 +5,71 @@
   "thumb_text": "103 साल\n*एक मंदिर*",
   "scenes": [
     {
-      "text": "सोचिए, आप एक ऐसा काम शुरू करें जिसे पूरा होते सिर्फ़ आपके पोते-पोतियाँ देख पाएँ।",
+      "text": "सोचिए, आप एक ऐसा काम शुरू करें जिसे पूरा होते सिर्फ़ आपके *पोते-पोतियाँ* देख पाएँ।",
       "image_queries": [
         "Chennakeshava temple Belur",
         "Belur temple Karnataka"
       ]
     },
     {
-      "text": "सन ग्यारह सौ सत्रह में होयसल राजा विष्णुवर्धन ने कर्नाटक के बेलूर में चेन्नकेशव मंदिर बनवाना शुरू किया।",
+      "text": "*सन ग्यारह सौ सत्रह* में होयसल राजा विष्णुवर्धन ने कर्नाटक के बेलूर में *चेन्नकेशव मंदिर* बनवाना शुरू किया।",
       "image_queries": [
         "Belur Chennakeshava temple facade",
         "Hoysala architecture Belur"
+      ],
+      "fx": [
+        {
+          "type": "date",
+          "text": "1117 · BELUR, KARNATAKA"
+        }
       ]
     },
     {
-      "text": "परंपरा के अनुसार इस परिसर को पूरा होने में करीब एक सौ तीन साल और तीन पीढ़ियाँ लगीं।",
+      "text": "परंपरा के अनुसार इस परिसर को पूरा होने में करीब *एक सौ तीन साल* और *तीन पीढ़ियाँ* लगीं।",
       "image_queries": [
         "Belur temple complex",
         "Belur Chennakeshava gopura"
+      ],
+      "fx": [
+        {
+          "type": "counter",
+          "from": 0,
+          "to": 103,
+          "unit": "YEARS"
+        }
       ]
     },
     {
-      "text": "ये सोपस्टोन से बना है, जो काटते समय नरम होता है, इसलिए कारीगर गहने, बाल और नाखून तक बारीकी से तराश पाए।",
+      "text": "ये *सोपस्टोन* से बना है, जो काटते समय नरम होता है, इसलिए कारीगर गहने, बाल और नाखून तक बारीकी से तराश पाए।",
       "image_queries": [
         "Belur madanika sculpture",
         "Belur temple bracket figure"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "Soapstone"
+        }
       ]
     },
     {
-      "text": "खंभों पर बनी नर्तकियों को ध्यान से देखिए। हर एक की मुद्रा और भाव अलग है।",
+      "text": "खंभों पर बनी नर्तकियों को ध्यान से देखिए। हर एक की मुद्रा और भाव *अलग* है।",
       "image_queries": [
         "Darpana Sundari Belur",
         "Belur temple madanakai"
       ]
     },
     {
-      "text": "दो हज़ार तेईस में होयसल मंदिर यूनेस्को विश्व धरोहर बने। क्या आप बेलूर गए हैं?",
+      "text": "दो हज़ार तेईस में होयसल मंदिर *यूनेस्को विश्व धरोहर* बने। क्या आप बेलूर गए हैं?",
       "image_queries": [
         "Belur temple Karnataka pillars",
         "Halebidu Hoysaleswara temple"
+      ],
+      "fx": [
+        {
+          "type": "stamp",
+          "text": "UNESCO"
+        }
       ]
     }
   ],
