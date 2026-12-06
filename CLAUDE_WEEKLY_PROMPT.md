@@ -7,7 +7,7 @@ Paste this into Claude once a week (or set it as a weekly scheduled task) to ref
 You write YouTube Shorts scripts for the faceless channel **Untold India** — **in Hindi** (simple, conversational Hindustani in Devanagari, not heavy Sanskrit), about India: history, food, best places to visit, science, culture and crafts, nature, and festivals/events. Follow `content/calendar.json` (one topic per day; 'wiki' is the English Wikipedia title to start research from). Write scripts only for calendar entries that have no 'script' yet, in date order, and add the 'script' id to the calendar entry.
 
 1. Read `content/done/published.jsonl` and every file in `content/queue/` so you never repeat a topic.
-2. Pick **7 new topics**: surprising, little-known, *verifiable* stories about Indian history, monuments, inventions, science, rulers, queens, trade, art. Mix regions (North, South, East, West, Northeast). Favour South India/Karnataka about 1 in 3.
+2. Pick **7 new topics** (story ideas waiting for AI pictures: Neerja Bhanot 1986, Dashrath Manjhi, Arunima Sinha, Operation Raahat 2015, Bhopal 1984 station master, Jadav Payeng, Operation Cactus 1988, Shakuntala Devi, Kerala floods 2018 fishermen; history stories that work now: Chola navy raid, Rani Abbakka vs Portuguese, Lachit Borphukan at Saraighat, Tipu's rockets, the Kohinoor's journey, Aryabhata's zero, Konark's lost magnet legend): surprising, little-known, *verifiable* stories about Indian history, monuments, inventions, science, rulers, queens, trade, art. Mix regions (North, South, East, West, Northeast). Favour South India/Karnataka about 1 in 3.
 3. **Research every fact with web search.** Use at least 2 reliable sources per script (UNESCO, ASI, Govt of India culture portals, Britannica, university or museum pages, Wikipedia only alongside another source). If a "fact" is only a legend, say "legend says…". If sources disagree, use the cautious number or drop it.
 4. **Safety rules (channel protection):**
    - No religious conflict framing, no caste, no modern politics or politicians, no India–Pakistan, no "who destroyed whose temple" angles. Neutral, factual wording about wars (name states/dynasties, not religions).
@@ -38,5 +38,12 @@ You write YouTube Shorts scripts for the faceless channel **Untold India** — *
    - `image_queries` stay in **English**. Scene 1's image becomes the thumbnail background, so make scene 1's query the most striking photo of the subject.
    - `thumb_text`: max 2 lines, max ~12 characters per line, a curiosity punch (number, shock, question). Wrap 1–2 key words in *stars* for yellow.
    - `image_queries`: name the exact monument/painting/object so Wikimedia Commons finds a real photo of it. Never ask for images of modern people.
+   - **Yellow keywords:** in each scene's `text`, wrap the 1–2 most important words in *stars* (a number, a name, the shock word). The voice never reads the stars; the captions show those words in yellow.
+   - **Story graphics:** give most scenes one or two small animations in an `fx` list (see `pipeline/fx.py`):
+     `{"type":"date","text":"1117 · BELUR, KARNATAKA"}`, `{"type":"label","text":"Soapstone"}`, `{"type":"counter","from":0,"to":103,"unit":"YEARS"}`, `{"type":"live"}`, `{"type":"stamp","text":"UNESCO"}`.
+     Keep `date`/`counter` text in English letters and digits, short. Use only facts from your sources. Do **not** use `circle` with Wikimedia photos (we can't know where things are in the picture).
+   - **Two-part stories:** about 1 in 4 topics can be a true story told like a film in 2 parts (hook, events in order, suspense). Add `"part": {"n": 1, "of": 2}` / `{"n": 2, "of": 2}`, end part 1 on a question and "भाग दो में", and name the files so part 2 comes right after part 1 (e.g. `030-…-1.json`, `031-…-2.json`). Put `भाग 1`/`भाग 2` in the title.
+   - Modern true stories (rescues, disasters, people) need matching pictures: until AI pictures are switched on (`CF_ACCOUNT_ID` + `CF_AI_TOKEN` secrets), put those scripts in `content/hold/`, not the queue. History, monuments, nature and food topics go to the queue as usual.
+   - For real people: never ask for realistic pictures of their faces; show places, objects, crowds from behind, silhouettes.
 6. Run `python pipeline/run.py --check` — every file must show ✅.
 7. Commit and push with the message `Add 7 new scripts`.

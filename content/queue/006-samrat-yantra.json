@@ -71,7 +71,7 @@
           "type": "counter",
           "from": 0,
           "to": 27,
-          "unit": "°"
+          "unit": "DEGREES"
         }
       ]
     },
