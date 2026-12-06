@@ -13,7 +13,7 @@ jobs:
           curl -sfL -o ~/.local/share/fonts/Mukta-ExtraBold.ttf https://github.com/google/fonts/raw/main/ofl/mukta/Mukta-ExtraBold.ttf || true
           fc-cache -f >/dev/null
           curl -sfL -o v.mp4 https://github.com/AlvaXpress/untold-india-shorts/releases/download/short-20261206-005b-shampoo-hindi/005b-shampoo-hindi.mp4
-          ffmpeg -v error -ss 3 -i v.mp4 -frames:v 1 bg.jpg
+          ffmpeg -v error -ss 0.2 -i v.mp4 -frames:v 1 bg.jpg
           python tools/thumb_test.py bg.jpg out
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: |

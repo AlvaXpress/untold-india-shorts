@@ -38,15 +38,17 @@ def _font(cfg):
 
 def make_thumbnail(script, img_path, cfg, out_jpg, workdir):
     raw = (script.get("thumb_text") or script.get("overlay") or script["title"].split("|")[0]).strip()
-    lines = [l.replace("*", "") for l in raw.split("\n")]
-    longest = max(len(l) for l in lines)
-    # fill the width: Devanagari letters are about 0.5 em wide in a heavy font
-    size = int(max(118, min(250, 940 / (max(longest, 3) * 0.52))))
-    if len(lines) >= 3:
-        size = min(size, 190)
+    lines = [l for l in raw.split("\n") if l.strip()][:3]
     font = _font(cfg)
     ribbon = cfg.get("thumb_ribbon", "अनकहा इतिहास")
     brand = cfg.get("channel_name", "")
+    # every line sized on its own to fill the width (heavy Devanagari: about 0.4 em per letter)
+    sizes = [int(max(140, min(300 if len(lines) < 3 else 230, 980 / (max(len(l.replace("*", "")), 3) * 0.42)))) for l in lines]
+    events, y = [], H - 330
+    for line, sz in reversed(list(zip(lines, sizes))):
+        o, sh = max(12, sz // 12), max(7, sz // 20)
+        events.append(f"Dialogue: 1,0:00:00.00,0:00:05.00,Big,,0,0,0,,{{\\an2\\pos({W // 2},{y})\\fs{sz}\\bord{o}\\shad{sh}}}{_ass_text(line)}")
+        y -= int(sz * 0.98)
 
     ass = f"""[Script Info]
 ScriptType: v4.00+
@@ -56,15 +58,14 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Big,{font},{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,-1,0,0,0,100,100,0,0,1,{max(10, size // 13)},{max(6, size // 22)},2,40,40,300,1
-Style: Ribbon,{font},80,&H00FFFFFF,&H00FFFFFF,&H001010E0,&H001010E0,-1,0,0,0,100,100,1,0,3,26,0,8,60,60,150,1
-Style: Brand,{font},58,&H00000000,&H00000000,&H0000D5FF,&H0000D5FF,-1,0,0,0,100,100,2,0,3,20,0,2,60,60,120,1
+Style: Big,{font},200,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,-1,0,0,0,100,100,0,0,1,14,8,2,30,30,300,1
+Style: Ribbon,{font},84,&H00FFFFFF,&H00FFFFFF,&H001010E0,&H001010E0,-1,0,0,0,100,100,0,0,3,26,0,8,60,60,150,1
+Style: Brand,{font},64,&H00000000,&H00000000,&H0000D5FF,&H0000D5FF,-1,0,0,0,100,100,0,0,3,22,0,2,60,60,120,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,0:00:00.00,0:00:05.00,Ribbon,,0,0,0,,{_ass_text(ribbon)}
-Dialogue: 1,0:00:00.00,0:00:05.00,Big,,0,0,0,,{_ass_text(raw)}
-"""
+""" + "\n".join(events) + "\n"
     if brand:
         ass += f"Dialogue: 0,0:00:00.00,0:00:05.00,Brand,,0,0,0,,{_ass_text(brand)}\n"
     workdir = Path(workdir)
