@@ -1,0 +1,72 @@
+{
+  "id": "012b-chenab-bridge",
+  "title": "दुनिया का सबसे ऊँचा रेलवे पुल, एफ़िल टॉवर से भी ऊँचा | Chenab Bridge",
+  "overlay": "एफ़िल टॉवर से ऊँचा पुल",
+  "thumb_text": "एफ़िल से\n*ऊँचा पुल*",
+  "scenes": [
+    {
+      "text": "क्या आप जानते हैं, दुनिया का सबसे ऊँचा रेलवे पुल भारत में है, और ये एफ़िल टॉवर से भी ऊँचा है?",
+      "image_queries": [
+        "Chenab Rail Bridge",
+        "Chenab bridge arch"
+      ]
+    },
+    {
+      "text": "ये है जम्मू-कश्मीर में चिनाब नदी पर बना चिनाब ब्रिज। नदी से इसकी ऊँचाई तीन सौ उनसठ मीटर है।",
+      "image_queries": [
+        "Chenab River Reasi",
+        "Chenab Rail Bridge construction"
+      ]
+    },
+    {
+      "text": "यानी एफ़िल टॉवर से करीब पैंतीस मीटर ज़्यादा। नीचे गहरी घाटी, ऊपर से गुज़रती ट्रेन।",
+      "image_queries": [
+        "Eiffel Tower",
+        "Chenab valley"
+      ]
+    },
+    {
+      "text": "इसका स्टील का मेहराब, यानी आर्च, चार सौ सड़सठ मीटर लंबा है, और पूरा पुल करीब एक हज़ार तीन सौ पंद्रह मीटर लंबा है।",
+      "image_queries": [
+        "Chenab bridge steel arch",
+        "Chenab Rail Bridge arch closure"
+      ]
+    },
+    {
+      "text": "ये इलाका भूकंप वाले ज़ोन में है, इसलिए पुल पर हवा और भूकंप को नापने वाले सेंसर लगाए गए हैं।",
+      "image_queries": [
+        "Chenab Rail Bridge deck",
+        "Pir Panjal mountains"
+      ]
+    },
+    {
+      "text": "इंजीनियरों के मुताबिक़ ये पुल करीब एक सौ बीस साल तक काम करेगा। क्या आप इस पुल से ट्रेन में गुज़रना चाहेंगे?",
+      "image_queries": [
+        "Chenab Rail Bridge",
+        "Udhampur Srinagar Baramulla railway"
+      ]
+    }
+  ],
+  "description": "जम्मू-कश्मीर का चिनाब ब्रिज दुनिया का सबसे ऊँचा रेलवे पुल है, जो नदी से तीन सौ उनसठ मीटर ऊपर है, यानी एफ़िल टॉवर से भी ऊँचा।",
+  "tags": [
+    "Chenab Bridge",
+    "चिनाब ब्रिज",
+    "World's highest railway bridge",
+    "Jammu and Kashmir",
+    "Indian Railways",
+    "Engineering",
+    "क्या आप जानते हैं",
+    "Record"
+  ],
+  "hashtags": [
+    "#क्याआपजानतेहैं",
+    "#चिनाबब्रिज",
+    "#IndianRailways"
+  ],
+  "sources": [
+    "PIB New India Samachar – Chenab Arch, world's highest railway bridge: https://newindiasamachar.pib.gov.in/WriteReadData/flipbook/2022/Sep/2nd/english/files/basic-html/page19.html",
+    "The Tribune – Top 10 facts of world's highest railway bridge on J&K's Chenab river: https://www.tribuneindia.com/news/j-k/here-are-top-10-beyond-the-track-facts-of-worlds-highest-railway-bridge-on-jks-chenab-river",
+    "Google Arts & Culture – Crossing the Chenab: The world's highest rail bridge: https://artsandculture.google.com/story/5gXRZsEF0R_-JQ"
+  ],
+  "hook": "क्या आप जानते हैं, दुनिया का सबसे ऊँचा रेलवे पुल भारत में है, और ये एफ़िल टॉवर से भी ऊँचा है?"
+}

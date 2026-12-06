@@ -1,0 +1,72 @@
+{
+  "id": "009c-hoolock-gibbon",
+  "title": "भारत का इकलौता एप, जो हर सुबह गाना गाता है | Hoolock Gibbon",
+  "overlay": "भारत का इकलौता एप",
+  "thumb_text": "भारत का\n*इकलौता एप*",
+  "scenes": [
+    {
+      "text": "क्या आप जानते हैं, भारत में सिर्फ़ एक ही तरह का एप यानी वानर पाया जाता है, हूलॉक गिबन?",
+      "image_queries": [
+        "Hoolock gibbon",
+        "Western hoolock gibbon"
+      ]
+    },
+    {
+      "text": "ये बंदर नहीं है, क्योंकि इसकी पूँछ नहीं होती। ये चिंपैंज़ी और गोरिल्ला के एप परिवार का सदस्य है।",
+      "image_queries": [
+        "Hoolock hoolock male",
+        "Hoolock gibbon female"
+      ]
+    },
+    {
+      "text": "ये पूर्वोत्तर भारत के घने जंगलों में रहता है, जैसे असम, अरुणाचल प्रदेश, मेघालय और मणिपुर में।",
+      "image_queries": [
+        "Hollongapar Gibbon Sanctuary",
+        "Hoolock gibbon Assam"
+      ]
+    },
+    {
+      "text": "अपनी लंबी बाँहों से ये पेड़ों पर झूलते हुए चलता है, एक झूले में करीब छह मीटर तक, और ज़मीन पर बहुत कम उतरता है।",
+      "image_queries": [
+        "Hoolock gibbon brachiation",
+        "Hoolock gibbon tree"
+      ]
+    },
+    {
+      "text": "हर सुबह नर और मादा की जोड़ी मिलकर ज़ोरदार गाना गाती है, ताकि दूसरे गिबन जान लें कि ये इलाका उनका है।",
+      "image_queries": [
+        "Hoolock gibbon pair",
+        "Hoolock gibbon calling"
+      ]
+    },
+    {
+      "text": "लेकिन ये लुप्तप्राय है, तीस साल में इसकी आबादी करीब नब्बे प्रतिशत घट गई है। क्या आपने कभी गिबन का गाना सुना है?",
+      "image_queries": [
+        "Hoolock gibbon forest",
+        "Hoolock gibbon"
+      ]
+    }
+  ],
+  "description": "हूलॉक गिबन भारत का इकलौता एप है, जो पूर्वोत्तर के जंगलों में रहता है। इसकी पूँछ नहीं होती और जोड़ी हर सुबह मिलकर गाती है।",
+  "tags": [
+    "Hoolock gibbon",
+    "हूलॉक गिबन",
+    "India's only ape",
+    "Northeast India",
+    "Assam wildlife",
+    "Endangered species",
+    "क्या आप जानते हैं",
+    "Indian wildlife"
+  ],
+  "hashtags": [
+    "#क्याआपजानतेहैं",
+    "#हूलॉकगिबन",
+    "#NortheastIndia"
+  ],
+  "sources": [
+    "WWF India – Hoolock Gibbons: https://wwfindia.org/about_wwf/priority_species/lesser_known_species/hoolock_gibbons_",
+    "Mongabay India – India's only singing, swinging ape: https://india.mongabay.com/short-article/indias-only-singing-swinging-ape/",
+    "Wisconsin National Primate Research Center – Hoolock gibbon factsheet: https://primate.wisc.edu/primate-info-net/pin-factsheets/pin-factsheet-hoolock-gibbon/"
+  ],
+  "hook": "क्या आप जानते हैं, भारत में सिर्फ़ एक ही तरह का एप यानी वानर पाया जाता है, हूलॉक गिबन?"
+}
