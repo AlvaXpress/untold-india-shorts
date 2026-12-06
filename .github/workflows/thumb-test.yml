@@ -1,5 +1,7 @@
 name: Thumbnail test
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   t:
     runs-on: ubuntu-latest
@@ -13,5 +15,8 @@ jobs:
           curl -sfL -o v.mp4 https://github.com/AlvaXpress/untold-india-shorts/releases/download/short-20261206-005b-shampoo-hindi/005b-shampoo-hindi.mp4
           ffmpeg -v error -ss 3 -i v.mp4 -frames:v 1 bg.jpg
           python tools/thumb_test.py bg.jpg out
-      - uses: actions/upload-artifact@v4
-        with: {name: thumbs, path: out/*.jpg, retention-days: 2}
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          cd out && montage_ok=0
+          gh release delete thumb-test -y --cleanup-tag 2>/dev/null || true
+          gh release create thumb-test *.jpg --title "Thumbnail test" --notes "Design check only" --prerelease
