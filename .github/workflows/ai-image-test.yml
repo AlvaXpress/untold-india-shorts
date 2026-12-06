@@ -1,0 +1,18 @@
+name: AI image test
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir out; i=0
+          for p in "cinematic photo, 1950s Indian village at dusk, a small boy running with a metal hoop on a dusty lane, mud houses, warm lantern light, volumetric haze, shot from behind, film still, highly detailed" \
+                   "cinematic film still, Chola dynasty warships with large sails on a stormy ocean at dawn, ancient Tamil sailors, dramatic light, epic, highly detailed" \
+                   "cross-section illustration of earth with a narrow borewell shaft, night village above, warm glow, cinematic, highly detailed"; do
+            i=$((i+1)); enc=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$p")
+            s=$(date +%s); curl -s -m 120 -o out/img$i.jpg -w "%{http_code} %{size_download}\n" "https://image.pollinations.ai/prompt/$enc?width=768&height=1344&model=flux&nologo=true&seed=$i"; echo "took $(( $(date +%s)-s ))s"; file out/img$i.jpg
+          done
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create ai-image-test out/* -R ${{ github.repository }} --title "AI image test" --notes "check only" --prerelease || gh release upload ai-image-test out/* --clobber -R ${{ github.repository }}
