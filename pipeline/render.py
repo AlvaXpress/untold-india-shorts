@@ -6,7 +6,7 @@ from pathlib import Path
 from common import media_duration, run
 
 W, H, FPS = 1080, 1920, 30
-GRADE = "eq=contrast=1.08:saturation=0.92:brightness=-0.02,vignette=PI/5"
+GRADE = "eq=contrast=1.12:saturation=1.08:brightness=-0.01,colorbalance=rs=0.05:gs=0.01:bs=-0.05:rm=0.03:bm=-0.03,vignette=PI/4.5"
 ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS)]
 
 STYLES = ["zoom_in", "zoom_out", "pan_lr", "pan_rl", "blurfit"]
@@ -63,7 +63,49 @@ def _fallback_words(text, start, dur):
     return out
 
 
-def build_captions(timed_words, overlay, total, path, font="DejaVu Sans"):
+def plain(text):
+    """Scene text without the *keyword* stars (what the voice reads)."""
+    return text.replace("*", "")
+
+
+def _norm(w):
+    return re.sub(r"[^\wऀ-ॿ]", "", w).lower()
+
+
+def keyword_flags(text):
+    """[(word, is_keyword)] for a scene text where *words in stars* are keywords."""
+    out, inside = [], False
+    for tok in text.split():
+        start = tok.startswith("*") or (inside and False)
+        if tok.startswith("*"):
+            inside = True
+        flag = inside
+        if tok.rstrip(".,!?;:।\"'").endswith("*"):
+            inside = False
+        out.append((tok.replace("*", ""), flag or start))
+    return out
+
+
+def mark_keywords(words, scene_text, extra=()):
+    """Tag each timed word with 'key' using the scene's *stars* (or extra words from the hook/thumbnail)."""
+    flags = keyword_flags(scene_text)
+    keys = {_norm(w) for w, f in flags if f and _norm(w)}
+    extra = {_norm(w) for w in extra if len(_norm(w)) > 2}
+    if len(flags) == len(words):  # voice words line up with the script words
+        for w, (_, f) in zip(words, flags):
+            w["key"] = f
+    else:
+        for w in words:
+            w["key"] = _norm(w["word"]) in keys
+    if not keys:  # older scripts: highlight words that also appear in the thumbnail/overlay text
+        for w in words:
+            w["key"] = _norm(w["word"]) in extra
+    return words
+
+
+def build_captions(timed_words, overlay, total, path, font="DejaVu Sans", extra_events=(), overlay_until=None):
+    """Story-style captions: 2-3 words at a time near the bottom, popping in, keywords in yellow."""
+    from fx import styles
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -72,17 +114,18 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{font},82,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,3,2,70,70,600,1
-Style: Top,{font},60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,3,18,0,8,80,80,230,1
-
+Style: Cap,{font},84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,7,4,2,70,70,470,1
+Style: Top,{font},60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,3,18,0,8,80,80,330,1
+{styles(font)}
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-    lines = []
-    if overlay:
-        lines.append(f"Dialogue: 0,{_ass_time(0)},{_ass_time(total)},Top,,0,0,0,,{_esc(overlay.upper())}")
+    lines = list(extra_events)
+    if overlay:  # the hook line only while scene 1 plays
+        end = overlay_until or min(total, 4.0)
+        lines.append(f"Dialogue: 0,{_ass_time(0.15)},{_ass_time(end)},Top,,0,0,0,,{{\\fad(200,200)}}{_esc(overlay)}")
 
-    # group into chunks of <=3 words, breaking after punctuation
+    # chunks of 2-3 words, breaking after punctuation
     chunks, cur = [], []
     for w in timed_words:
         cur.append(w)
@@ -93,18 +136,24 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         chunks.append(cur)
 
     for ci, chunk in enumerate(chunks):
-        chunk_end = chunk[-1]["end"]
-        if ci + 1 < len(chunks) and chunks[ci + 1][0]["start"] - chunk_end < 0.4:
-            chunk_end = chunks[ci + 1][0]["start"]
-        for wi, w in enumerate(chunk):
-            start = w["start"]
-            end = chunk[wi + 1]["start"] if wi + 1 < len(chunk) else chunk_end
-            parts = []
-            for k, other in enumerate(chunk):
-                word = _esc(other["word"].upper())
-                parts.append("{\\c&H0033D7FF&}" + word + "{\\c&H00FFFFFF&}" if k == wi else word)
-            lines.append(f"Dialogue: 1,{_ass_time(start)},{_ass_time(end)},Cap,,0,0,0,,{' '.join(parts)}")
+        start = chunk[0]["start"]
+        end = chunk[-1]["end"]
+        if ci + 1 < len(chunks) and chunks[ci + 1][0]["start"] - end < 0.45:
+            end = chunks[ci + 1][0]["start"]
+        parts = []
+        for w in chunk:
+            word = _esc(w["word"])
+            parts.append("{\\c&H0000D5FF&}" + word + "{\\c&H00FFFFFF&}" if w.get("key") else word)
+        pop = "{\\fscx86\\fscy86\\t(0,110,\\fscx100\\fscy100)}"
+        lines.append(f"Dialogue: 1,{_ass_time(start)},{_ass_time(end)},Cap,,0,0,0,,{pop}{' '.join(parts)}")
     Path(path).write_text(header + "\n".join(lines) + "\n", encoding="utf-8")
+
+
+def whoosh(path, seconds=0.45):
+    """A soft swoosh for scene changes, made from filtered noise (no sound files needed)."""
+    run(["ffmpeg", "-y", "-f", "lavfi", "-i", f"anoisesrc=d={seconds}:c=pink:a=0.6:r=44100",
+         "-af", f"highpass=f=500,lowpass=f=5000,afade=t=in:d={seconds * 0.55:.2f},afade=t=out:st={seconds * 0.55:.2f}:d={seconds * 0.45:.2f},volume=0.35",
+         "-ac", "2", str(path)])
 
 
 def render(script, scene_audio, images, music, cfg, workdir, final_path):
@@ -114,7 +163,9 @@ def render(script, scene_audio, images, music, cfg, workdir, final_path):
     styles = STYLES[:]
     rnd.shuffle(styles)
 
+    from fx import part_events, scene_events
     clip_list, wav_list, timed, t = [], [], [], 0.0
+    fx_events, starts = [], []
     for i, ((mp3, words), (img, _)) in enumerate(zip(scene_audio, images)):
         speech = media_duration(mp3)
         seconds = speech + 0.25
@@ -123,9 +174,14 @@ def render(script, scene_audio, images, music, cfg, workdir, final_path):
              "-ar", "44100", "-ac", "2", str(wav)])
         clip = workdir / f"v_{i:02d}.mp4"
         scene_clip(img, seconds, styles[i % len(styles)], clip)
+        scene = script["scenes"][i]
         if not words:
-            words = _fallback_words(script["scenes"][i]["text"], 0, speech)
-        timed += [{"word": w["word"], "start": w["start"] + t, "end": w["end"] + t} for w in words]
+            words = _fallback_words(plain(scene["text"]), 0, speech)
+        extra = (script.get("thumb_text", "") + " " + script.get("overlay", "")).replace("*", "").split()
+        words = mark_keywords([dict(w) for w in words], scene["text"], extra)
+        timed += [{"word": w["word"], "start": w["start"] + t, "end": w["end"] + t, "key": w.get("key")} for w in words]
+        fx_events += scene_events(scene.get("fx"), t, t + seconds)
+        starts.append(t)
         clip_list.append(clip)
         wav_list.append(wav)
         t += seconds
@@ -137,8 +193,23 @@ def render(script, scene_audio, images, music, cfg, workdir, final_path):
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(workdir / "a.txt"),
          "-c", "copy", str(workdir / "narration.wav")])
 
+    fx_events += part_events(script.get("part"), t)
     build_captions(timed, script.get("overlay", ""), t, workdir / "subs.ass",
-                   cfg.get("caption_font", "DejaVu Sans"))
+                   cfg.get("caption_font", "DejaVu Sans"), fx_events,
+                   overlay_until=starts[1] if len(starts) > 1 else None)
+    # swooshes on every scene change, mixed into the narration
+    whoosh(workdir / "sw.wav")
+    cuts = [x for x in starts[1:]]
+    if cuts:
+        ins, fl = ["-i", "narration.wav"], []
+        for k, c in enumerate(cuts):
+            ins += ["-i", "sw.wav"]
+            d = int(max(0, c - 0.25) * 1000)
+            fl.append(f"[{k + 1}:a]adelay={d}|{d}[s{k}]")
+        mix = "[0:a]" + "".join(f"[s{k}]" for k in range(len(cuts)))
+        fl.append(f"{mix}amix=inputs={len(cuts) + 1}:duration=first:normalize=0[o]")
+        run_in(["ffmpeg", "-y", *ins, "-filter_complex", ";".join(fl), "-map", "[o]", "narration_fx.wav"], workdir)
+        (workdir / "narration_fx.wav").replace(workdir / "narration.wav")
 
     cmd = ["ffmpeg", "-y", "-i", "scenes.mp4", "-i", "narration.wav"]
     if music is None and cfg.get("auto_music", True):

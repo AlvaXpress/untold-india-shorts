@@ -46,7 +46,7 @@ def make_one(path, cfg, do_upload):
     scene_audio = []
     for i, scene in enumerate(script["scenes"]):
         mp3 = work / f"s_{i:02d}.mp3"
-        scene_audio.append((mp3, synthesize(scene["text"], cfg, mp3)))
+        scene_audio.append((mp3, synthesize(scene["text"].replace("*", ""), cfg, mp3)))
 
     print("🖼  Licensed images")
     picked = fetch_images(script, cfg, work)

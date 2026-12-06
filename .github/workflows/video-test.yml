@@ -1,0 +1,24 @@
+name: Video test (no upload)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-noto-core
+          mkdir -p ~/.local/share/fonts
+          curl -sfL -o ~/.local/share/fonts/Mukta-ExtraBold.ttf https://github.com/google/fonts/raw/main/ofl/mukta/Mukta-ExtraBold.ttf || true
+          fc-cache -f >/dev/null
+          pip install -q -r requirements.txt
+          python pipeline/run.py --check
+          python pipeline/run.py --no-upload
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh release delete video-test -y --cleanup-tag -R ${{ github.repository }} 2>/dev/null || true
+          gh release create video-test out/*.mp4 out/*.jpg out/*.txt -R ${{ github.repository }} --title "Video test" --notes "Preview only, not uploaded" --prerelease

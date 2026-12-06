@@ -1,0 +1,142 @@
+{
+  "id": "005d-silkyara-2",
+  "title": "जहाँ मशीन हारी, वहाँ हाथ जीते | भाग 2 | Silkyara Tunnel",
+  "overlay": "सच्ची घटना · भाग 2",
+  "thumb_text": "मशीन हारी\n*हाथ जीते*",
+  "part": {
+    "n": 2,
+    "of": 2
+  },
+  "hook": "सिल्क्यारा सुरंग में इकतालीस मज़दूर फँसे थे, और बचाव की बड़ी मशीन टूट चुकी थी।",
+  "scenes": [
+    {
+      "text": "सिल्क्यारा सुरंग में इकतालीस मज़दूर फँसे थे, और बचाव की बड़ी *मशीन टूट चुकी थी*।",
+      "image_queries": [
+        "construction machine night",
+        "tunnel entrance night",
+        "Uttarkashi"
+      ],
+      "fx": [
+        {
+          "type": "date",
+          "text": "DAY 15 · SILKYARA"
+        }
+      ]
+    },
+    {
+      "text": "तब बुलाए गए *रैट-होल माइनर्स*, यानी वो लोग जो हाथ के औज़ारों से *बहुत संकरी सुरंगें* खोदते हैं।",
+      "image_queries": [
+        "rat-hole mining Meghalaya",
+        "coal mining Jaintia Hills",
+        "manual coal mining India"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "Rat-hole Miners"
+        }
+      ]
+    },
+    {
+      "text": "यह तरीक़ा ख़तरनाक माना जाता है। मेघालय की कोयला खदानों में तो दो हज़ार चौदह में इस पर *रोक* लगाई गई थी।",
+      "image_queries": [
+        "coal mine Meghalaya",
+        "Jaintia Hills coal",
+        "coal mining pit India"
+      ],
+      "fx": [
+        {
+          "type": "stamp",
+          "text": "BAN"
+        }
+      ]
+    },
+    {
+      "text": "ये लोग क़रीब *तीन फ़ुट चौड़ी* स्टील पाइप के अंदर घुसे, और *हाथों से* मलबा हटाने लगे।",
+      "image_queries": [
+        "large steel pipe",
+        "steel pipe interior",
+        "pipe installation construction"
+      ],
+      "fx": [
+        {
+          "type": "circle",
+          "x": 50,
+          "y": 45,
+          "r": 22
+        },
+        {
+          "type": "label",
+          "text": "Steel Pipe"
+        }
+      ]
+    },
+    {
+      "text": "सोमवार शाम खुदाई शुरू हुई, और *एक दिन के अंदर* आख़िरी मीटर भी पार हो गए।",
+      "image_queries": [
+        "shovel digging",
+        "hand tools digging",
+        "mining hand tools"
+      ],
+      "fx": [
+        {
+          "type": "date",
+          "text": "27–28 NOV 2023"
+        }
+      ]
+    },
+    {
+      "text": "अट्ठाईस नवंबर की रात, *सत्रह दिन* बाद, *इकतालीस के इकतालीस* मज़दूर सुरक्षित बाहर आ गए।",
+      "image_queries": [
+        "ambulance India night",
+        "ambulance India",
+        "Uttarakhand night"
+      ],
+      "fx": [
+        {
+          "type": "counter",
+          "from": 0,
+          "to": 41,
+          "unit": "SAFE"
+        }
+      ]
+    },
+    {
+      "text": "जहाँ बड़ी मशीनें हार गईं, वहाँ *इंसान के हाथ* जीत गए। क्या आपको वो दिन याद है?",
+      "image_queries": [
+        "Himalaya sunrise Uttarakhand",
+        "Garhwal Himalaya",
+        "Bhagirathi river Uttarkashi"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "Untold India"
+        }
+      ]
+    }
+  ],
+  "description": "सिल्क्यारा सुरंग बचाव, भाग 2: जब ऑगर मशीन टूट गई तो रैट-होल माइनर्स ने हाथों से खुदाई करके 28 नवंबर 2023 को सभी 41 मज़दूरों को बाहर निकाला।",
+  "tags": [
+    "Silkyara tunnel",
+    "rat hole miners",
+    "Uttarkashi tunnel rescue",
+    "Uttarakhand",
+    "41 workers rescued",
+    "सच्ची घटना",
+    "सिल्क्यारा सुरंग",
+    "India true story"
+  ],
+  "hashtags": [
+    "#सिल्क्यारा",
+    "#रैटहोलमाइनर्स",
+    "#TrueStory"
+  ],
+  "sources": [
+    "Wikipedia – Uttarakhand tunnel rescue: https://en.wikipedia.org/wiki/Uttarakhand_tunnel_rescue",
+    "CBS News – 41 men rescued from India tunnel by rat miners: https://www.cbsnews.com/news/india-tunnel-collapse-rescue-success-rat-miners-reach-men-trapped-silkyara/",
+    "The Tribune – 17-day rescue timeline: https://www.tribuneindia.com/news/uttarakhand/uttarakhand-tunnel-timeline-17-day-rescue-efforts-end-in-relief-jubilation-566802",
+    "Scroll – rat-hole miners begin manual drilling: https://scroll.in/latest/1059722/uttarakhand-tunnel-collapse-rat-hole-miners-begin-manual-drilling-to-reach-trapped-workers",
+    "The Wire – the contested rat-hole mining (NGT ban 2014): https://m.thewire.in/article/rights/uttarakhand-tunnel-rescue-workers/amp"
+  ]
+}

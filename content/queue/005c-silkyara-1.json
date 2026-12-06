@@ -1,0 +1,156 @@
+{
+  "id": "005c-silkyara-1",
+  "title": "41 मज़दूर, 17 दिन सुरंग में क़ैद | भाग 1 | Silkyara Tunnel",
+  "overlay": "सच्ची घटना · भाग 1",
+  "thumb_text": "17 दिन\n*सुरंग में*",
+  "part": {
+    "n": 1,
+    "of": 2
+  },
+  "hook": "बारह नवंबर दो हज़ार तेईस, दिवाली की सुबह। उत्तराखंड की एक सुरंग में इकतालीस मज़दूर काम कर रहे थे।",
+  "scenes": [
+    {
+      "text": "बारह नवंबर दो हज़ार तेईस, *दिवाली* की सुबह। उत्तराखंड की एक सुरंग में *इकतालीस मज़दूर* काम कर रहे थे।",
+      "image_queries": [
+        "Uttarkashi district mountains",
+        "Uttarkashi",
+        "Garhwal Himalaya road"
+      ],
+      "fx": [
+        {
+          "type": "date",
+          "text": "12 NOV 2023 · UTTARKASHI"
+        }
+      ]
+    },
+    {
+      "text": "सुबह क़रीब साढ़े पाँच बजे, सुरंग का एक हिस्सा *अचानक ढह गया*। बाहर निकलने का रास्ता *मलबे से बंद* हो गया।",
+      "image_queries": [
+        "tunnel collapse rubble",
+        "rockfall debris road Himalaya",
+        "landslide debris road Uttarakhand"
+      ],
+      "fx": [
+        {
+          "type": "stamp",
+          "text": "COLLAPSE"
+        }
+      ]
+    },
+    {
+      "text": "यह क़रीब साढ़े चार किलोमीटर लंबी *सिल्क्यारा सुरंग* थी, जो चारधाम सड़क परियोजना का हिस्सा है।",
+      "image_queries": [
+        "road tunnel construction India",
+        "tunnel construction site",
+        "Char Dham highway"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "Silkyara Tunnel"
+        },
+        {
+          "type": "counter",
+          "from": 0,
+          "to": 4.5,
+          "unit": "KM"
+        }
+      ]
+    },
+    {
+      "text": "राहत की बात यह थी कि एक *पतली पाइप* अंदर तक पहुँचती थी। उसी से *ऑक्सीजन, पानी और खाना* भेजा जाने लगा।",
+      "image_queries": [
+        "steel pipe construction site",
+        "pipes construction India",
+        "compressed air pipe"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "Lifeline"
+        },
+        {
+          "type": "circle",
+          "x": 50,
+          "y": 42,
+          "r": 20
+        }
+      ]
+    },
+    {
+      "text": "दसवें दिन, छह इंच की नई पाइप से एक *कैमरा* अंदर भेजा गया। स्क्रीन पर पहली बार सब *ज़िंदा* दिखे।",
+      "image_queries": [
+        "television control room monitor",
+        "endoscope camera",
+        "monitor screen control room"
+      ],
+      "fx": [
+        {
+          "type": "live"
+        },
+        {
+          "type": "counter",
+          "from": 1,
+          "to": 10,
+          "unit": "DAY"
+        }
+      ]
+    },
+    {
+      "text": "फिर बड़ी *अमेरिकी ऑगर मशीन* ने मलबा काटना शुरू किया, और वह क़रीब *छियालीस मीटर* अंदर तक पहुँच गई।",
+      "image_queries": [
+        "auger boring machine",
+        "horizontal drilling machine",
+        "drilling rig tunnel"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "Auger Machine"
+        },
+        {
+          "type": "counter",
+          "from": 0,
+          "to": 46,
+          "unit": "M"
+        }
+      ]
+    },
+    {
+      "text": "तभी उसके *ब्लेड टूट गए*। अब कुछ ही मीटर बाक़ी थे, और कोई मशीन काम नहीं आ रही थी। फिर बुलाए गए ऐसे लोग, जिनके बारे में किसी ने सोचा भी नहीं था। कौन थे वो? *भाग दो* में।",
+      "image_queries": [
+        "broken drill bit",
+        "drill bit",
+        "construction machine night"
+      ],
+      "fx": [
+        {
+          "type": "stamp",
+          "text": "STOP"
+        }
+      ]
+    }
+  ],
+  "description": "12 नवंबर 2023 को उत्तराखंड की सिल्क्यारा सुरंग का हिस्सा ढहा और 41 मज़दूर अंदर फँस गए। 17 दिन के बचाव अभियान की कहानी, भाग 1।",
+  "tags": [
+    "Silkyara tunnel",
+    "Uttarkashi tunnel rescue",
+    "Uttarakhand",
+    "41 workers",
+    "rescue story",
+    "सच्ची घटना",
+    "सिल्क्यारा सुरंग",
+    "India true story"
+  ],
+  "hashtags": [
+    "#सिल्क्यारा",
+    "#उत्तराखंड",
+    "#TrueStory"
+  ],
+  "sources": [
+    "Wikipedia – Uttarakhand tunnel rescue: https://en.wikipedia.org/wiki/Uttarakhand_tunnel_rescue",
+    "CBS News – 41 men rescued from India tunnel by rat miners: https://www.cbsnews.com/news/india-tunnel-collapse-rescue-success-rat-miners-reach-men-trapped-silkyara/",
+    "The Tribune – 17-day rescue timeline: https://www.tribuneindia.com/news/uttarakhand/uttarakhand-tunnel-timeline-17-day-rescue-efforts-end-in-relief-jubilation-566802",
+    "Scroll – rat-hole miners begin manual drilling: https://scroll.in/latest/1059722/uttarakhand-tunnel-collapse-rat-hole-miners-begin-manual-drilling-to-reach-trapped-workers"
+  ]
+}

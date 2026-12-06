@@ -54,6 +54,8 @@ def validate(script, cfg):
     for bad in cfg["blocked_words"]:
         if re.search(r"\b" + re.escape(bad.lower()) + r"\b", all_text):
             problems.append(f"blocked sensitive word: '{bad}'")
+    from fx import check
+    problems += check(script)
     return problems
 
 
