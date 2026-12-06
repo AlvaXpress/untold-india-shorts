@@ -1,0 +1,17 @@
+name: Thumbnail test
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core
+          mkdir -p ~/.local/share/fonts
+          curl -sfL -o ~/.local/share/fonts/Mukta-ExtraBold.ttf https://github.com/google/fonts/raw/main/ofl/mukta/Mukta-ExtraBold.ttf || true
+          fc-cache -f >/dev/null
+          curl -sfL -o v.mp4 https://github.com/AlvaXpress/untold-india-shorts/releases/download/short-20261206-005b-shampoo-hindi/005b-shampoo-hindi.mp4
+          ffmpeg -v error -ss 3 -i v.mp4 -frames:v 1 bg.jpg
+          python tools/thumb_test.py bg.jpg out
+      - uses: actions/upload-artifact@v4
+        with: {name: thumbs, path: out/*.jpg, retention-days: 2}
