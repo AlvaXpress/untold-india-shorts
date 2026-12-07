@@ -44,9 +44,9 @@ def _call(prompt, seed, size):
     return r
 
 
-def generate(prompt, path, seed=1):
+def generate(prompt, path, seed=1, style=None):
     """Make one picture. Returns True on success."""
-    full = f"{prompt.strip().rstrip('.')}. {STYLE}"
+    full = f"{prompt.strip().rstrip('.')}. {style or STYLE}"
     for size in ((None,) if "schnell" in MODEL else ((768, 1344), None)):  # ask for portrait; if the model refuses the size, take its default
         for wait in (0, 4, 12):
             if wait:

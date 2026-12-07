@@ -106,7 +106,7 @@ def design_art(spec, ratio, dark_garment, work, tag):
     y_text = int(ch * 0.08)
     if spec.get("emblem") and ai_images.available():
         p = work / f"emblem_{tag}.jpg"
-        if ai_images.generate(spec["emblem"] + ", isolated on a plain white background, centred, no text", p):
+        if ai_images.generate(spec["emblem"], p, style="flat vector t-shirt graphic, bold clean shapes, isolated on a plain pure white background, centred, absolutely no text, no letters, no words, no watermark"):
             em = cut_white(Image.open(p).resize((700, 700)))
             box = em.getbbox()
             if box:
@@ -203,7 +203,10 @@ def screens(prod, concept, work):
         return {}
     from playwright.sync_api import sync_playwright
     out = {}
-    pid, c0 = prod["p"]["id"], prod["colors"][min(1, len(prod["colors"]) - 1)]
+    pid = prod["p"]["id"]
+    ms = next((s for s in concept["scenes"] if s["kind"] == "mockup"), {})
+    ci = ms.get("color", (ms.get("pair") or [{"color": 0}])[0].get("color", 0))
+    c0 = prod["colors"][min(ci, len(prod["colors"]) - 1)]
     mock_spec = next((s.get("design") or (s.get("pair") or [{}])[0].get("design") for s in concept["scenes"] if s["kind"] == "mockup"), {"text": "MY DESIGN"})
     upl = work / "upload.png"
     a = prod["area"]("back")
@@ -340,7 +343,7 @@ def main():
     final = out / "reel.mp4"
     seconds = render(script, audio, images, music, cfg, work, final)
     print(f"Reel: {seconds:.1f}s")
-    mock_img = next((p for p, c in images if c.get("title") == "AlvaX mockup"), images[0][0])
+    mock_img = next((p for p, c in images if str(c.get("title", "")).startswith("AI scene")), images[0][0])
     make_thumbnail(script, mock_img, cfg, out / "cover.jpg", work)
     tags = "#alvax #alvaxpress #customhoodie #designyourown #printondemand #personalisedgifts #customprint #hoodie #giftideas #madeinindia"
     cap = (f"{concept['caption']}\n\n🎨 Design yours: alvaxpress.store/design\n💬 Comment CUSTOM and we'll send you the link\n"
