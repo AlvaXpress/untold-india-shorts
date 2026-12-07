@@ -13,7 +13,7 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
         run: |
-          echo "account set: ${CF_ACCOUNT_ID:+yes} token set: ${CF_AI_TOKEN:+yes}"
+          echo "account set: ${CF_ACCOUNT_ID:+yes} token set: ${CF_AI_TOKEN:+yes} account length: ${#CF_ACCOUNT_ID}"
           pip install -q requests
           mkdir -p out
           cd pipeline && python -c "

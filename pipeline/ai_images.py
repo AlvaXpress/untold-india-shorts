@@ -21,11 +21,12 @@ def enabled(script):
 
 
 def _call(prompt, seed, size):
-    url = f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CF_ACCOUNT_ID']}/ai/run/{MODEL}"
+    acc = "".join(ch for ch in os.environ["CF_ACCOUNT_ID"] if ch.isalnum())  # tolerate spaces/new lines from copy-paste
+    url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{MODEL}"
     body = {"prompt": prompt, "steps": 8, "seed": seed}
     if size:
         body.update(width=size[0], height=size[1])
-    r = requests.post(url, headers={"Authorization": f"Bearer {os.environ['CF_AI_TOKEN']}"}, json=body, timeout=120)
+    r = requests.post(url, headers={"Authorization": f"Bearer {os.environ['CF_AI_TOKEN'].strip()}"}, json=body, timeout=120)
     return r
 
 
@@ -52,7 +53,7 @@ def generate(prompt, path, seed=1):
             if r.status_code in (401, 403):
                 print("   AI picture: Cloudflare key not accepted:", r.text[:160])
                 return False
-            print("   AI picture: try again,", r.status_code, r.text[:120])
+            print("   AI picture: try again,", r.status_code, r.text[:400])
     return False
 
 
