@@ -23,7 +23,7 @@ def enabled(script):
 def _call(prompt, seed, size):
     acc = "".join(ch for ch in os.environ["CF_ACCOUNT_ID"] if ch.isalnum())  # tolerate spaces/new lines from copy-paste
     url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{MODEL}"
-    body = {"prompt": prompt, "steps": 8, "seed": seed}
+    body = {"prompt": prompt, "steps": 8}  # flux-1-schnell takes only prompt + steps (square 1024 picture)
     if size:
         body.update(width=size[0], height=size[1])
     r = requests.post(url, headers={"Authorization": f"Bearer {os.environ['CF_AI_TOKEN'].strip()}"}, json=body, timeout=120)
@@ -33,7 +33,7 @@ def _call(prompt, seed, size):
 def generate(prompt, path, seed=1):
     """Make one picture. Returns True on success."""
     full = f"{prompt.strip().rstrip('.')}. {STYLE}"
-    for size in ((768, 1344), None):  # ask for portrait; if the model refuses the size, take its default
+    for size in ((None,) if "schnell" in MODEL else ((768, 1344), None)):  # ask for portrait; if the model refuses the size, take its default
         for wait in (0, 4, 12):
             if wait:
                 time.sleep(wait)
