@@ -48,7 +48,7 @@ def generate(prompt, path, seed=1):
                     path.write_bytes(base64.b64decode(img))
                     return True
             if r.status_code == 400:
-                print("   AI picture: size not accepted, trying the model's default size")
+                print("   AI picture: request not accepted:", r.text[:300])
                 break
             if r.status_code in (401, 403):
                 print("   AI picture: Cloudflare key not accepted:", r.text[:160])
