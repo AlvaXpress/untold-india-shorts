@@ -269,6 +269,9 @@ def cover(concept, bg_path, out):
         logo = img_from("/alvax-logo.png")
         lw = 330
         logo = logo.resize((lw, int(logo.height * lw / logo.width)))
+        m = Image.new("L", logo.size, 0)  # round badge instead of a black square
+        ImageDraw.Draw(m).ellipse([0, 0, logo.width - 1, logo.height - 1], fill=255)
+        logo.putalpha(Image.composite(logo.getchannel("A"), m, m))
         bg.paste(logo, ((W - lw) // 2, 255), logo)
     except Exception:
         d.text((W // 2, 380), "AlvaX", font=font(120), fill="white", anchor="mm")
