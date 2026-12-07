@@ -63,12 +63,6 @@
       ],
       "fx": [
         {
-          "type": "circle",
-          "x": 50,
-          "y": 45,
-          "r": 22
-        },
-        {
           "type": "label",
           "text": "Steel Pipe"
         }

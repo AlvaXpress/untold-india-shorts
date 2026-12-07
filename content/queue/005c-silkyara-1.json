@@ -71,12 +71,6 @@
         {
           "type": "label",
           "text": "Lifeline"
-        },
-        {
-          "type": "circle",
-          "x": 50,
-          "y": 42,
-          "r": 20
         }
       ],
       "ai_prompt": "close-up of a thin steel pipe pushed through a pile of rubble inside a tunnel, a rescuer's gloved hands passing a small food packet into the pipe, torchlight"

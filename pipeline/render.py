@@ -161,6 +161,8 @@ def render(script, scene_audio, images, music, cfg, workdir, final_path):
     workdir = Path(workdir)
     rnd = random.Random(script["id"])  # same script -> same look, different scripts vary
     styles = STYLES[:]
+    if script.get("ai"):  # AI pictures are made for the frame: always full screen, never boxed
+        styles = [x for x in styles if x != "blurfit"]
     rnd.shuffle(styles)
 
     from fx import part_events, scene_events
