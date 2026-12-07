@@ -286,7 +286,8 @@ def upbeat(seconds, path):
 def pick_concept(name):
     if name:
         return next(c for c in CONCEPTS if c["id"] == name)
-    n = (dt.date.today() - dt.date(2026, 12, 1)).days // 2  # Mon/Wed/Fri runs: a new story each time
+    start, today = dt.date(2026, 12, 7), dt.date.today()  # every Mon/Wed/Fri run gets the next story
+    n = sum(1 for k in range((today - start).days) if (start + dt.timedelta(k)).weekday() in (0, 2, 4))
     return CONCEPTS[n % len(CONCEPTS)]
 
 

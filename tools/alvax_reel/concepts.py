@@ -16,7 +16,7 @@ CONCEPTS = [
      "caption": "पापा का बर्थडे? 🎂 इस बार गिफ़्ट हो सिर्फ़ उनके लिए.\nYour photo. Your words. Their hoodie.",
      "scenes": [
          {"kind": "ai", "text": "पापा का बर्थडे है, और गिफ़्ट फिर से वही *घड़ी या शर्ट*?",
-          "prompt": "a young Indian woman seen from behind hiding a wrapped gift box behind her back, her father reading a newspaper on a sofa in a cosy living room, warm evening light",
+          "prompt": "a young Indian woman seen from behind hiding a wrapped gift box behind her back, her Indian father in his fifties sitting on a sofa with his face completely hidden behind an open plain newspaper with no readable text, cosy Indian living room, warm evening light",
           "fx": [{"type": "label", "text": "Gift idea"}]},
          {"kind": "mockup", "text": "इस बार दीजिए ऐसा *हुडी*, जो सिर्फ़ उन्हीं के लिए बना हो।",
           "design": {"text": "WORLD'S BEST PAPA", "emblem": "a bold vintage badge illustration with a crown and a star, t-shirt print design, flat colours"},
@@ -26,7 +26,7 @@ CONCEPTS = [
          {"kind": "screen", "step": "review", "text": "प्रिंट से पहले ही *मॉकअप* में देख लीजिए, कैसा दिखेगा।",
           "fx": [{"type": "badge", "text": "Step 2 · Mockup"}]},
          {"kind": "ai", "text": "और जब पापा इसे पहनेंगे, तो वो *मुस्कान* देखने लायक होगी।",
-          "prompt": "an Indian father seen from behind wearing a dark hoodie with a printed design on the back, hugging his daughter, birthday balloons, warm home light"},
+          "prompt": "an Indian father seen from behind wearing a black hoodie with a round star badge printed on the back, hugging his daughter whose face is hidden on his shoulder, birthday balloons, warm home light, no text"},
          {"kind": "cta", "text": CTA_TEXT}]},
 
     {"id": "couple", "thumb": "मैचिंग\n*हुडी*", "hook": "एनिवर्सरी आ रही है? गुलाब तो सब देते हैं।",
