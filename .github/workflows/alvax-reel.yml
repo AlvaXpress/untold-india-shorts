@@ -1,13 +1,16 @@
 name: AlvaX AI reel (make)
-# Makes the AlvaX "Design Yourself" Instagram reel on Mon/Wed/Fri and publishes it as the
+# Makes the AlvaX "Design Yourself" Instagram reel every day and publishes it as the
 # release "alvax-reel-latest". The store's own workflow then posts it to Instagram.
 on:
   schedule:
-    - cron: "45 9 * * 1,3,5"   # 3:15 pm India
+    - cron: "45 9 * * *"   # 3:15 pm India, every day
   workflow_dispatch:
     inputs:
       concept:
-        description: "papa, couple, team, pet, pod, how, faith (blank = next in turn)"
+        description: "papa, dtf, couple, gsm, team, colours, pet, oversized, pod, winter, how, care, faith (blank = next in turn)"
+        default: ""
+      voice:
+        description: "blank = female/male on alternate days, or hi-IN-MadhurNeural / hi-IN-SwaraNeural"
         default: ""
 permissions:
   contents: write
@@ -29,13 +32,13 @@ jobs:
           curl -sfL -o ~/.local/share/fonts/Mukta-ExtraBold.ttf https://github.com/google/fonts/raw/main/ofl/mukta/Mukta-ExtraBold.ttf || true
           curl -sfL -o tools/alvax_reel/fonts/Anton-Regular.ttf https://github.com/google/fonts/raw/main/ofl/anton/Anton-Regular.ttf || true
           fc-cache -f >/dev/null
-          pip install -q -r requirements.txt playwright
-          python -m playwright install --with-deps chromium >/dev/null
+          pip install -q -r requirements.txt
       - name: Make the reel
         env:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
           CONCEPT: ${{ github.event.inputs.concept }}
+          REEL_VOICE: ${{ github.event.inputs.voice }}
         run: python tools/alvax_reel/make.py
       - name: Publish for the store to post
         env: {GH_TOKEN: "${{ github.token }}"}

@@ -165,7 +165,7 @@ def studio(items, out):
         t = y / H
         d.line([(0, y), (W, y)], fill=tuple(int(top[i] + (bot[i] - top[i]) * t) for i in range(3)))
     n = len(items)
-    tw = int(W * (0.96 if n == 1 else 0.56))
+    tw = int(W * {1: 0.96, 2: 0.56}.get(n, 0.42))
     for i, g in enumerate(items):
         g = g.copy()
         box = g.getbbox()
@@ -173,8 +173,8 @@ def studio(items, out):
             g = g.crop(box)
         k = min(tw / g.width, H * 0.62 / g.height)
         g = g.resize((int(g.width * k), int(g.height * k)), Image.LANCZOS)
-        cx = W // 2 if n == 1 else int(W * (0.3 + 0.4 * i))
-        cy = int(H * 0.47) + (0 if n == 1 else (-60 if i == 0 else 60))
+        cx = W // 2 if n == 1 else int(W * (0.3 + 0.4 * i)) if n == 2 else int(W * (0.2 + 0.3 * i))
+        cy = int(H * 0.47) + (0 if n == 1 else (-60 if i % 2 == 0 else 60))
         sh = Image.new("L", (W, H), 0)
         ImageDraw.Draw(sh).ellipse([cx - g.width * 0.42, cy + g.height * 0.47, cx + g.width * 0.42, cy + g.height * 0.53], fill=120)
         sh = sh.filter(ImageFilter.GaussianBlur(28))
@@ -187,7 +187,7 @@ def studio(items, out):
 def mockup(prod, scene, work, i):
     items = []
     for j, it in enumerate(scene.get("pair") or [{"color": scene.get("color", 0), "design": scene["design"]}]):
-        c = prod["colors"][min(it.get("color", 0), len(prod["colors"]) - 1)]
+        c = prod["colors"][(it.get("color", 0) + DAY) % len(prod["colors"])]  # colours change day by day
         g = img_from(prod["pic"]("back", c))
         a = prod["area"]("back")
         ratio = (a["w"] * g.width) / (a["h"] * g.height)
@@ -264,7 +264,7 @@ def cta_card(work):
     except Exception:
         d.text((W // 2, 600), "AlvaX", font=font(200), fill="white", anchor="mm")
     d.rectangle([90, 930, W - 90, 1050], fill=(224, 4, 12))
-    d.text((W // 2, 990), "alvaxpress.store", font=font(78), fill="white", anchor="mm")
+    d.text((W // 2, 990), "alvax.in", font=font(78), fill="white", anchor="mm")
     d.text((W // 2, 1120), "CUSTOM DESIGN?  WHATSAPP US", font=font(60), fill=(255, 213, 0), anchor="mm")
     d.text((W // 2, 1205), "+91 89715 92040", font=font(60), fill=(255, 213, 0), anchor="mm")
     d.text((W // 2, 1300), "UPI  ·  CASH ON DELIVERY  ·  ALL INDIA", font=font(44), fill=(200, 200, 200), anchor="mm")
@@ -284,12 +284,18 @@ def upbeat(seconds, path):
     return path
 
 
+DAY = (dt.date.today() - dt.date(2026, 12, 7)).days  # a new reel every day
+
+
 def pick_concept(name):
     if name:
         return next(c for c in CONCEPTS if c["id"] == name)
-    start, today = dt.date(2026, 12, 7), dt.date.today()  # every Mon/Wed/Fri run gets the next story
-    n = sum(1 for k in range((today - start).days) if (start + dt.timedelta(k)).weekday() in (0, 2, 4))
-    return CONCEPTS[n % len(CONCEPTS)]
+    return CONCEPTS[DAY % len(CONCEPTS)]
+
+
+def pick_voice():
+    """Female and male voice on alternate days."""
+    return os.environ.get("REEL_VOICE") or ("hi-IN-SwaraNeural" if DAY % 2 == 0 else "hi-IN-MadhurNeural")
 
 
 def main():
@@ -302,22 +308,18 @@ def main():
     work = out / "work"
     shutil.rmtree(out, ignore_errors=True)
     work.mkdir(parents=True)
-    print("Concept:", concept["id"])
+    print("Concept:", concept["id"], "| voice:", pick_voice(), "| day:", DAY)
 
     from common import load_config
     from tts import synthesize
     from render import render
     from thumbnail import make_thumbnail
     cfg = load_config()
-    cfg.update(voice=os.environ.get("REEL_VOICE", "hi-IN-SwaraNeural"), voice_rate="+12%", music_volume=0.32,
-               channel_name="alvaxpress.store", thumb_ribbon="AlvaX · Custom Print")
+    cfg.update(voice=pick_voice(), voice_rate="+12%", music_volume=0.32,
+               channel_name="alvax.in", thumb_ribbon="AlvaX · Custom Print")
 
     prod = load_product()
     shots = {}
-    try:
-        shots = screens(prod, concept, work)
-    except Exception as e:
-        print("Screenshots skipped:", e)
     images, scenes = [], []
     for i, s in enumerate(concept["scenes"]):
         img = None
@@ -347,11 +349,11 @@ def main():
     print(f"Reel: {seconds:.1f}s")
     mock_img = next((p for p, c in images if str(c.get("title", "")).startswith("AI scene")), images[0][0])
     make_thumbnail(script, mock_img, cfg, out / "cover.jpg", work)
-    tags = "#alvax #alvaxpress #customhoodie #customised #printondemand #personalisedgifts #customprint #hoodie #giftideas #madeinindia"
-    cap = (f"{concept['caption']}\n\n🛍️ Apna favourite chuniye: alvaxpress.store\n🎨 Custom design chahiye? WhatsApp karo: +91 89715 92040\n"
+    tags = (concept.get("tags", "") + " #alvax #alvaxin #customhoodie #customised #printondemand #personalisedgifts #customprint #hoodie #giftideas #madeinindia").strip()
+    cap = (f"{concept['caption']}\n\n🛍️ Apna favourite chuniye: alvax.in\n🎨 Custom design chahiye? WhatsApp karo: +91 89715 92040\n"
            f"💳 UPI ya Cash on Delivery · 🚚 Poore India mein delivery\n\nFaith. Fit. Fearless.\n\n{tags}")
     (out / "caption.txt").write_text(cap, encoding="utf-8")
-    (out / "meta.json").write_text(json.dumps({"date": dt.date.today().isoformat(), "concept": concept["id"], "seconds": round(seconds, 1)}), encoding="utf-8")
+    (out / "meta.json").write_text(json.dumps({"date": dt.date.today().isoformat(), "concept": concept["id"], "voice": pick_voice(), "seconds": round(seconds, 1)}), encoding="utf-8")
     print("Done:", out)
 
 
