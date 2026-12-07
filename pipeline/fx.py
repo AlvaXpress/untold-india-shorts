@@ -91,6 +91,8 @@ def scene_events(fx_list, start, end):
             r = W * float(fx.get("r", 15)) / 100
             out.append(f"Dialogue: 4,{_t(a + 0.2)},{_t(b)},FxShape,,0,0,0,,"
                        f"{{\\an5\\pos({x:.0f},{y:.0f})\\fscx150\\fscy150\\t(0,260,\\fscx100\\fscy100)\\fad(150,150)\\p1}}{_circle(r)}")
+        elif kind == "badge":  # red step badge, upper left (clear of page headings on screenshots)
+            out.append(f"Dialogue: 6,{_t(a)},{_t(b)},FxLive,,0,0,0,,{{\\pos(70,560)\\fs54\\move(-500,560,70,560,0,300)\\fad(0,150)}}{_esc(fx.get('text', ''))}")
         elif kind == "live":
             blink = "".join(f"\\t({i * 1000},{i * 1000 + 500},\\1a&HFF&)\\t({i * 1000 + 500},{i * 1000 + 1000},\\1a&H00&)"
                             for i in range(int(dur) + 1))
@@ -116,7 +118,7 @@ def part_events(part, total):
     return out
 
 
-VALID = {"date", "label", "counter", "circle", "live", "stamp"}
+VALID = {"date", "label", "counter", "circle", "live", "stamp", "badge"}
 
 
 def check(script):
