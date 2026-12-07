@@ -1,6 +1,7 @@
 {
   "id": "011-mangalyaan",
   "title": "सिर्फ़ चार सौ पचास करोड़ में भारत मंगल पहुँचा | Mangalyaan",
+  "yt_title": "Sirf 450 crore mein Bharat Mangal pahuncha | Mangalyaan",
   "overlay": "पहली कोशिश में मंगल",
   "thumb_text": "भारत\n*मंगल पर*",
   "hook": "कुछ ही सौ करोड़ रुपये में भारत मंगल तक पहुँच गया, और वह भी पहली ही कोशिश में!",
@@ -58,6 +59,7 @@
     }
   ],
   "description": "इसरो का मंगलयान 2014 में पहली ही कोशिश में मंगल की कक्षा में पहुँचा, कम लागत में।",
+  "yt_description": "ISRO ka Mangalyaan 2014 mein pehli hi koshish mein Mangal ki kaksha mein pahuncha, kam laagat mein.",
   "tags": [
     "Mangalyaan",
     "Mars Orbiter Mission",

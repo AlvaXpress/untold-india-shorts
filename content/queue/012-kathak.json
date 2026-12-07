@@ -1,6 +1,7 @@
 {
   "id": "012-kathak",
   "title": "कथा सुनाने वाला नृत्य, जो दरबार तक पहुँचा | Kathak",
+  "yt_title": "Katha sunaane wala nritya, jo darbaar tak pahuncha | Kathak",
   "overlay": "कहानी सुनाता नृत्य",
   "thumb_text": "कथक की\n*कहानी*",
   "hook": "एक नृत्य, जो कभी कथा सुनाता था और फिर बड़े दरबारों तक पहुँचा।",
@@ -58,6 +59,7 @@
     }
   ],
   "description": "कथक, उत्तर भारत का शास्त्रीय नृत्य, जिसकी जड़ें कथा सुनाने की परंपरा में हैं।",
+  "yt_description": "Kathak, North India ka shastriya nritya, jiski jadein katha sunaane ki parampara mein hain.",
   "tags": [
     "Kathak",
     "Indian classical dance",

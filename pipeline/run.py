@@ -67,13 +67,13 @@ def make_one(path, cfg, do_upload):
     make_thumbnail(script, _punchiest([p for p, _ in picked], script), cfg, thumb, work)
     print(f"🖼  Thumbnail {thumb.name}")
 
-    record = {"id": script["id"], "title": script["title"], "seconds": round(seconds, 1),
+    from upload import build_description, yt_title
+    record = {"id": script["id"], "title": yt_title(script), "seconds": round(seconds, 1),
               "made_at": datetime.now(timezone.utc).isoformat(), "image_credits": credits}
 
     # Title + description ready to copy-paste into the YouTube app
-    from upload import build_description
     (OUT / f"{script['id']}.txt").write_text(
-        script["title"] + "\n\n" + build_description(script, credits, cfg) + "\n", encoding="utf-8")
+        yt_title(script) + "\n\n" + build_description(script, credits, cfg) + "\n", encoding="utf-8")
 
     if do_upload:
         if cfg.get("youtube_api_upload"):

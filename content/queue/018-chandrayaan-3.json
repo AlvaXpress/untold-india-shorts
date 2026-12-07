@@ -1,6 +1,7 @@
 {
   "id": "018-chandrayaan-3",
   "title": "चाँद के दक्षिणी ध्रुव के पास उतरने वाला पहला देश | Chandrayaan-3",
+  "yt_title": "Chaand ke South Pole ke paas utarne wala pehla desh | Chandrayaan-3",
   "overlay": "चाँद पर पहला",
   "thumb_text": "चाँद पर\n*भारत*",
   "hook": "तेईस अगस्त दो हज़ार तेईस की शाम, भारत चाँद के दक्षिणी ध्रुव के पास उतरने वाला पहला देश बना।",
@@ -58,6 +59,7 @@
     }
   ],
   "description": "चंद्रयान-3 ने 23 अगस्त 2023 को चाँद के दक्षिणी ध्रुव के पास सफल लैंडिंग की।",
+  "yt_description": "Chandrayaan-3 ne 23 August 2023 ko chaand ke South Pole ke paas safal landing ki.",
   "tags": [
     "Chandrayaan-3",
     "ISRO",

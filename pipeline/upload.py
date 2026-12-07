@@ -1,5 +1,6 @@
 """Upload to YouTube with the free YouTube Data API (OAuth refresh token from GitHub Secrets)."""
 import os
+import re
 import time
 
 from google.auth.transport.requests import Request
@@ -23,8 +24,16 @@ def _youtube():
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
+DEVANAGARI = re.compile(r"[\u0900-\u097F]")
+
+
+def yt_title(script):
+    """YouTube title in Hinglish (Hindi in Roman letters) when the script has one."""
+    return script.get("yt_title") or script["title"]
+
+
 def build_description(script, credits, cfg):
-    lines = [script["description"].strip(), ""]
+    lines = [(script.get("yt_description") or script["description"]).strip(), ""]
     lines.append("📚 Sources:")
     lines += [f"• {s}" for s in script["sources"]]
     wiki = [c for c in credits if not c.get("ai")]
@@ -40,6 +49,8 @@ def build_description(script, credits, cfg):
         lines.append(f"• {c['title'].replace('File:', '')} — {c['author']} — {c['licence']} — {c['page']}")
     lines += ["", "🎙 Narration: AI voice. Script researched and fact-checked from the sources above.", ""]
     tags = cfg["base_hashtags"] + [h for h in script.get("hashtags", []) if h not in cfg["base_hashtags"]]
+    if script.get("yt_title"):  # Hinglish video: keep hashtags in Roman letters too
+        tags = [h for h in tags if not DEVANAGARI.search(h)]
     lines.append(" ".join(tags))
     return "\n".join(lines)[:4900]
 
@@ -47,7 +58,7 @@ def build_description(script, credits, cfg):
 def upload(video_path, script, credits, cfg, thumb_path=None):
     body = {
         "snippet": {
-            "title": script["title"][:100],
+            "title": yt_title(script)[:100],
             "description": build_description(script, credits, cfg),
             "tags": script.get("tags", [])[:15],
             "categoryId": cfg["category_id"],

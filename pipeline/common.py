@@ -32,6 +32,13 @@ def validate(script, cfg):
     if problems:
         return problems
 
+    for key in ("yt_title", "yt_description"):
+        if not script.get(key):
+            problems.append(f"missing '{key}' (Hinglish, Roman letters)")
+        elif re.search(r"[\u0900-\u097F]", script[key]):
+            problems.append(f"'{key}' must be Hinglish in Roman letters, not Devanagari")
+    if len(script.get("yt_title", "")) > 95:
+        problems.append("yt_title longer than 95 characters")
     if len(script["title"]) > 95:
         problems.append("title longer than 95 characters")
     if not (3 <= len(script["scenes"]) <= 10):
