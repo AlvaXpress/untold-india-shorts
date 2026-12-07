@@ -368,7 +368,7 @@ def main():
     from render import render
     from thumbnail import make_thumbnail
     cfg = load_config()
-    cfg.update(voice=pick_voice(), voice_rate="+12%", music_volume=0.32,
+    cfg.update(voice=pick_voice(), voice_rate="+22%", music_volume=0.32,
                channel_name="alvax.in", thumb_ribbon="AlvaX · Custom Print")
 
     prod = load_product()
