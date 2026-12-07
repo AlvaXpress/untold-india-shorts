@@ -96,10 +96,13 @@ def main():
     if "--check" in sys.argv:
         sys.exit(1 if check_all(cfg) else 0)
     queue = sorted(QUEUE.glob("*.json"))
+    only = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--only=")]
+    if only:  # test one chosen script (never with upload)
+        queue = [q for q in queue if q.stem == only[0]]
     if not queue:
         print("⚠️  Queue is empty — ask Claude to write the next batch of scripts.")
         return
-    do_upload = "--no-upload" not in sys.argv
+    do_upload = "--no-upload" not in sys.argv and not only
     if do_upload and cfg.get("youtube_api_upload") and not os.environ.get("YT_REFRESH_TOKEN"):
         print("ℹ️  No YouTube keys saved yet — making the video only (no upload).")
         do_upload = False
