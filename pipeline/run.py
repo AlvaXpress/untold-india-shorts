@@ -64,7 +64,7 @@ def make_one(path, cfg, do_upload):
 
     from thumbnail import make_thumbnail
     thumb = OUT / f"{script['id']}-thumbnail.jpg"
-    make_thumbnail(script, picked[0][0], cfg, thumb, work)
+    make_thumbnail(script, _punchiest([p for p, _ in picked], script), cfg, thumb, work)
     print(f"🖼  Thumbnail {thumb.name}")
 
     record = {"id": script["id"], "title": script["title"], "seconds": round(seconds, 1),
@@ -89,6 +89,27 @@ def make_one(path, cfg, do_upload):
             f.write(json.dumps(record, ensure_ascii=False) + "\n")
     shutil.rmtree(work, ignore_errors=True)
     return record
+
+
+def _punchiest(paths, script):
+    """The brightest, most colourful scene picture makes the thumbnail (a script can force one with "thumb_scene")."""
+    if isinstance(script.get("thumb_scene"), int) and 0 <= script["thumb_scene"] < len(paths):
+        return paths[script["thumb_scene"]]
+    try:
+        from PIL import Image, ImageStat
+    except ImportError:
+        return paths[0]
+    best, score = paths[0], -1
+    for i, p in enumerate(paths[:-1] or paths):  # skip the closing scene
+        try:
+            im = Image.open(p).convert("HSV").resize((160, 160))
+            h, sat, val = ImageStat.Stat(im).mean
+            sc = sat * 0.6 + min(val, 190) * 0.8 - (40 if val < 70 else 0) + (25 if i == 0 else 0)
+        except Exception:
+            continue
+        if sc > score:
+            best, score = p, sc
+    return best
 
 
 def main():
