@@ -1,13 +1,17 @@
 name: AlvaX AI reel (make)
-# Makes the AlvaX "Design Yourself" Instagram reel every day and publishes it as the
+# Makes the AlvaX "Design Yourself" Instagram reel twice a day and publishes it as the
 # release "alvax-reel-latest". The store's own workflow then posts it to Instagram.
 on:
   schedule:
-    - cron: "45 9 * * *"   # 3:15 pm India, every day
+    - cron: "45 3 * * *"    # 9:15 am India: morning reel
+    - cron: "45 12 * * *"   # 6:15 pm India: evening reel
   workflow_dispatch:
     inputs:
       concept:
         description: "papa, dtf, couple, gsm, team, colours, pet, oversized, pod, winter, how, care, faith (blank = next in turn)"
+        default: ""
+      slot:
+        description: "0 = morning, 1 = evening (blank = by the time of day)"
         default: ""
       voice:
         description: "blank = female/male on alternate days, or hi-IN-MadhurNeural / hi-IN-SwaraNeural"
@@ -39,6 +43,7 @@ jobs:
           CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
           CONCEPT: ${{ github.event.inputs.concept }}
           REEL_VOICE: ${{ github.event.inputs.voice }}
+          SLOT: ${{ github.event.inputs.slot }}
         run: python tools/alvax_reel/make.py
       - name: Publish for the store to post
         env: {GH_TOKEN: "${{ github.token }}"}

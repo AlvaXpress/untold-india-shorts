@@ -8,9 +8,9 @@
    - When AI pictures are used, `containsSyntheticMedia` is set to true.
    - The weekly script refill is a Claude scheduled task. See `CLAUDE_WEEKLY_PROMPT.md`.
 2. **AlvaX daily AI reel (the maker only):**
-   - `alvax-reel.yml` runs every day at 3:15 pm India. `tools/alvax_reel/make.py` builds the reel and publishes it as the release `alvax-reel-latest`.
+   - `alvax-reel.yml` runs twice a day: 9:15 am India for the morning reel and 6:15 pm India for the evening reel. `tools/alvax_reel/make.py` builds the reel and publishes it as the release `alvax-reel-latest`.
    - It is **posted** from the `AlvaXpress/alvax-reels` repo (its `aireel.yml`) to the **AlvaX** Instagram and Facebook. It never goes to AlvaXpress.
-   - 13 stories rotate daily (`concepts.py`).
+   - 13 stories rotate, one new story per reel (`concepts.py`).
    - Hindi voice that alternates female and male; on-screen subtitles in Hinglish (`hinglish.py`); Hinglish caption.
    - Site link is alvax.in plus WhatsApp +91 89715 92040. UPI only; no Cash on Delivery.
    - Facts: DTF print; 180 GSM tees, 220 GSM oversized, 320 GSM hoodies.

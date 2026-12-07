@@ -187,7 +187,7 @@ def studio(items, out):
 def mockup(prod, scene, work, i):
     items = []
     for j, it in enumerate(scene.get("pair") or [{"color": scene.get("color", 0), "design": scene["design"]}]):
-        c = prod["colors"][(it.get("color", 0) + DAY) % len(prod["colors"])]  # colours change day by day
+        c = prod["colors"][(it.get("color", 0) + N) % len(prod["colors"])]  # colours change day by day
         g = img_from(prod["pic"]("back", c))
         a = prod["area"]("back")
         ratio = (a["w"] * g.width) / (a["h"] * g.height)
@@ -334,18 +334,21 @@ def upbeat(seconds, path):
     return path
 
 
-DAY = (dt.date.today() - dt.date(2026, 12, 7)).days  # a new reel every day
+DAY = (dt.date.today() - dt.date(2026, 12, 7)).days
+# two reels a day: slot 0 = morning, 1 = evening (SLOT env, or by the UTC hour)
+SLOT = int(os.environ.get("SLOT") or (0 if dt.datetime.utcnow().hour < 9 else 1))
+N = DAY * 2 + SLOT  # reel number: each new reel gets the next story and the next colour
 
 
 def pick_concept(name):
     if name:
         return next(c for c in CONCEPTS if c["id"] == name)
-    return CONCEPTS[DAY % len(CONCEPTS)]
+    return CONCEPTS[N % len(CONCEPTS)]
 
 
 def pick_voice():
-    """Female and male voice on alternate days."""
-    return os.environ.get("REEL_VOICE") or ("hi-IN-SwaraNeural" if DAY % 2 == 0 else "hi-IN-MadhurNeural")
+    """Female and male voice take turns (morning/evening swap every day)."""
+    return os.environ.get("REEL_VOICE") or ("hi-IN-SwaraNeural" if (DAY + SLOT) % 2 == 0 else "hi-IN-MadhurNeural")
 
 
 def main():
@@ -358,7 +361,7 @@ def main():
     work = out / "work"
     shutil.rmtree(out, ignore_errors=True)
     work.mkdir(parents=True)
-    print("Concept:", concept["id"], "| voice:", pick_voice(), "| day:", DAY)
+    print("Concept:", concept["id"], "| voice:", pick_voice(), "| day:", DAY, "| slot:", SLOT)
 
     from common import load_config
     from tts import synthesize
@@ -407,7 +410,7 @@ def main():
     cap = (f"{concept['caption']}\n\n🛍️ Apna favourite chuniye: alvax.in\n🎨 Custom design chahiye? WhatsApp karo: +91 89715 92040\n"
            f"💳 UPI payment · 🚚 Poore India mein delivery\n\nFaith. Fit. Fearless.\n\n{tags}")
     (out / "caption.txt").write_text(cap, encoding="utf-8")
-    (out / "meta.json").write_text(json.dumps({"date": dt.date.today().isoformat(), "concept": concept["id"], "voice": pick_voice(), "seconds": round(seconds, 1)}), encoding="utf-8")
+    (out / "meta.json").write_text(json.dumps({"date": dt.date.today().isoformat(), "concept": concept["id"], "voice": pick_voice(), "slot": SLOT, "seconds": round(seconds, 1)}), encoding="utf-8")
     print("Done:", out)
 
 
