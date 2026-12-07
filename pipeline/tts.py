@@ -25,12 +25,23 @@ async def _speak(text, voice, rate, pitch, mp3_path):
     return words
 
 
-def synthesize(text, cfg, mp3_path, retries=3):
+BACKUP_VOICE = {"hi-IN-MadhurNeural": "hi-IN-SwaraNeural", "hi-IN-SwaraNeural": "hi-IN-MadhurNeural"}
+
+
+def synthesize(text, cfg, mp3_path, retries=6):
+    """The free voice service sometimes drops the connection for a while: wait longer
+    between tries, and for the last two tries use the other Hindi voice."""
+    import time
+
     last = None
-    for _ in range(retries):
+    for i in range(retries):
+        voice = cfg["voice"]
+        if i >= retries - 2:
+            voice = BACKUP_VOICE.get(voice, voice)
         try:
-            return asyncio.run(_speak(text, cfg["voice"], cfg["voice_rate"],
-                                      cfg["voice_pitch"], mp3_path))
+            return asyncio.run(_speak(text, voice, cfg["voice_rate"], cfg["voice_pitch"], mp3_path))
         except Exception as e:  # network hiccups happen; retry
             last = e
+            print(f"   voice try {i + 1}/{retries} failed ({voice}): {str(e)[:100]}")
+            time.sleep(min(10 * 2 ** i, 120))
     raise RuntimeError(f"TTS failed after {retries} tries: {last}")
