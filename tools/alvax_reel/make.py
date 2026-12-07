@@ -264,9 +264,10 @@ def cta_card(work):
     except Exception:
         d.text((W // 2, 600), "AlvaX", font=font(200), fill="white", anchor="mm")
     d.rectangle([90, 930, W - 90, 1050], fill=(224, 4, 12))
-    d.text((W // 2, 990), "alvaxpress.store/design", font=font(70), fill="white", anchor="mm")
-    d.text((W // 2, 1130), "COMMENT  \"CUSTOM\"", font=font(64), fill=(255, 213, 0), anchor="mm")
-    d.text((W // 2, 1220), "UPI  ·  CASH ON DELIVERY  ·  ALL INDIA", font=font(44), fill=(200, 200, 200), anchor="mm")
+    d.text((W // 2, 990), "alvaxpress.store", font=font(78), fill="white", anchor="mm")
+    d.text((W // 2, 1120), "CUSTOM DESIGN?  WHATSAPP US", font=font(60), fill=(255, 213, 0), anchor="mm")
+    d.text((W // 2, 1205), "+91 89715 92040", font=font(60), fill=(255, 213, 0), anchor="mm")
+    d.text((W // 2, 1300), "UPI  ·  CASH ON DELIVERY  ·  ALL INDIA", font=font(44), fill=(200, 200, 200), anchor="mm")
     p = work / "cta.jpg"
     bg.save(p, quality=93)
     return p
@@ -309,7 +310,7 @@ def main():
     from thumbnail import make_thumbnail
     cfg = load_config()
     cfg.update(voice=os.environ.get("REEL_VOICE", "hi-IN-SwaraNeural"), voice_rate="+12%", music_volume=0.32,
-               channel_name="alvaxpress.store", thumb_ribbon="AlvaX · Design Yourself")
+               channel_name="alvaxpress.store", thumb_ribbon="AlvaX · Custom Print")
 
     prod = load_product()
     shots = {}
@@ -346,9 +347,9 @@ def main():
     print(f"Reel: {seconds:.1f}s")
     mock_img = next((p for p, c in images if str(c.get("title", "")).startswith("AI scene")), images[0][0])
     make_thumbnail(script, mock_img, cfg, out / "cover.jpg", work)
-    tags = "#alvax #alvaxpress #customhoodie #designyourown #printondemand #personalisedgifts #customprint #hoodie #giftideas #madeinindia"
-    cap = (f"{concept['caption']}\n\n🎨 Design yours: alvaxpress.store/design\n💬 Comment CUSTOM and we'll send you the link\n"
-           f"💳 UPI or Cash on Delivery · 🚚 All India\n\nFaith. Fit. Fearless.\n\n{tags}")
+    tags = "#alvax #alvaxpress #customhoodie #customised #printondemand #personalisedgifts #customprint #hoodie #giftideas #madeinindia"
+    cap = (f"{concept['caption']}\n\n🛍️ Apna favourite chuniye: alvaxpress.store\n🎨 Custom design chahiye? WhatsApp karo: +91 89715 92040\n"
+           f"💳 UPI ya Cash on Delivery · 🚚 Poore India mein delivery\n\nFaith. Fit. Fearless.\n\n{tags}")
     (out / "caption.txt").write_text(cap, encoding="utf-8")
     (out / "meta.json").write_text(json.dumps({"date": dt.date.today().isoformat(), "concept": concept["id"], "seconds": round(seconds, 1)}), encoding="utf-8")
     print("Done:", out)
