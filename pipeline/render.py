@@ -168,14 +168,17 @@ def render(script, scene_audio, images, music, cfg, workdir, final_path):
     from fx import part_events, scene_events
     clip_list, wav_list, timed, t = [], [], [], 0.0
     fx_events, starts = [], []
-    for i, ((mp3, words), (img, _)) in enumerate(zip(scene_audio, images)):
+    for i, ((mp3, words), (img, credit)) in enumerate(zip(scene_audio, images)):
         speech = media_duration(mp3)
         seconds = speech + 0.25
         wav = workdir / f"a_{i:02d}.wav"
         run(["ffmpeg", "-y", "-i", str(mp3), "-af", f"apad=whole_dur={seconds}",
              "-ar", "44100", "-ac", "2", str(wav)])
         clip = workdir / f"v_{i:02d}.mp4"
-        scene_clip(img, seconds, styles[i % len(styles)], clip)
+        style = styles[i % len(styles)]
+        if style == "blurfit" and (credit or {}).get("ai"):  # AI pictures always fill the screen
+            style = "zoom_in"
+        scene_clip(img, seconds, style, clip)
         scene = script["scenes"][i]
         if not words:
             words = _fallback_words(plain(scene["text"]), 0, speech)
