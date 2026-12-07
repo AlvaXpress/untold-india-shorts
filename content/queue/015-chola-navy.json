@@ -10,13 +10,21 @@
       "image_queries": [
         "Chola navy",
         "Rajendra Chola"
-      ]
+      ],
+      "ai_prompt": "a fleet of large ancient wooden ships with square sails sailing across a stormy ocean at dawn, 11th century South Indian navy, epic"
     },
     {
       "text": "ये थे चोल राजा राजेंद्र चोल प्रथम, और यह अभियान क़रीब एक हज़ार पच्चीस ईस्वी का माना जाता है।",
       "image_queries": [
         "Gangaikonda Cholapuram",
         "Rajendra Chola statue"
+      ],
+      "ai_prompt": "an ancient South Indian king seen from behind on the deck of a warship looking at the horizon, war banners with tiger emblem, golden light",
+      "fx": [
+        {
+          "type": "label",
+          "text": "Chola"
+        }
       ]
     },
     {
@@ -31,7 +39,8 @@
       "image_queries": [
         "Nagapattinam port",
         "Chola ship"
-      ]
+      ],
+      "ai_prompt": "a busy ancient port with wooden ships, sailors loading spice sacks and elephants on the dock, 11th century Tamil coast, sunrise"
     },
     {
       "text": "इतिहासकार आज भी बहस करते हैं कि इस अभियान की असली वजह क्या थी, व्यापार का रास्ता या राजनीति।",

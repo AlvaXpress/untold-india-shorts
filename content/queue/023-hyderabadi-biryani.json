@@ -17,6 +17,12 @@
       "image_queries": [
         "Kacchi biryani",
         "Biryani handi"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "Hyderabadi biryani"
+        }
       ]
     },
     {
@@ -24,14 +30,16 @@
       "image_queries": [
         "Dum cooking",
         "Biryani dum sealed"
-      ]
+      ],
+      "ai_prompt": "a huge copper pot sealed with dough over glowing coals, steam escaping, a cook's hands pressing the dough, royal kitchen, cinematic"
     },
     {
       "text": "माना जाता है कि इसकी जड़ें हैदराबाद के निज़ामों की रसोई और दक्कन की स्थानीय शैली के मेल में हैं।",
       "image_queries": [
         "Hyderabad old city",
         "Charminar"
-      ]
+      ],
+      "ai_prompt": "a grand 18th-century royal kitchen in Hyderabad with many cooks seen from behind, copper pots, smoke and spices, warm lamplight"
     },
     {
       "text": "इसके साथ मिर्ची का सालन और दही का रायता परोसा जाता है।",

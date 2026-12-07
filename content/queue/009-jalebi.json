@@ -17,6 +17,13 @@
       "image_queries": [
         "Zalabiya sweet",
         "Jalebi Indian sweet"
+      ],
+      "ai_prompt": "a medieval Middle Eastern kitchen with a cook seen from behind frying spiral dough in a large pan, old handwritten recipe book on the table, lamplight",
+      "fx": [
+        {
+          "type": "label",
+          "text": "Jalebi"
+        }
       ]
     },
     {
@@ -24,7 +31,8 @@
       "image_queries": [
         "Spice trade route map",
         "Indian sweet shop"
-      ]
+      ],
+      "ai_prompt": "a camel caravan with spice merchants seen from behind crossing a desert towards India at sunset, trade route"
     },
     {
       "text": "पंद्रहवीं सदी के आसपास के एक भारतीय ग्रंथ में भी जलेबी जैसी मिठाई का ज़िक्र मिलता है।",
@@ -38,7 +46,8 @@
       "image_queries": [
         "Jalebi fafda",
         "Jalebi rabri"
-      ]
+      ],
+      "ai_prompt": "close-up of golden crispy jalebi being fried in a big iron kadai in an Indian street shop, sugar syrup glistening, steam"
     },
     {
       "text": "यानी जलेबी सफ़र करके आई, और भारत की अपनी बन गई। आप इसे किसके साथ खाना पसंद करते हैं?",

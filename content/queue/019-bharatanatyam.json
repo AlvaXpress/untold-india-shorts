@@ -10,13 +10,20 @@
       "image_queries": [
         "Bharatanatyam",
         "Bharatanatyam dancer"
-      ]
+      ],
+      "ai_prompt": "a classical Indian dancer in a temple corridor seen from behind in a dramatic pose, stone pillars, oil lamps, ancient Tamil temple"
     },
     {
       "text": "इसका नाम है भरतनाट्यम, और इसकी जड़ें दक्षिण भारत की पुरानी मंदिर कला में हैं।",
       "image_queries": [
         "Bharatanatyam pose",
         "Tamil temple dance"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "Bharatanatyam"
+        }
       ]
     },
     {
@@ -38,7 +45,8 @@
       "image_queries": [
         "Kalakshetra Chennai",
         "Rukmini Devi Arundale"
-      ]
+      ],
+      "ai_prompt": "a dancer seen from behind performing on a theatre stage in 1940s India, single spotlight, audience in shadow"
     },
     {
       "text": "आज दुनिया भर में लोग इसे सीखते हैं। क्या आप भरतनाट्यम की कोई मुद्रा पहचानते हैं?",

@@ -102,7 +102,16 @@ def fetch_images(script, cfg, workdir):
         if sum(1 for x in ai if x) >= len(ai) - 1 and ai[0]:  # one miss: reuse the previous picture
             return [x or next(y for y in ai[i::-1] if y) for i, x in enumerate(ai)]
         print("   AI pictures failed, using Wikimedia photos instead")
-    return _wikimedia(script, cfg, workdir)
+        return _wikimedia(script, cfg, workdir)
+    # mixed: scenes with an "ai_prompt" get an AI picture (moments no photo can show), the rest real photos
+    want = [i for i, sc in enumerate(script["scenes"]) if sc.get("ai_prompt")] if ai_images.available() else []
+    ai = {i: ai_images.one(script["scenes"][i], i, Path(workdir)) for i in want}
+    rest = [i for i, _ in enumerate(script["scenes"]) if not ai.get(i)]
+    if not rest:
+        return [ai[i] for i in range(len(script["scenes"]))]
+    real = _wikimedia({**script, "scenes": [script["scenes"][i] for i in rest]}, cfg, workdir)
+    got = dict(zip(rest, real))
+    return [ai.get(i) or got[i] for i in range(len(script["scenes"]))]
 
 
 def _wikimedia(script, cfg, workdir):

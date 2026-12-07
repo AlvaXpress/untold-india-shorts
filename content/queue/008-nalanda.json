@@ -10,13 +10,20 @@
       "image_queries": [
         "Nalanda mahavihara ruins",
         "Nalanda Bihar archaeological site"
-      ]
+      ],
+      "ai_prompt": "ancient red-brick university courtyard at sunrise, hundreds of young monks in saffron robes seen from behind walking to classes, 5th century India"
     },
     {
       "text": "नाम था नालंदा। इसकी शुरुआत पाँचवीं सदी में हुई, और यह कई सौ साल तक पढ़ाई का बड़ा केंद्र बना रहा।",
       "image_queries": [
         "Nalanda ruins monastery",
         "Nalanda excavated site"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "Nalanda"
+        }
       ]
     },
     {
@@ -24,7 +31,8 @@
       "image_queries": [
         "Xuanzang statue",
         "Xuanzang Nalanda memorial"
-      ]
+      ],
+      "ai_prompt": "a Chinese traveller monk with a bamboo backpack seen from behind arriving at the gates of a vast ancient Indian university, 7th century, dusty road"
     },
     {
       "text": "यहाँ बौद्ध दर्शन के साथ तर्कशास्त्र, व्याकरण और चिकित्सा जैसे विषय भी पढ़ाए जाते थे।",
@@ -38,13 +46,20 @@
       "image_queries": [
         "Nalanda ruins brick",
         "Nalanda Sariputta stupa"
-      ]
+      ],
+      "ai_prompt": "ancient brick library ruins half buried in earth and grass, abandoned, misty evening, centuries later"
     },
     {
       "text": "खुदाई के बाद ये खंडहर सामने आए, और दो हज़ार सोलह में यूनेस्को ने इन्हें विश्व धरोहर घोषित किया। क्या आपने नालंदा देखा है?",
       "image_queries": [
         "Nalanda UNESCO",
         "Nalanda Mahavihara aerial"
+      ],
+      "fx": [
+        {
+          "type": "stamp",
+          "text": "UNESCO"
+        }
       ]
     }
   ],

@@ -16,8 +16,22 @@ STYLE = ("cinematic film still, vertical 9:16 composition, main subject in the c
          "no logos, faces not visible or in shadow")
 
 
+def available():
+    return bool(os.environ.get("CF_ACCOUNT_ID")) and bool(os.environ.get("CF_AI_TOKEN"))
+
+
 def enabled(script):
-    return bool(script.get("ai")) and bool(os.environ.get("CF_ACCOUNT_ID")) and bool(os.environ.get("CF_AI_TOKEN"))
+    """Whole video in AI pictures (story scripts)."""
+    return bool(script.get("ai")) and available()
+
+
+def one(scene, i, workdir):
+    """AI picture for a single scene, or None."""
+    p = workdir / f"ai_{i:02d}.jpg"
+    ok = generate(scene["ai_prompt"], p)
+    print(f"   scene {i + 1}: AI picture {'made' if ok else 'failed'}")
+    return (p, {"title": f"AI scene {i + 1}", "author": "AI-generated", "licence": "Cloudflare Workers AI (FLUX.1)",
+                "page": "", "ai": True}) if ok else None
 
 
 def _call(prompt, seed, size):

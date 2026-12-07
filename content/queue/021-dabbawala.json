@@ -17,6 +17,13 @@
       "image_queries": [
         "Dabbawala bicycle",
         "Dabbawala tiffin box"
+      ],
+      "ai_prompt": "Mumbai dabbawalas in white caps seen from behind carrying wooden crates of steel lunch boxes on their heads, 1890s style, sepia",
+      "fx": [
+        {
+          "type": "label",
+          "text": "Mumbai dabbawala"
+        }
       ]
     },
     {
@@ -24,14 +31,16 @@
       "image_queries": [
         "Dabbawala coding",
         "Dabbawala tiffin carriers"
-      ]
+      ],
+      "ai_prompt": "close-up of a stack of steel tiffin boxes with coloured painted letters and symbols, hands sorting them on a railway platform"
     },
     {
       "text": "डिब्बे साइकिल, ठेले और लोकल ट्रेन से घूमते हुए कई हाथों से गुज़रते हैं।",
       "image_queries": [
         "Mumbai local train",
         "Dabbawala handcart"
-      ]
+      ],
+      "ai_prompt": "a dabbawala seen from behind pushing a cart full of lunch boxes through a crowded Mumbai local train platform, motion blur"
     },
     {
       "text": "इनकी सटीकता की चर्चा दुनिया की कई पढ़ाई-संस्थाओं में हुई है।",

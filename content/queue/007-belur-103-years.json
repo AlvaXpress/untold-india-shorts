@@ -9,7 +9,8 @@
       "image_queries": [
         "Chennakeshava temple Belur",
         "Belur temple Karnataka"
-      ]
+      ],
+      "ai_prompt": "an old Indian stone carver seen from behind teaching a young boy to carve, chips of grey stone, temple under construction, warm lamplight, 12th century"
     },
     {
       "text": "*सन ग्यारह सौ सत्रह* में होयसल राजा विष्णुवर्धन ने कर्नाटक के बेलूर में *चेन्नकेशव मंदिर* बनवाना शुरू किया।",
@@ -37,7 +38,8 @@
           "to": 103,
           "unit": "YEARS"
         }
-      ]
+      ],
+      "ai_prompt": "three generations of temple sculptors seen from behind working on the same star-shaped stone temple over years, scaffolding of wood, 12th century Karnataka, golden hour"
     },
     {
       "text": "ये *सोपस्टोन* से बना है, जो काटते समय नरम होता है, इसलिए कारीगर गहने, बाल और नाखून तक बारीकी से तराश पाए।",
@@ -50,7 +52,8 @@
           "type": "label",
           "text": "Soapstone"
         }
-      ]
+      ],
+      "ai_prompt": "close-up of hands carving delicate jewellery details into soft grey soapstone with a fine iron chisel, stone dust, warm light"
     },
     {
       "text": "खंभों पर बनी नर्तकियों को ध्यान से देखिए। हर एक की मुद्रा और भाव *अलग* है।",

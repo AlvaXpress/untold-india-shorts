@@ -17,6 +17,13 @@
       "image_queries": [
         "PSLV launch Mars Orbiter Mission",
         "ISRO PSLV-C25"
+      ],
+      "ai_prompt": "an Indian rocket launching from a coastal launch pad at dusk, huge plume of fire and smoke, crowds watching from far away",
+      "fx": [
+        {
+          "type": "label",
+          "text": "Mangalyaan"
+        }
       ]
     },
     {
@@ -24,14 +31,16 @@
       "image_queries": [
         "Mars Orbiter Mission Mars image",
         "Mars from Mangalyaan"
-      ]
+      ],
+      "ai_prompt": "a small golden spacecraft approaching the red planet Mars, sunlight glinting, deep black space, cinematic"
     },
     {
       "text": "भारत पहली ही कोशिश में मंगल की कक्षा तक पहुँचने वाला पहला देश बना, और एशिया में भी पहला।",
       "image_queries": [
         "ISRO Bangalore control centre",
         "Mars Orbiter Mission model"
-      ]
+      ],
+      "ai_prompt": "Indian scientists in a mission control room seen from behind cheering in front of big screens showing Mars orbit, emotional"
     },
     {
       "text": "इस यान को छह महीने चलने के लिए बनाया गया था, पर इसने सात साल से ज़्यादा काम किया।",

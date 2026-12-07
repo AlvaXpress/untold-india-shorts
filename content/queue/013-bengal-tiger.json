@@ -10,13 +10,20 @@
       "image_queries": [
         "Bengal tiger",
         "Bengal tiger India"
-      ]
+      ],
+      "ai_prompt": "a Bengal tiger walking through tall golden grass in an Indian forest at sunrise, powerful, cinematic wildlife shot"
     },
     {
       "text": "साल दो हज़ार बाईस की गणना में भारत में तीन हज़ार छह सौ बयासी बाघ गिने गए।",
       "image_queries": [
         "Tiger Bandhavgarh",
         "Royal Bengal tiger"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "Bengal tiger"
+        }
       ]
     },
     {
@@ -24,14 +31,16 @@
       "image_queries": [
         "Tiger in forest India",
         "Tiger cub India"
-      ]
+      ],
+      "ai_prompt": "an empty deforested hillside with tree stumps and a lone tiger looking from the forest edge, 1970s mood, sad"
     },
     {
       "text": "तब उन्नीस सौ तिहत्तर में भारत ने 'प्रोजेक्ट टाइगर' शुरू किया, ताकि बाघों के लिए सुरक्षित जंगल बनें।",
       "image_queries": [
         "Project Tiger",
         "Tiger reserve India"
-      ]
+      ],
+      "ai_prompt": "forest guards seen from behind patrolling a lush jungle path at dawn, a tiger pugmark in the mud in the foreground"
     },
     {
       "text": "बाघ को देखने के लिए लोग कान्हा, बांधवगढ़, रणथंभौर और सुंदरबन जैसी जगहों पर जाते हैं।",

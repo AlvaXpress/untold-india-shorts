@@ -16,6 +16,12 @@
       "image_queries": [
         "Hoolock hoolock male",
         "Hoolock gibbon female"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "Hoolock gibbon"
+        }
       ]
     },
     {
@@ -30,14 +36,16 @@
       "image_queries": [
         "Hoolock gibbon brachiation",
         "Hoolock gibbon tree"
-      ]
+      ],
+      "ai_prompt": "a black gibbon swinging between tall rainforest trees with long arms, mist, northeast India jungle, dramatic motion"
     },
     {
       "text": "हर सुबह नर और मादा की जोड़ी मिलकर ज़ोरदार गाना गाती है, ताकि दूसरे गिबन जान लें कि ये इलाका उनका है।",
       "image_queries": [
         "Hoolock gibbon pair",
         "Hoolock gibbon calling"
-      ]
+      ],
+      "ai_prompt": "a pair of gibbons singing at dawn high in a tree canopy, mist rising from the jungle, golden morning light"
     },
     {
       "text": "लेकिन ये लुप्तप्राय है, तीस साल में इसकी आबादी करीब नब्बे प्रतिशत घट गई है। क्या आपने कभी गिबन का गाना सुना है?",

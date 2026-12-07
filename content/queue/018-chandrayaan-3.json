@@ -10,13 +10,21 @@
       "image_queries": [
         "Chandrayaan-3",
         "Chandrayaan-3 Vikram lander"
-      ]
+      ],
+      "ai_prompt": "a lunar lander descending towards the grey cratered surface near the Moon's south pole, thrusters firing, Earth in the black sky"
     },
     {
       "text": "विक्रम लैंडर शाम क़रीब छह बजकर चार मिनट पर चाँद की सतह पर उतरा।",
       "image_queries": [
         "Vikram lander",
         "Chandrayaan-3 landing site"
+      ],
+      "ai_prompt": "Indian scientists seen from behind in a mission control room watching a big screen at the moment of landing, tense, blue screen light",
+      "fx": [
+        {
+          "type": "label",
+          "text": "Chandrayaan-3"
+        }
       ]
     },
     {
@@ -24,7 +32,8 @@
       "image_queries": [
         "Pragyan rover",
         "Chandrayaan-3 Pragyan"
-      ]
+      ],
+      "ai_prompt": "a small six-wheeled rover rolling down a ramp onto the dusty grey surface of the Moon, leaving wheel tracks, harsh sunlight"
     },
     {
       "text": "इसके साथ भारत चाँद पर सफलतापूर्वक उतरने वाला चौथा देश बना।",

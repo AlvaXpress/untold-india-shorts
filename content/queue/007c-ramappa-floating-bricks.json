@@ -15,7 +15,8 @@
           "type": "label",
           "text": "Telangana"
         }
-      ]
+      ],
+      "ai_prompt": "a reddish ancient brick floating on the surface of clear water in a temple courtyard, ripples, morning light, close-up"
     },
     {
       "text": "ये है वारंगल के पास *रामप्पा मंदिर*। काकतीय दौर में इसका निर्माण *बारह सौ तेरह* में शुरू हुआ, और कहा जाता है कि इसमें करीब चालीस साल लगे।",
@@ -41,7 +42,8 @@
       "image_queries": [
         "Ramappa Temple tower bricks",
         "Ramappa Temple shikhara"
-      ]
+      ],
+      "ai_prompt": "medieval Indian brick makers mixing clay with husk and sawdust and shaping light bricks, seen from behind, kilns smoking, 13th century"
     },
     {
       "text": "नींव में रेत भरी गई, जिसे *सैंडबॉक्स तकनीक* कहते हैं। माना जाता है कि ये रेत भूकंप के झटके सोख लेती है।",
@@ -54,7 +56,8 @@
           "type": "label",
           "text": "Sandbox technique"
         }
-      ]
+      ],
+      "ai_prompt": "cross-section illustration of a temple foundation filled with sand layers under heavy stone pillars, earthquake waves in the ground, cinematic diagram style"
     },
     {
       "text": "ये मंदिर अपने मूर्तिकार रामप्पा के नाम से जाना जाता है, और *दो हज़ार इक्कीस* में ये यूनेस्को विश्व धरोहर बना।",

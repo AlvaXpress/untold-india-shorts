@@ -10,13 +10,20 @@
       "image_queries": [
         "Asiatic lion",
         "Asiatic lion Gir"
-      ]
+      ],
+      "ai_prompt": "an Asiatic lion with a short mane resting under a tree in a dry teak forest in Gujarat, golden evening light, cinematic wildlife"
     },
     {
       "text": "यह राज्य है गुजरात, और सबसे मशहूर ठिकाना है गिर राष्ट्रीय उद्यान।",
       "image_queries": [
         "Gir National Park",
         "Gir forest lion"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "Asiatic lion"
+        }
       ]
     },
     {
@@ -45,7 +52,8 @@
       "image_queries": [
         "Gir jungle",
         "Asiatic lion walking"
-      ]
+      ],
+      "ai_prompt": "a pride of lions walking across a dry grassland at sunrise with a village visible far away, Gujarat"
     }
   ],
   "description": "एशियाई शेर जंगल में सिर्फ़ गुजरात में मिलते हैं; 2020 में 674 और 2025 की गणना में लगभग 891 शेर बताए गए।",

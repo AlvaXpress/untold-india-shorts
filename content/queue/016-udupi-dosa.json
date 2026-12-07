@@ -17,6 +17,12 @@
       "image_queries": [
         "Udupi Krishna Temple",
         "Udupi cuisine"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "Masala dosa"
+        }
       ]
     },
     {
@@ -24,7 +30,8 @@
       "image_queries": [
         "Udupi restaurant",
         "Idli sambar"
-      ]
+      ],
+      "ai_prompt": "a small old South Indian restaurant kitchen with a cook seen from behind spreading dosa batter on a huge iron griddle, steam, morning"
     },
     {
       "text": "मसाला डोसा की ठीक-ठीक शुरुआत को लेकर कई कहानियाँ हैं, और खाने के इतिहासकार भी एकमत नहीं हैं।",
@@ -38,7 +45,8 @@
       "image_queries": [
         "Udupi hotel Mumbai",
         "South Indian breakfast"
-      ]
+      ],
+      "ai_prompt": "a crispy golden masala dosa on a banana leaf with coconut chutney and sambar, close-up, warm light"
     },
     {
       "text": "आज यह नाश्ता भारत की पहचान है। आप डोसा किसके साथ खाना पसंद करते हैं?",

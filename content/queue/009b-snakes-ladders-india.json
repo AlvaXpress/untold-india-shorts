@@ -16,6 +16,13 @@
       "image_queries": [
         "Gyan chaupar board",
         "Moksha Patam board"
+      ],
+      "ai_prompt": "an old hand-painted Indian game board with snakes and ladders on cloth, cowrie shells as dice, oil lamp beside it, 18th century style",
+      "fx": [
+        {
+          "type": "label",
+          "text": "Snakes and Ladders"
+        }
       ]
     },
     {
@@ -23,7 +30,8 @@
       "image_queries": [
         "Snakes and ladders gouache",
         "Gyan bazi cloth"
-      ]
+      ],
+      "ai_prompt": "two children in old Indian village clothes seen from behind playing a board game with snakes and ladders on a courtyard floor, warm evening light"
     },
     {
       "text": "यानी ये सिर्फ़ खेल नहीं था, बल्कि अच्छे और बुरे का सबक सिखाने का एक तरीका था।",

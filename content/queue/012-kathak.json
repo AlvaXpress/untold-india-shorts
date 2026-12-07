@@ -10,13 +10,20 @@
       "image_queries": [
         "Kathak dance",
         "Kathak performer"
-      ]
+      ],
+      "ai_prompt": "a storyteller dancer in an old North Indian village courtyard at night seen from the side in silhouette, lamps, villagers listening, 16th century"
     },
     {
       "text": "इसका नाम कथक है, जो 'कथा' शब्द से जुड़ा है, यानी कहानी सुनाने वाले कलाकार।",
       "image_queries": [
         "Kathak dancer pose",
         "Kathak ghungroo"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "Kathak"
+        }
       ]
     },
     {
@@ -24,7 +31,8 @@
       "image_queries": [
         "Kathak storytelling",
         "Kathak recital"
-      ]
+      ],
+      "ai_prompt": "a travelling storyteller singing and gesturing to a village crowd under a banyan tree, seen from behind the crowd, evening light"
     },
     {
       "text": "समय के साथ कथक की कई घराना शैलियाँ बनीं, जैसे जयपुर, लखनऊ और बनारस।",
@@ -38,7 +46,8 @@
       "image_queries": [
         "Kathak spin",
         "Kathak tabla"
-      ]
+      ],
+      "ai_prompt": "close-up of a dancer's feet with ankle bells (ghungroo) stamping on a wooden stage floor, motion blur, spotlight"
     },
     {
       "text": "आज कथक भारत के शास्त्रीय नृत्यों में गिना जाता है। क्या आपने कभी कथक देखा है?",

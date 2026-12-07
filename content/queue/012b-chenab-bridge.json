@@ -16,6 +16,13 @@
       "image_queries": [
         "Chenab River Reasi",
         "Chenab Rail Bridge construction"
+      ],
+      "ai_prompt": "a giant steel arch railway bridge high above a deep green Himalayan river valley, clouds below the deck, a train crossing, epic wide shot",
+      "fx": [
+        {
+          "type": "label",
+          "text": "Chenab Bridge"
+        }
       ]
     },
     {
@@ -37,7 +44,8 @@
       "image_queries": [
         "Chenab Rail Bridge deck",
         "Pir Panjal mountains"
-      ]
+      ],
+      "ai_prompt": "engineers in helmets seen from behind checking sensors on a giant steel bridge arch high above a valley, wind, dramatic"
     },
     {
       "text": "इंजीनियरों के मुताबिक़ ये पुल करीब एक सौ बीस साल तक काम करेगा। क्या आप इस पुल से ट्रेन में गुज़रना चाहेंगे?",

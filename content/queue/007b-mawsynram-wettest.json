@@ -50,14 +50,16 @@
       "image_queries": [
         "Meghalaya waterfall monsoon",
         "Nohkalikai Falls"
-      ]
+      ],
+      "ai_prompt": "a four-storey building completely submerged under rain water in a green hill village, surreal, heavy grey clouds, cinematic"
     },
     {
       "text": "बारिश इतनी तेज़ होती है कि यहाँ के लोग उसकी आवाज़ कम करने के लिए अपनी झोपड़ियों पर *घास* बिछाते हैं।",
       "image_queries": [
         "Khasi village house",
         "Meghalaya village"
-      ]
+      ],
+      "ai_prompt": "a small hut with a thick grass-covered roof in pouring monsoon rain, Khasi hills, a person seen from behind in the doorway, misty"
     },
     {
       "text": "पास का *चेरापूंजी* भी कभी ये खिताब रखता था। आपके शहर में सबसे ज़्यादा बारिश किस महीने होती है?",

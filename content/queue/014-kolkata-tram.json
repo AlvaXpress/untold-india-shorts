@@ -17,6 +17,13 @@
       "image_queries": [
         "Calcutta tram old",
         "Kolkata tram history"
+      ],
+      "ai_prompt": "a horse-drawn tram carriage on a cobbled 1870s Kolkata street, colonial buildings, people in old clothing seen from behind, sepia tones",
+      "fx": [
+        {
+          "type": "label",
+          "text": "Kolkata tram"
+        }
       ]
     },
     {
@@ -24,7 +31,8 @@
       "image_queries": [
         "Kolkata electric tram",
         "Calcutta tramways"
-      ]
+      ],
+      "ai_prompt": "an early 1900s electric tram with overhead wires on a busy Kolkata street, hand-pulled rickshaws, vintage film look"
     },
     {
       "text": "इसे एशिया की सबसे पुरानी चलती बिजली वाली ट्रामों में गिना जाता है।",

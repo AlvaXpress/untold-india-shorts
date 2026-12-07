@@ -15,7 +15,8 @@
           "type": "date",
           "text": "1734 · JAIPUR"
         }
-      ]
+      ],
+      "ai_prompt": "an 18th-century Indian royal astronomer in a turban seen from behind, watching the sharp shadow of a giant stone sundial at sunrise in Jaipur, golden light"
     },
     {
       "text": "ये है जयपुर के जंतर मंतर का *वृहत सम्राट यंत्र*, जिसे महाराजा सवाई जयसिंह द्वितीय ने बनवाया।",
@@ -28,7 +29,8 @@
           "type": "label",
           "text": "Jantar Mantar"
         }
-      ]
+      ],
+      "ai_prompt": "an 18th-century Rajput king seen from behind on a palace terrace in Jaipur, studying star charts by lamplight, stone observatory below, night sky"
     },
     {
       "text": "ये एक विशाल धूपघड़ी है, *सत्ताईस मीटर ऊँची*, दुनिया की सबसे बड़ी धूपघड़ियों में से एक।",

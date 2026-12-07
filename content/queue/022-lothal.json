@@ -10,13 +10,20 @@
       "image_queries": [
         "Lothal",
         "Lothal dockyard"
-      ]
+      ],
+      "ai_prompt": "an ancient Indus Valley port town at sunset, brick buildings and a large brick dock with wooden boats, traders seen from behind, 2300 BC"
     },
     {
       "text": "यह था लोथल, जो आज गुजरात में है और सिंधु घाटी सभ्यता का एक बड़ा शहर था।",
       "image_queries": [
         "Lothal excavation",
         "Lothal Gujarat"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "Lothal"
+        }
       ]
     },
     {
@@ -31,7 +38,8 @@
       "image_queries": [
         "Lothal beads",
         "Indus seal"
-      ]
+      ],
+      "ai_prompt": "a bead maker's workshop in an ancient brick town, a craftsman seen from behind polishing red carnelian beads, seals on a table, lamplight"
     },
     {
       "text": "इतिहासकारों में इस बात पर बहस भी है कि यह सच में गोदी थी या पानी का बड़ा भंडार।",
@@ -45,6 +53,12 @@
       "image_queries": [
         "Lothal ruins",
         "Lothal museum"
+      ],
+      "fx": [
+        {
+          "type": "stamp",
+          "text": "UNESCO"
+        }
       ]
     }
   ],
