@@ -260,14 +260,14 @@ def cta_card(work):
         logo = img_from("/alvax-logo.png")
         k = 560 / logo.width
         logo = logo.resize((560, int(logo.height * k)))
-        bg.paste(logo, ((W - 560) // 2, 300), logo)
+        bg.paste(logo, ((W - 560) // 2, 230), logo)
     except Exception:
         d.text((W // 2, 600), "AlvaX", font=font(200), fill="white", anchor="mm")
-    d.rectangle([90, 930, W - 90, 1050], fill=(224, 4, 12))
-    d.text((W // 2, 990), "alvax.in", font=font(78), fill="white", anchor="mm")
-    d.text((W // 2, 1120), "CUSTOM DESIGN?  WHATSAPP US", font=font(60), fill=(255, 213, 0), anchor="mm")
-    d.text((W // 2, 1205), "+91 89715 92040", font=font(60), fill=(255, 213, 0), anchor="mm")
-    d.text((W // 2, 1300), "UPI  ·  CASH ON DELIVERY  ·  ALL INDIA", font=font(44), fill=(200, 200, 200), anchor="mm")
+    d.rectangle([90, 830, W - 90, 950], fill=(224, 4, 12))
+    d.text((W // 2, 890), "alvax.in", font=font(78), fill="white", anchor="mm")
+    d.text((W // 2, 1020), "CUSTOM DESIGN?  WHATSAPP US", font=font(60), fill=(255, 213, 0), anchor="mm")
+    d.text((W // 2, 1100), "+91 89715 92040", font=font(60), fill=(255, 213, 0), anchor="mm")
+    d.text((W // 2, 1180), "UPI  ·  CASH ON DELIVERY  ·  ALL INDIA", font=font(44), fill=(200, 200, 200), anchor="mm")
     p = work / "cta.jpg"
     bg.save(p, quality=93)
     return p
