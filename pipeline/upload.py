@@ -27,9 +27,13 @@ def build_description(script, credits, cfg):
     lines = [script["description"].strip(), ""]
     lines.append("📚 Sources:")
     lines += [f"• {s}" for s in script["sources"]]
-    lines += ["", "🖼 Image credits (Wikimedia Commons):"]
+    wiki = [c for c in credits if not c.get("ai")]
+    if len(wiki) < len(credits):
+        lines += ["", "🎨 Pictures: AI-generated illustrations (not real photos of the people or events)."]
+    if wiki:
+        lines += ["", "🖼 Image credits (Wikimedia Commons):"]
     seen = set()
-    for c in credits:
+    for c in wiki:
         if c["title"] in seen:
             continue
         seen.add(c["title"])
@@ -53,7 +57,7 @@ def upload(video_path, script, credits, cfg, thumb_path=None):
         "status": {
             "privacyStatus": cfg["privacy_status"],
             "selfDeclaredMadeForKids": cfg["made_for_kids"],
-            "containsSyntheticMedia": cfg["contains_synthetic_media"],
+            "containsSyntheticMedia": bool(cfg["contains_synthetic_media"] or any(c.get("ai") for c in credits)),
         },
     }
     yt = _youtube()

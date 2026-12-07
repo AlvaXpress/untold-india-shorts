@@ -21,7 +21,8 @@
           "type": "date",
           "text": "12 NOV 2023 · UTTARKASHI"
         }
-      ]
+      ],
+      "ai_prompt": "Himalayan mountain highway at dawn during Diwali, small oil lamps glowing near a construction camp, a large road tunnel entrance cut into a green mountain, Uttarakhand"
     },
     {
       "text": "सुबह क़रीब साढ़े पाँच बजे, सुरंग का एक हिस्सा *अचानक ढह गया*। बाहर निकलने का रास्ता *मलबे से बंद* हो गया।",
@@ -35,7 +36,8 @@
           "type": "stamp",
           "text": "COLLAPSE"
         }
-      ]
+      ],
+      "ai_prompt": "inside a half-built road tunnel, a wall of rock and mud debris completely blocking the tunnel, dust in the air, work lights, seen from behind a group of workers in yellow helmets"
     },
     {
       "text": "यह क़रीब साढ़े चार किलोमीटर लंबी *सिल्क्यारा सुरंग* थी, जो चारधाम सड़क परियोजना का हिस्सा है।",
@@ -55,7 +57,8 @@
           "to": 4.5,
           "unit": "KM"
         }
-      ]
+      ],
+      "ai_prompt": "wide view of a long highway tunnel under construction through a Himalayan mountain, concrete tunnel mouth, construction trucks, misty peaks"
     },
     {
       "text": "राहत की बात यह थी कि एक *पतली पाइप* अंदर तक पहुँचती थी। उसी से *ऑक्सीजन, पानी और खाना* भेजा जाने लगा।",
@@ -75,7 +78,8 @@
           "y": 42,
           "r": 20
         }
-      ]
+      ],
+      "ai_prompt": "close-up of a thin steel pipe pushed through a pile of rubble inside a tunnel, a rescuer's gloved hands passing a small food packet into the pipe, torchlight"
     },
     {
       "text": "दसवें दिन, छह इंच की नई पाइप से एक *कैमरा* अंदर भेजा गया। स्क्रीन पर पहली बार सब *ज़िंदा* दिखे।",
@@ -94,7 +98,8 @@
           "to": 10,
           "unit": "DAY"
         }
-      ]
+      ],
+      "ai_prompt": "rescue control room tent at night, a monitor showing a grainy greenish camera view of workers in yellow helmets in a lit tunnel, viewers seen from behind"
     },
     {
       "text": "फिर बड़ी *अमेरिकी ऑगर मशीन* ने मलबा काटना शुरू किया, और वह क़रीब *छियालीस मीटर* अंदर तक पहुँच गई।",
@@ -114,7 +119,8 @@
           "to": 46,
           "unit": "M"
         }
-      ]
+      ],
+      "ai_prompt": "a huge horizontal auger drilling machine pushing a wide steel pipe into a rock debris pile inside a tunnel, sparks, floodlights, engineers seen from behind"
     },
     {
       "text": "तभी उसके *ब्लेड टूट गए*। अब कुछ ही मीटर बाक़ी थे, और कोई मशीन काम नहीं आ रही थी। फिर बुलाए गए ऐसे लोग, जिनके बारे में किसी ने सोचा भी नहीं था। कौन थे वो? *भाग दो* में।",
@@ -128,7 +134,8 @@
           "type": "stamp",
           "text": "STOP"
         }
-      ]
+      ],
+      "ai_prompt": "a broken drilling blade lying on wet rocks inside a tunnel, red warning light, stalled machine in the background, tense mood"
     }
   ],
   "description": "12 नवंबर 2023 को उत्तराखंड की सिल्क्यारा सुरंग का हिस्सा ढहा और 41 मज़दूर अंदर फँस गए। 17 दिन के बचाव अभियान की कहानी, भाग 1।",
@@ -152,5 +159,6 @@
     "CBS News – 41 men rescued from India tunnel by rat miners: https://www.cbsnews.com/news/india-tunnel-collapse-rescue-success-rat-miners-reach-men-trapped-silkyara/",
     "The Tribune – 17-day rescue timeline: https://www.tribuneindia.com/news/uttarakhand/uttarakhand-tunnel-timeline-17-day-rescue-efforts-end-in-relief-jubilation-566802",
     "Scroll – rat-hole miners begin manual drilling: https://scroll.in/latest/1059722/uttarakhand-tunnel-collapse-rat-hole-miners-begin-manual-drilling-to-reach-trapped-workers"
-  ]
+  ],
+  "ai": true
 }

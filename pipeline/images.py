@@ -93,6 +93,19 @@ def _download(session, url, path):
 
 
 def fetch_images(script, cfg, workdir):
+    """One picture per scene: AI pictures for story scripts when switched on, else Wikimedia photos."""
+    import ai_images
+    if ai_images.enabled(script):
+        ai = ai_images.fetch(script, Path(workdir))
+        if all(ai):
+            return ai
+        if sum(1 for x in ai if x) >= len(ai) - 1 and ai[0]:  # one miss: reuse the previous picture
+            return [x or next(y for y in ai[i::-1] if y) for i, x in enumerate(ai)]
+        print("   AI pictures failed, using Wikimedia photos instead")
+    return _wikimedia(script, cfg, workdir)
+
+
+def _wikimedia(script, cfg, workdir):
     """Download one image per scene. Returns list of (path, credit)."""
     session = requests.Session()
     ua = (f"{cfg['channel_name'].replace(' ', '')}ShortsBot/1.1 "

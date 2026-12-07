@@ -21,7 +21,8 @@
           "type": "date",
           "text": "DAY 15 · SILKYARA"
         }
-      ]
+      ],
+      "ai_prompt": "a stalled giant drilling machine inside a dark tunnel at night, a single floodlight, dust settling"
     },
     {
       "text": "तब बुलाए गए *रैट-होल माइनर्स*, यानी वो लोग जो हाथ के औज़ारों से *बहुत संकरी सुरंगें* खोदते हैं।",
@@ -35,7 +36,8 @@
           "type": "label",
           "text": "Rat-hole Miners"
         }
-      ]
+      ],
+      "ai_prompt": "small team of manual miners with hand tools and headlamps, seen from behind, walking towards a narrow steel pipe inside a tunnel"
     },
     {
       "text": "यह तरीक़ा ख़तरनाक माना जाता है। मेघालय की कोयला खदानों में तो दो हज़ार चौदह में इस पर *रोक* लगाई गई थी।",
@@ -49,7 +51,8 @@
           "type": "stamp",
           "text": "BAN"
         }
-      ]
+      ],
+      "ai_prompt": "a very narrow hand-dug mine hole in a hillside, a wooden ladder and a rope, dim lantern light, northeast India hills, no people"
     },
     {
       "text": "ये लोग क़रीब *तीन फ़ुट चौड़ी* स्टील पाइप के अंदर घुसे, और *हाथों से* मलबा हटाने लगे।",
@@ -69,7 +72,8 @@
           "type": "label",
           "text": "Steel Pipe"
         }
-      ]
+      ],
+      "ai_prompt": "view from inside a wide steel pipe: a miner crawling forward with a small shovel and headlamp, seen from behind, rubble ahead"
     },
     {
       "text": "सोमवार शाम खुदाई शुरू हुई, और *एक दिन के अंदर* आख़िरी मीटर भी पार हो गए।",
@@ -83,7 +87,8 @@
           "type": "date",
           "text": "27–28 NOV 2023"
         }
-      ]
+      ],
+      "ai_prompt": "close-up of hands with a small shovel and a bucket of rubble passed back along a pipe, headlamp light, determination"
     },
     {
       "text": "अट्ठाईस नवंबर की रात, *सत्रह दिन* बाद, *इकतालीस के इकतालीस* मज़दूर सुरक्षित बाहर आ गए।",
@@ -99,7 +104,8 @@
           "to": 41,
           "unit": "SAFE"
         }
-      ]
+      ],
+      "ai_prompt": "ambulances with flashing lights waiting at a mountain tunnel entrance at night, crowds with flags seen from behind, marigold garlands"
     },
     {
       "text": "जहाँ बड़ी मशीनें हार गईं, वहाँ *इंसान के हाथ* जीत गए। क्या आपको वो दिन याद है?",
@@ -113,7 +119,8 @@
           "type": "label",
           "text": "Untold India"
         }
-      ]
+      ],
+      "ai_prompt": "sunrise over the Himalayas and the Bhagirathi river valley, a tunnel entrance in the distance, hopeful golden light"
     }
   ],
   "description": "सिल्क्यारा सुरंग बचाव, भाग 2: जब ऑगर मशीन टूट गई तो रैट-होल माइनर्स ने हाथों से खुदाई करके 28 नवंबर 2023 को सभी 41 मज़दूरों को बाहर निकाला।",
@@ -138,5 +145,6 @@
     "The Tribune – 17-day rescue timeline: https://www.tribuneindia.com/news/uttarakhand/uttarakhand-tunnel-timeline-17-day-rescue-efforts-end-in-relief-jubilation-566802",
     "Scroll – rat-hole miners begin manual drilling: https://scroll.in/latest/1059722/uttarakhand-tunnel-collapse-rat-hole-miners-begin-manual-drilling-to-reach-trapped-workers",
     "The Wire – the contested rat-hole mining (NGT ban 2014): https://m.thewire.in/article/rights/uttarakhand-tunnel-rescue-workers/amp"
-  ]
+  ],
+  "ai": true
 }
