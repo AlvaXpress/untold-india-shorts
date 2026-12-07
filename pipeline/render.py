@@ -86,6 +86,35 @@ def keyword_flags(text):
     return out
 
 
+def respell(words, cap):
+    """Show a different spelling of the spoken line (e.g. Hinglish for Hindi speech): the caption's words
+    are spread over the spoken words' timing, keywords from the caption's *stars*."""
+    flags = keyword_flags(cap)
+    if not flags or not words:
+        return words
+    if len(flags) == len(words):
+        return [{"word": w, "start": x["start"], "end": x["end"], "key": k} for (w, k), x in zip(flags, words)]
+    # map by position in the line (letter count): caption fraction -> spoken time
+    pts, tot = [(0.0, words[0]["start"])], sum(len(x["word"]) + 1 for x in words)
+    acc = 0
+    for x in words:
+        acc += len(x["word"]) + 1
+        pts.append((acc / tot, x["end"]))
+
+    def at(f):
+        for (f0, t0), (f1, t1) in zip(pts, pts[1:]):
+            if f <= f1:
+                return t0 + (t1 - t0) * ((f - f0) / (f1 - f0) if f1 > f0 else 0)
+        return pts[-1][1]
+    ctot = sum(len(w) + 1 for w, _ in flags)
+    out, acc = [], 0
+    for w, key in flags:
+        s0 = at(acc / ctot)
+        acc += len(w) + 1
+        out.append({"word": w, "start": s0, "end": at(acc / ctot), "key": key})
+    return out
+
+
 def mark_keywords(words, scene_text, extra=()):
     """Tag each timed word with 'key' using the scene's *stars* (or extra words from the hook/thumbnail)."""
     flags = keyword_flags(scene_text)
@@ -184,6 +213,8 @@ def render(script, scene_audio, images, music, cfg, workdir, final_path):
             words = _fallback_words(plain(scene["text"]), 0, speech)
         extra = (script.get("thumb_text", "") + " " + script.get("overlay", "")).replace("*", "").split()
         words = mark_keywords([dict(w) for w in words], scene["text"], extra)
+        if scene.get("cap"):
+            words = respell(words, scene["cap"])
         timed += [{"word": w["word"], "start": w["start"] + t, "end": w["end"] + t, "key": w.get("key")} for w in words]
         fx_events += scene_events(scene.get("fx"), t, t + seconds)
         starts.append(t)

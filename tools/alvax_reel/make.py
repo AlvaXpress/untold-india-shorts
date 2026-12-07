@@ -252,6 +252,53 @@ def screens(prod, concept, work):
     return out
 
 
+# ---------- Instagram cover: AI picture, big bold Hinglish words, logo and site ----------
+def cover(concept, bg_path, out):
+    bg = Image.open(bg_path).convert("RGB")
+    k = max(W / bg.width, H / bg.height)
+    bg = bg.resize((int(bg.width * k) + 1, int(bg.height * k) + 1), Image.LANCZOS)
+    bg = bg.crop(((bg.width - W) // 2, (bg.height - H) // 2, (bg.width - W) // 2 + W, (bg.height - H) // 2 + H))
+    shade = Image.new("L", (W, H))
+    sd = ImageDraw.Draw(shade)
+    for y in range(H):  # dark at the top (logo) and strongly at the bottom (words)
+        a = 150 * max(0, 1 - y / 420) + 235 * max(0, (y - 760) / (H - 760)) ** 0.9
+        sd.line([(0, y), (W, y)], fill=int(min(235, 40 + a)))
+    bg = Image.composite(Image.new("RGB", (W, H)), bg, shade)
+    d = ImageDraw.Draw(bg)
+    try:  # logo, inside the 3:4 area the profile grid shows
+        logo = img_from("/alvax-logo.png")
+        lw = 330
+        logo = logo.resize((lw, int(logo.height * lw / logo.width)))
+        bg.paste(logo, ((W - lw) // 2, 255), logo)
+    except Exception:
+        d.text((W // 2, 380), "AlvaX", font=font(120), fill="white", anchor="mm")
+    # the words: line by line, *starred* lines in yellow, as big as fits
+    lines = [(ln.replace("*", ""), "*" in ln) for ln in concept.get("cover", concept["thumb"]).upper().split("\n")]
+    sizes = []
+    for txt, _ in lines:
+        s = 230
+        while s > 90 and d.textlength(txt, font=font(s)) > W - 120:
+            s -= 6
+        sizes.append(s)
+    total = sum(int(s * 1.12) for s in sizes)
+    y = 1430 - total
+    tag = "CUSTOM PRINT  BY  ALVAX"
+    tf = font(50)
+    tw = d.textlength(tag, font=tf)
+    d.rectangle([(W - tw) / 2 - 26, y - 104, (W + tw) / 2 + 26, y - 30], fill=(224, 4, 12))
+    d.text((W // 2, y - 67), tag, font=tf, fill="white", anchor="mm")
+    for (txt, hot), s in zip(lines, sizes):
+        d.text((W // 2, y), txt, font=font(s), fill=(255, 213, 0) if hot else "white", anchor="ma",
+               stroke_width=max(6, s // 22), stroke_fill="black")
+        y += int(s * 1.12)
+    sf = font(64)
+    sw = d.textlength("alvax.in", font=sf)
+    d.rounded_rectangle([(W - sw) / 2 - 40, 1500, (W + sw) / 2 + 40, 1600], radius=50, fill="white")
+    d.text((W // 2, 1550), "alvax.in", font=sf, fill="black", anchor="mm")
+    bg.save(out, quality=92)
+    return out
+
+
 # ---------- end card ----------
 def cta_card(work):
     bg = Image.new("RGB", (W, H), (0, 0, 0))
@@ -267,7 +314,7 @@ def cta_card(work):
     d.text((W // 2, 890), "alvax.in", font=font(78), fill="white", anchor="mm")
     d.text((W // 2, 1020), "CUSTOM DESIGN?  WHATSAPP US", font=font(60), fill=(255, 213, 0), anchor="mm")
     d.text((W // 2, 1100), "+91 89715 92040", font=font(60), fill=(255, 213, 0), anchor="mm")
-    d.text((W // 2, 1180), "UPI  ·  CASH ON DELIVERY  ·  ALL INDIA", font=font(44), fill=(200, 200, 200), anchor="mm")
+    d.text((W // 2, 1180), "UPI PAYMENT  ·  ALL INDIA DELIVERY", font=font(44), fill=(200, 200, 200), anchor="mm")
     p = work / "cta.jpg"
     bg.save(p, quality=93)
     return p
@@ -335,7 +382,7 @@ def main():
             spec = s if s["kind"] == "mockup" else next(x for x in concept["scenes"] if x["kind"] == "mockup")
             img = (mockup(prod, spec, work, i), {"title": "AlvaX mockup", "ai": True})
         images.append(img)
-        scenes.append({"text": s["text"], "fx": s.get("fx", []), "image_queries": ["AlvaX"]})
+        scenes.append({"text": s["text"], "cap": s.get("cap", ""), "fx": s.get("fx", []), "image_queries": ["AlvaX"]})
 
     script = {"id": f"alvax-{concept['id']}", "title": concept["hook"], "overlay": "", "thumb_text": concept["thumb"],
               "ai": True, "scenes": scenes}
@@ -348,10 +395,14 @@ def main():
     seconds = render(script, audio, images, music, cfg, work, final)
     print(f"Reel: {seconds:.1f}s")
     mock_img = next((p for p, c in images if str(c.get("title", "")).startswith("AI scene")), images[0][0])
-    make_thumbnail(script, mock_img, cfg, out / "cover.jpg", work)
+    try:
+        cover(concept, mock_img, out / "cover.jpg")
+    except Exception as e:
+        print("Cover fallback:", e)
+        make_thumbnail(script, mock_img, cfg, out / "cover.jpg", work)
     tags = (concept.get("tags", "") + " #alvax #alvaxin #customhoodie #customised #printondemand #personalisedgifts #customprint #hoodie #giftideas #madeinindia").strip()
     cap = (f"{concept['caption']}\n\n🛍️ Apna favourite chuniye: alvax.in\n🎨 Custom design chahiye? WhatsApp karo: +91 89715 92040\n"
-           f"💳 UPI ya Cash on Delivery · 🚚 Poore India mein delivery\n\nFaith. Fit. Fearless.\n\n{tags}")
+           f"💳 UPI payment · 🚚 Poore India mein delivery\n\nFaith. Fit. Fearless.\n\n{tags}")
     (out / "caption.txt").write_text(cap, encoding="utf-8")
     (out / "meta.json").write_text(json.dumps({"date": dt.date.today().isoformat(), "concept": concept["id"], "voice": pick_voice(), "seconds": round(seconds, 1)}), encoding="utf-8")
     print("Done:", out)

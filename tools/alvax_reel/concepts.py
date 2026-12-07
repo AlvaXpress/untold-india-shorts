@@ -93,7 +93,7 @@ CONCEPTS = [
          {"kind": "cta", "text": CTA_TEXT}]},
 
     {"id": "how", "thumb": "कस्टम हुडी\n*ऐसे ऑर्डर करें*", "hook": "अपना कस्टम हुडी कैसे बनवाएँ?",
-     "caption": "Apna custom hoodie kaise banwayein? 👇\n1️⃣ WhatsApp par photo, naam ya idea bhejiye\n2️⃣ Hum design ka mockup bhejenge\n3️⃣ Pasand aaye toh order, UPI ya COD",
+     "caption": "Apna custom hoodie kaise banwayein? 👇\n1️⃣ WhatsApp par photo, naam ya idea bhejiye\n2️⃣ Hum design ka mockup bhejenge\n3️⃣ Pasand aaye toh order, UPI se · delivery poore India mein",
      "scenes": [
          {"kind": "ai", "text": "अपना *कस्टम हुडी* कैसे बनवाएँ? बस तीन स्टेप।",
           "prompt": "a stack of neatly folded black, beige and navy hoodies on a wooden table in a bright small print studio, soft daylight",
@@ -104,9 +104,9 @@ CONCEPTS = [
          {"kind": "mockup", "text": "दूसरा, हम आपको डिज़ाइन का *मॉकअप* भेजेंगे, प्रिंट से पहले।",
           "design": {"text": "MADE FOR YOU", "emblem": "a bold hand-drawn paint splash star, streetwear t-shirt print design, red and white"},
           "color": 0, "fx": [{"type": "badge", "text": "Step 2 · Mockup"}]},
-         {"kind": "ai", "text": "तीसरा, पसंद आए तो ऑर्डर कीजिए, *यूपीआई या कैश ऑन डिलीवरी* से।",
+         {"kind": "ai", "text": "तीसरा, पसंद आए तो ऑर्डर कीजिए, *यूपीआई* से, डिलीवरी पूरे भारत में।",
           "prompt": "a delivery person seen from behind handing a parcel box at the door of an Indian home, evening light, happy mood, no text on the box",
-          "fx": [{"type": "badge", "text": "Step 3 · Order"}, {"type": "stamp", "text": "COD"}]},
+          "fx": [{"type": "badge", "text": "Step 3 · Order"}, {"type": "stamp", "text": "ALL INDIA"}]},
          {"kind": "cta", "text": CTA_TEXT}]},
 
     {"id": "faith", "thumb": "Faith. Fit.\n*Fearless.*", "hook": "Faith. Fit. Fearless. यही है अलवाएक्स।",
@@ -246,3 +246,11 @@ MORE = [
 _by = {x["id"]: x for x in CONCEPTS + MORE}
 CONCEPTS = [_by[k] for k in ["papa", "dtf", "couple", "gsm", "team", "colours", "pet", "oversized",
                              "pod", "winter", "how", "care", "faith"]]
+
+from hinglish import HINGLISH  # noqa: E402
+for _c in CONCEPTS:
+    _t, _caps = HINGLISH[_c["id"]]
+    assert len(_caps) == len(_c["scenes"]), _c["id"]
+    _c["cover"] = _t
+    for _s, _cap in zip(_c["scenes"], _caps):
+        _s["cap"] = _cap
