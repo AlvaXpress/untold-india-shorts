@@ -1,0 +1,125 @@
+{
+  "id": "009e-manjhi-2",
+  "title": "22 साल, एक हथौड़ी, और पहाड़ हार गया | भाग 2 | Dashrath Manjhi",
+  "overlay": "सच्ची घटना · भाग 2",
+  "thumb_text": "22 साल\n*हथौड़ी से*",
+  "part": {
+    "n": 2,
+    "of": 2
+  },
+  "ai": true,
+  "hook": "दशरथ माँझी ने तय किया, अब वो पहाड़ काटकर रास्ता बनाएँगे, सिर्फ़ एक हथौड़ी और छेनी से।",
+  "scenes": [
+    {
+      "text": "दशरथ माँझी ने तय किया, अब वो *पहाड़ काटकर* रास्ता बनाएँगे, सिर्फ़ एक *हथौड़ी और छेनी* से।",
+      "ai_prompt": "close-up of rough hands holding an old iron hammer and chisel against a huge rock face, dust, morning light",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "Hammer & Chisel"
+        }
+      ]
+    },
+    {
+      "text": "लोग उन्हें *पागल* कहते थे। पर वो *उन्नीस सौ साठ* से हर दिन पत्थर तोड़ते रहे।",
+      "ai_prompt": "a lone man seen from behind hammering a giant rock hill, villagers watching from a distance, dust flying, hot afternoon",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "date",
+          "text": "1960 · GEHLAUR"
+        }
+      ]
+    },
+    {
+      "text": "दिन बीते, साल बीते। गर्मी, बारिश, कुछ भी उन्हें रोक नहीं पाया।",
+      "ai_prompt": "a man seen from behind chiselling rock in heavy monsoon rain, a narrow cut slowly forming in the hill, moody grey light",
+      "image_queries": [
+        "India"
+      ]
+    },
+    {
+      "text": "और *बाईस साल* बाद, उन्नीस सौ बयासी में, पहाड़ के बीच से *रास्ता बनकर तैयार* था।",
+      "ai_prompt": "a narrow road cut straight through a rocky hill, sunlight streaming through the gap, a lone figure walking through it, triumphant",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "counter",
+          "from": 0,
+          "to": 22,
+          "unit": "YEARS"
+        }
+      ]
+    },
+    {
+      "text": "ये रास्ता करीब *तीन सौ साठ फ़ुट लंबा* और *तीस फ़ुट चौड़ा* है।",
+      "ai_prompt": "wide view of a long straight passage carved through a rock ridge, high stone walls on both sides, villagers walking through, golden hour",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "counter",
+          "from": 0,
+          "to": 360,
+          "unit": "FT"
+        }
+      ]
+    },
+    {
+      "text": "इससे दो इलाक़ों के बीच की दूरी *पचपन किलोमीटर* से घटकर *पंद्रह किलोमीटर* रह गई।",
+      "ai_prompt": "aerial view of a short straight road through a hill next to a long winding road around it, rural Bihar, clear day",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "counter",
+          "from": 55,
+          "to": 15,
+          "unit": "KM"
+        }
+      ]
+    },
+    {
+      "text": "आज दुनिया उन्हें *माउंटेन मैन* कहती है। एक आदमी, एक हथौड़ी, और एक पहाड़। आप होते तो क्या करते?",
+      "ai_prompt": "a modest stone memorial with marigold garlands at the foot of a rocky hill, sunrise, peaceful",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "Mountain Man"
+        }
+      ]
+    }
+  ],
+  "description": "दशरथ माँझी ने हथौड़ी और छेनी से 22 साल (1960–1982) में पहाड़ काटकर 360 फ़ुट लंबा रास्ता बनाया। माउंटेन मैन, भाग 2।",
+  "tags": [
+    "Dashrath Manjhi",
+    "Mountain Man",
+    "दशरथ माँझी",
+    "Gehlaur",
+    "Bihar",
+    "true story",
+    "सच्ची घटना"
+  ],
+  "hashtags": [
+    "#दशरथमाँझी",
+    "#MountainMan",
+    "#TrueStory"
+  ],
+  "sources": [
+    "Wikipedia – Dashrath Manjhi: https://en.wikipedia.org/wiki/Dashrath_Manjhi",
+    "Bihar Tourism – Dashrath Manjhi: https://tourism.bihar.gov.in/en/destinations/gaya/dashrath-manjhi",
+    "Wikipedia – Gehlaur: https://en.wikipedia.org/wiki/Gehlaur"
+  ]
+}

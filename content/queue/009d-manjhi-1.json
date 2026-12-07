@@ -1,0 +1,96 @@
+{
+  "id": "009d-manjhi-1",
+  "title": "एक पहाड़ जिसने सब छीन लिया | भाग 1 | Dashrath Manjhi",
+  "overlay": "सच्ची घटना · भाग 1",
+  "thumb_text": "एक आदमी\n*एक पहाड़*",
+  "part": {
+    "n": 1,
+    "of": 2
+  },
+  "ai": true,
+  "hook": "बिहार के गया ज़िले का एक छोटा सा गाँव, गहलौर। गाँव और बाज़ार के बीच खड़ा था एक पथरीला पहाड़।",
+  "scenes": [
+    {
+      "text": "बिहार के गया ज़िले का एक छोटा सा गाँव, *गहलौर*। गाँव और बाज़ार के बीच खड़ा था एक *पथरीला पहाड़*।",
+      "ai_prompt": "a poor rural village in Bihar at dawn, mud houses with thatched roofs, a huge rocky barren hill rising behind the village, dusty path",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "date",
+          "text": "GEHLAUR · BIHAR"
+        }
+      ]
+    },
+    {
+      "text": "यहाँ रहते थे *दशरथ माँझी*, एक गरीब मज़दूर, जो कभी *कोयला खदानों* में काम कर चुके थे।",
+      "ai_prompt": "a thin Indian village labourer in a white dhoti seen from behind, standing in a field looking at a rocky hill, 1950s, warm evening light",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "Dashrath Manjhi"
+        }
+      ]
+    },
+    {
+      "text": "उनकी पत्नी *फाल्गुनी देवी* रोज़ पहाड़ पार करके उनके लिए खाना और पानी ले जाती थीं।",
+      "ai_prompt": "a village woman in a sari seen from behind carrying a clay water pot on her head, climbing a narrow rocky hill path under the hot sun",
+      "image_queries": [
+        "India"
+      ]
+    },
+    {
+      "text": "एक दिन पहाड़ पार करते हुए वो *गिरकर बुरी तरह घायल* हो गईं।",
+      "ai_prompt": "a broken clay water pot lying on sharp rocks on a steep hill path, spilled water, harsh sunlight, dramatic",
+      "image_queries": [
+        "India"
+      ]
+    },
+    {
+      "text": "अस्पताल पहाड़ के उस पार था, और घूमकर जाने का रास्ता था *पचपन किलोमीटर* लंबा।",
+      "ai_prompt": "aerial view of a long winding dusty road going around a huge rocky hill in rural Bihar, a tiny bullock cart on it",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "counter",
+          "from": 0,
+          "to": 55,
+          "unit": "KM"
+        }
+      ]
+    },
+    {
+      "text": "उस दिन दशरथ ने एक फ़ैसला लिया, जिसे सुनकर लोग उन्हें *पागल* कहने लगे। क्या था वो फ़ैसला? *भाग दो* में।",
+      "ai_prompt": "a man seen from behind standing alone before a massive rock hill at sunset, holding a small hammer, determined, epic scale",
+      "image_queries": [
+        "India"
+      ]
+    }
+  ],
+  "description": "बिहार के गहलौर गाँव के दशरथ माँझी और वो पहाड़ जो उनके गाँव का रास्ता रोके खड़ा था। माउंटेन मैन की सच्ची कहानी, भाग 1।",
+  "tags": [
+    "Dashrath Manjhi",
+    "Mountain Man",
+    "दशरथ माँझी",
+    "Gehlaur",
+    "Bihar",
+    "true story",
+    "सच्ची घटना"
+  ],
+  "hashtags": [
+    "#दशरथमाँझी",
+    "#MountainMan",
+    "#TrueStory"
+  ],
+  "sources": [
+    "Wikipedia – Dashrath Manjhi: https://en.wikipedia.org/wiki/Dashrath_Manjhi",
+    "Bihar Tourism – Dashrath Manjhi: https://tourism.bihar.gov.in/en/destinations/gaya/dashrath-manjhi",
+    "Wikipedia – Gehlaur: https://en.wikipedia.org/wiki/Gehlaur"
+  ]
+}

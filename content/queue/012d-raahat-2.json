@@ -1,0 +1,121 @@
+{
+  "id": "012d-raahat-2",
+  "title": "11 दिन, 5600 लोग, 41 देश | भाग 2 | Operation Raahat",
+  "overlay": "सच्ची घटना · भाग 2",
+  "thumb_text": "5600 लोग\n*सुरक्षित*",
+  "part": {
+    "n": 2,
+    "of": 2
+  },
+  "ai": true,
+  "hook": "यमन में बमबारी जारी थी, और भारत के सामने था हज़ारों लोगों को निकालने का काम।",
+  "scenes": [
+    {
+      "text": "यमन में बमबारी जारी थी, और भारत के सामने था *हज़ारों लोगों* को निकालने का काम।",
+      "ai_prompt": "a war-torn city at dusk with smoke rising, people with bags walking towards a port, seen from behind",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "date",
+          "text": "APRIL 2015 · YEMEN"
+        }
+      ]
+    },
+    {
+      "text": "नौसेना ने भेजे जंगी जहाज़ *आईएनएस मुंबई* और *आईएनएस तरकश* भी।",
+      "ai_prompt": "two grey Indian navy warships sailing side by side on a blue sea, Indian flags, dramatic clouds",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "INS Mumbai · INS Tarkash"
+        }
+      ]
+    },
+    {
+      "text": "तीन अप्रैल से *एयर इंडिया* के विमान राजधानी *सना* से लोगों को *जिबूती* लाने लगे।",
+      "ai_prompt": "a passenger plane on a desert airport runway with mountains behind, people seen from behind boarding with luggage",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "date",
+          "text": "3 APRIL 2015 · SANA'A"
+        }
+      ]
+    },
+    {
+      "text": "जिबूती से एयर इंडिया और वायुसेना के *विशाल विमान* उन्हें *मुंबई और कोच्चि* पहुँचाते रहे।",
+      "ai_prompt": "a huge grey military transport plane with its rear ramp open, people with luggage walking up into it, sunset",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "Djibouti → India"
+        }
+      ]
+    },
+    {
+      "text": "फिर दुनिया के *कई देशों* ने भी अपने नागरिकों के लिए भारत से *मदद माँगी*।",
+      "ai_prompt": "diverse group of travellers from many countries seen from behind waiting together in a port terminal, hopeful light",
+      "image_queries": [
+        "India"
+      ]
+    },
+    {
+      "text": "ग्यारह दिनों में करीब *पाँच हज़ार छह सौ* लोग निकाले गए: *चार हज़ार छह सौ चालीस भारतीय*, और *इकतालीस देशों* के *नौ सौ साठ* विदेशी।",
+      "ai_prompt": "crowd of relieved people with luggage seen from behind arriving at an Indian airport, families hugging, warm light",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "counter",
+          "from": 0,
+          "to": 5600,
+          "unit": "SAFE"
+        }
+      ]
+    },
+    {
+      "text": "इसे भारत के सबसे बड़े बचाव अभियानों में गिना जाता है। क्या आप जानते थे ये कहानी?",
+      "ai_prompt": "an Indian navy ship sailing into a golden sunrise, the Indian flag waving, hopeful wide shot",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "Untold India"
+        }
+      ]
+    }
+  ],
+  "description": "ऑपरेशन राहत: अप्रैल 2015 में भारत ने यमन से 4640 भारतीयों और 41 देशों के 960 विदेशियों समेत करीब 5600 लोगों को निकाला। भाग 2।",
+  "tags": [
+    "Operation Raahat",
+    "Operation Rahat",
+    "Yemen evacuation",
+    "Air India",
+    "Indian Navy",
+    "true story",
+    "ऑपरेशन राहत"
+  ],
+  "hashtags": [
+    "#ऑपरेशनराहत",
+    "#IndianNavy",
+    "#TrueStory"
+  ],
+  "sources": [
+    "Wikipedia – Operation Raahat: https://en.wikipedia.org/wiki/Operation_Raahat",
+    "Indian Navy – Operation Rahat: https://www.indiannavy.nic.in/node/1384",
+    "IndiaSpend – Operation Raahat: https://www.indiaspend.com/operation-raahat-latest-in-indias-tradition-of-evacuations-95367"
+  ]
+}

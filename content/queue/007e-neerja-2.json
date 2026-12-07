@@ -1,0 +1,108 @@
+{
+  "id": "007e-neerja-2",
+  "title": "जिसने गोली खाकर बच्चों को बचाया | भाग 2 | Neerja Bhanot",
+  "overlay": "सच्ची घटना · भाग 2",
+  "thumb_text": "सबसे युवा\n*अशोक चक्र*",
+  "part": {
+    "n": 2,
+    "of": 2
+  },
+  "ai": true,
+  "hook": "कराची हवाई अड्डा। पैन ऍम फ़्लाइट तिहत्तर घंटों से अपहरणकर्ताओं के कब्ज़े में था।",
+  "scenes": [
+    {
+      "text": "कराची हवाई अड्डा। पैन ऍम फ़्लाइट तिहत्तर घंटों से *अपहरणकर्ताओं* के कब्ज़े में था।",
+      "ai_prompt": "a jumbo jet on a tarmac at dusk, the cabin lights dim, long shadows, tense waiting",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "date",
+          "text": "5 SEP 1986 · KARACHI"
+        }
+      ]
+    },
+    {
+      "text": "नीरजा *डरी नहीं*। वो यात्रियों का हौसला बनी रहीं।",
+      "ai_prompt": "a young flight attendant seen from behind kneeling beside passengers in a dim airplane aisle, offering water, calm in the chaos",
+      "image_queries": [
+        "India"
+      ]
+    },
+    {
+      "text": "आख़िर में जब *गोलियाँ चलने लगीं*, नीरजा ने यात्रियों को विमान से *बाहर निकालने* में मदद की।",
+      "ai_prompt": "an open emergency exit of a jumbo jet with an evacuation slide, passengers seen from behind sliding down, dusk, smoke in the air",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "Emergency exit"
+        }
+      ]
+    },
+    {
+      "text": "और *तीन बच्चों* को बचाते हुए, नीरजा को *गोली लग गई*।",
+      "ai_prompt": "silhouette of a woman shielding three small children with her arms in a dark airplane aisle, dramatic backlight, no faces visible",
+      "image_queries": [
+        "India"
+      ]
+    },
+    {
+      "text": "वो अपने *तेईसवें जन्मदिन* से सिर्फ़ *दो दिन पहले* चली गईं।",
+      "ai_prompt": "a single lit candle beside a small birthday card on a table, soft warm light, quiet sad mood",
+      "image_queries": [
+        "India"
+      ]
+    },
+    {
+      "text": "भारत ने उन्हें मरणोपरांत *अशोक चक्र* दिया। वो इसे पाने वाली *सबसे कम उम्र* की इंसान बनीं।",
+      "ai_prompt": "a golden circular military medal with a wheel emblem resting on dark velvet, spotlight, honour",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "stamp",
+          "text": "ASHOKA CHAKRA"
+        }
+      ]
+    },
+    {
+      "text": "उनकी हिम्मत ने सैकड़ों जानें बचाईं। क्या आप नीरजा की कहानी पहले से जानते थे?",
+      "ai_prompt": "a jumbo jet taking off into a golden sunrise sky, hopeful, wide cinematic shot",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "Untold India"
+        }
+      ]
+    }
+  ],
+  "description": "पैन ऍम फ़्लाइट 73 के अपहरण में नीरजा भनोट ने यात्रियों को बचाया और तीन बच्चों को बचाते हुए अपनी जान दी। मरणोपरांत अशोक चक्र, भाग 2।",
+  "tags": [
+    "Neerja Bhanot",
+    "Pan Am Flight 73",
+    "Ashoka Chakra",
+    "नीरजा भनोट",
+    "true story",
+    "Indian heroes",
+    "सच्ची घटना"
+  ],
+  "hashtags": [
+    "#नीरजा",
+    "#AshokaChakra",
+    "#TrueStory"
+  ],
+  "sources": [
+    "Wikipedia – Neerja Bhanot: https://en.wikipedia.org/wiki/Neerja_Bhanot",
+    "Wikipedia – Pan Am Flight 73: https://en.wikipedia.org/wiki/Pan_Am_Flight_73",
+    "ThePrint – Neerja Bhanot profile: https://theprint.in/theprint-profile/neerja-bhanot-the-braveheart-flight-attendant-was-never-one-to-run-away-from-a-crisis/286726",
+    "NextShark – youngest Ashoka Chakra recipient: https://nextshark.com/neerja-bhanot-india-hero-ashoka-chakra"
+  ]
+}

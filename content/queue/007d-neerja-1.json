@@ -1,0 +1,110 @@
+{
+  "id": "007d-neerja-1",
+  "title": "22 साल की लड़की, 360 जानें | भाग 1 | Neerja Bhanot",
+  "overlay": "सच्ची घटना · भाग 1",
+  "thumb_text": "22 साल की\n*नीरजा*",
+  "part": {
+    "n": 1,
+    "of": 2
+  },
+  "ai": true,
+  "hook": "पाँच सितंबर उन्नीस सौ छियासी, सुबह छह बजे के बाद। कराची हवाई अड्डे पर खड़ा था पैन ऍम फ़्लाइट तिहत्तर।",
+  "scenes": [
+    {
+      "text": "पाँच सितंबर उन्नीस सौ छियासी, सुबह छह बजे के बाद। कराची हवाई अड्डे पर खड़ा था *पैन ऍम फ़्लाइट तिहत्तर*।",
+      "ai_prompt": "a 1980s jumbo jet parked on an airport tarmac at dawn, orange sky, ground vehicles, empty runway, 1986 film look",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "date",
+          "text": "5 SEP 1986 · KARACHI"
+        }
+      ]
+    },
+    {
+      "text": "ये विशाल *बोइंग सात सौ सैंतालीस* मुंबई से फ़्रैंकफ़र्ट होते हुए *न्यूयॉर्क* जा रहा था।",
+      "ai_prompt": "wide shot of a 1980s Boeing 747 cabin full of seated passengers seen from behind, warm cabin lights, retro seats",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "Pan Am 73"
+        }
+      ]
+    },
+    {
+      "text": "विमान में करीब *तीन सौ साठ यात्री* सवार थे।",
+      "ai_prompt": "rows of airplane seats with passengers seen from behind, families and children, soft morning light through small windows",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "counter",
+          "from": 0,
+          "to": 360,
+          "unit": "PASSENGERS"
+        }
+      ]
+    },
+    {
+      "text": "और विमान की *सीनियर पर्सर* थीं, सिर्फ़ *बाईस साल* की नीरजा भनोट, चंडीगढ़ की बेटी।",
+      "ai_prompt": "a young Indian flight attendant in a 1980s airline uniform seen from behind walking down a plane aisle, hair in a neat bun, warm light",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "counter",
+          "from": 0,
+          "to": 22,
+          "unit": "YEARS"
+        }
+      ]
+    },
+    {
+      "text": "तभी *चार हथियारबंद लोग* विमान में घुस आए, और पूरा जहाज़ *अपहरण* हो गया।",
+      "ai_prompt": "tense dark airplane aisle, dramatic shadows of armed men on the cabin wall, frightened passengers ducking, no faces visible, cinematic",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "stamp",
+          "text": "HIJACKED"
+        }
+      ]
+    },
+    {
+      "text": "विमान ज़मीन पर खड़ा था, और घंटों तक सैकड़ों लोगों की जान ख़तरे में रही। उन घंटों में नीरजा ने क्या किया? *भाग दो* में।",
+      "ai_prompt": "a parked jumbo jet alone on a hot airport tarmac in the afternoon, heat haze, distant security vehicles, ominous mood",
+      "image_queries": [
+        "India"
+      ]
+    }
+  ],
+  "description": "5 सितंबर 1986, पैन ऍम फ़्लाइट 73 का कराची में अपहरण, और विमान की 22 साल की सीनियर पर्सर नीरजा भनोट। सच्ची कहानी, भाग 1।",
+  "tags": [
+    "Neerja Bhanot",
+    "Pan Am Flight 73",
+    "नीरजा भनोट",
+    "true story",
+    "Ashoka Chakra",
+    "Indian heroes",
+    "सच्ची घटना"
+  ],
+  "hashtags": [
+    "#नीरजा",
+    "#TrueStory",
+    "#IndianHeroes"
+  ],
+  "sources": [
+    "Wikipedia – Neerja Bhanot: https://en.wikipedia.org/wiki/Neerja_Bhanot",
+    "Wikipedia – Pan Am Flight 73: https://en.wikipedia.org/wiki/Pan_Am_Flight_73",
+    "ThePrint – Neerja Bhanot profile: https://theprint.in/theprint-profile/neerja-bhanot-the-braveheart-flight-attendant-was-never-one-to-run-away-from-a-crisis/286726"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "012c-raahat-1",
+  "title": "जंग के बीच फँसे 4000 भारतीय | भाग 1 | Operation Raahat",
+  "overlay": "सच्ची घटना · भाग 1",
+  "thumb_text": "जंग में\n*फँसे भारतीय*",
+  "part": {
+    "n": 1,
+    "of": 2
+  },
+  "ai": true,
+  "hook": "मार्च दो हज़ार पंद्रह। यमन में युद्ध छिड़ गया, और आसमान से हवाई हमले शुरू हो गए।",
+  "scenes": [
+    {
+      "text": "मार्च दो हज़ार पंद्रह। *यमन* में युद्ध छिड़ गया, और आसमान से *हवाई हमले* शुरू हो गए।",
+      "ai_prompt": "a Middle Eastern city skyline at night with distant explosions and smoke on the horizon, old stone tower houses, dramatic",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "date",
+          "text": "MARCH 2015 · YEMEN"
+        },
+        {
+          "type": "live"
+        }
+      ]
+    },
+    {
+      "text": "वहाँ फँसे थे *चार हज़ार से ज़्यादा भारतीय*: नर्सें, मज़दूर, और उनके परिवार।",
+      "ai_prompt": "a group of Indian families with suitcases seen from behind waiting in a dusty city street, worried, smoke in the distance",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "counter",
+          "from": 0,
+          "to": 4000,
+          "unit": "+ INDIANS"
+        }
+      ]
+    },
+    {
+      "text": "हवाई अड्डे बंद थे, और देश के ऊपर *नो-फ़्लाई ज़ोन* लग चुका था।",
+      "ai_prompt": "an empty airport terminal with a closed sign and flight boards showing cancelled, dim light, abandoned luggage trolleys",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "stamp",
+          "text": "NO-FLY ZONE"
+        }
+      ]
+    },
+    {
+      "text": "तब भारत ने शुरू किया *ऑपरेशन राहत*। समुद्र में गश्त कर रहा जहाज़ *आईएनएस सुमित्रा* सबसे पहले *अदन* बंदरगाह पहुँचा।",
+      "ai_prompt": "a grey Indian navy patrol ship arriving at a harbour at dawn, Indian flag on the mast, calm sea, cinematic",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "label",
+          "text": "INS Sumitra"
+        }
+      ]
+    },
+    {
+      "text": "एक अप्रैल को सुमित्रा ने *तीन सौ उनचास भारतीयों* को निकाला, और उन्हें *जिबूती* ले गई।",
+      "ai_prompt": "people with luggage seen from behind walking up a gangway onto a navy ship, sailors helping them, golden evening light",
+      "image_queries": [
+        "India"
+      ],
+      "fx": [
+        {
+          "type": "date",
+          "text": "1 APRIL 2015 · ADEN"
+        },
+        {
+          "type": "counter",
+          "from": 0,
+          "to": 349,
+          "unit": "SAFE"
+        }
+      ]
+    },
+    {
+      "text": "पर ये तो बस शुरुआत थी। हज़ारों लोग अब भी बमों के बीच फँसे थे। फिर क्या हुआ? *भाग दो* में।",
+      "ai_prompt": "a navy ship sailing away from a smoking coastline at dusk, tense mood, wide shot",
+      "image_queries": [
+        "India"
+      ]
+    }
+  ],
+  "description": "2015 में यमन में युद्ध छिड़ा और वहाँ 4000 से ज़्यादा भारतीय फँस गए। ऑपरेशन राहत की सच्ची कहानी, भाग 1।",
+  "tags": [
+    "Operation Raahat",
+    "Operation Rahat",
+    "Yemen evacuation",
+    "INS Sumitra",
+    "Indian Navy",
+    "true story",
+    "ऑपरेशन राहत"
+  ],
+  "hashtags": [
+    "#ऑपरेशनराहत",
+    "#IndianNavy",
+    "#TrueStory"
+  ],
+  "sources": [
+    "Wikipedia – Operation Raahat: https://en.wikipedia.org/wiki/Operation_Raahat",
+    "Indian Navy – Operation Rahat: https://www.indiannavy.nic.in/node/1384",
+    "IndiaSpend – Operation Raahat: https://www.indiaspend.com/operation-raahat-latest-in-indias-tradition-of-evacuations-95367"
+  ]
+}
