@@ -13,7 +13,7 @@ import requests
 MODEL = os.environ.get("CF_AI_MODEL", "@cf/black-forest-labs/flux-1-schnell")
 STYLE = ("cinematic film still, vertical 9:16 composition, main subject in the centre, realistic, "
          "warm dramatic light, shallow depth of field, rich colour, highly detailed, no text, no watermark, "
-         "no logos, faces not visible or in shadow")
+         "no logos, no brand marks, no signs or lettering anywhere, faces not visible or in shadow")
 
 
 def available():

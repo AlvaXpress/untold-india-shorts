@@ -53,7 +53,7 @@
     },
     {
       "text": "और विमान की *सीनियर पर्सर* थीं, सिर्फ़ *बाईस साल* की नीरजा भनोट, चंडीगढ़ की बेटी।",
-      "ai_prompt": "a young Indian flight attendant in a 1980s airline uniform seen from behind walking down a plane aisle, hair in a neat bun, warm light",
+      "ai_prompt": "a young Indian flight attendant seen from behind walking down a plane aisle, plain cream 1980s uniform with no logos or badges, hair in a neat bun, warm light",
       "image_queries": [
         "India"
       ],
@@ -68,7 +68,7 @@
     },
     {
       "text": "तभी *चार हथियारबंद लोग* विमान में घुस आए, और पूरा जहाज़ *अपहरण* हो गया।",
-      "ai_prompt": "tense dark airplane aisle, dramatic shadows of armed men on the cabin wall, frightened passengers ducking, no faces visible, cinematic",
+      "ai_prompt": "tense dark airplane aisle, dramatic shadows of men on the cabin wall, frightened passengers ducking, no faces visible, no signs or writing anywhere, cinematic",
       "image_queries": [
         "India"
       ],
