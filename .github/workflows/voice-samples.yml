@@ -1,0 +1,21 @@
+name: Voice samples (no upload)
+# Makes a few short voice samples and puts them in the "voice-samples" pre-release to listen to.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: |
+          pip install -q -r requirements.txt
+          python tools/voice_samples.py
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh release delete voice-samples -y --cleanup-tag -R ${{ github.repository }} 2>/dev/null || true
+          gh release create voice-samples out/voice/*.mp3 -R ${{ github.repository }} --title "Voice samples" --notes "Preview only" --prerelease
