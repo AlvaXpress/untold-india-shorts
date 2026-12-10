@@ -1,0 +1,40 @@
+name: Instagram cross-post (desmon_alva)
+
+# Posts each day's Untold India Short as a Reel to the personal Instagram desmon_alva.
+# Needs secrets IG_TOKEN and IG_USER_ID. Until they are added, runs just skip.
+# A Short that was already posted (marker asset on its release, or same title on
+# Instagram) is never posted again, so the backup timers are safe.
+
+on:
+  schedule:
+    - cron: "47 15 * * *"   # 7:47 pm Dubai
+    - cron: "47 16 * * *"   # backup, skips if already posted
+    - cron: "17 18 * * *"   # backup, skips if already posted
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "Dry run? (yes = only check the token and show what would post)"
+        default: "yes"
+        type: choice
+        options: ["yes", "no"]
+
+permissions:
+  contents: write   # to add the ig-posted.txt marker to the release
+
+concurrency:
+  group: ig-crosspost
+  cancel-in-progress: false
+
+jobs:
+  crosspost:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Post new Short to Instagram
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY: ${{ github.event.inputs.dry || 'no' }}
+        run: python3 tools/ig_crosspost.py

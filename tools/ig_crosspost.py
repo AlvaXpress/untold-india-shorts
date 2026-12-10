@@ -1,0 +1,200 @@
+"""Post each new Untold India Short as a Reel to the owner's personal Instagram (desmon_alva).
+
+Runs from .github/workflows/ig-crosspost.yml. Standard library only.
+
+Secrets (the owner adds these himself):
+  IG_TOKEN    Instagram Graph API token. A Facebook Page token (from Facebook Login,
+              never expires) uses graph.facebook.com. A token that starts with "IG"
+              (Instagram Login, 60 days) uses graph.instagram.com.
+  IG_USER_ID  the Instagram account id of desmon_alva.
+
+Double-post guard (two layers):
+  1. After posting, a small asset "ig-posted.txt" (the media id) is added to the release.
+     A release that already has it is skipped.
+  2. Before posting, the last 25 Instagram captions are read. If one already starts with
+     the Short's title (for example it was posted by hand), the release is marked and skipped.
+"""
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+MARKER = "ig-posted.txt"
+API_VERSION = "v23.0"
+SKIP_TAGS = ("alvax-reel-latest", "voice-samples", "video-test", "ai-image-test")
+
+
+def http(method, url, data=None, headers=None, raw=None):
+    body = raw
+    if data is not None:
+        body = urllib.parse.urlencode(data).encode()
+    req = urllib.request.Request(url, data=body, method=method, headers=headers or {})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return r.read()
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode(errors="replace")
+        # never print the token
+        safe_url = url.split("access_token=")[0]
+        raise SystemExit(f"HTTP {e.code} for {method} {safe_url}\n{detail}")
+
+
+class Graph:
+    def __init__(self, token, user_id):
+        self.token = token
+        self.user_id = user_id
+        host = "graph.instagram.com" if token.startswith("IG") else "graph.facebook.com"
+        self.base = f"https://{host}/{API_VERSION}"
+
+    def get(self, path, **params):
+        params["access_token"] = self.token
+        url = f"{self.base}/{path}?{urllib.parse.urlencode(params)}"
+        return json.loads(http("GET", url))
+
+    def post(self, path, **params):
+        params["access_token"] = self.token
+        return json.loads(http("POST", f"{self.base}/{path}", data=params))
+
+
+class GitHub:
+    def __init__(self, token, repo):
+        self.repo = repo
+        self.headers = {
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+        }
+
+    def releases(self):
+        url = f"https://api.github.com/repos/{self.repo}/releases?per_page=15"
+        return json.loads(http("GET", url, headers=self.headers))
+
+    def asset_text(self, asset):
+        h = dict(self.headers, Accept="application/octet-stream")
+        return http("GET", asset["url"], headers=h).decode("utf-8")
+
+    def add_marker(self, release, text):
+        url = (f"https://uploads.github.com/repos/{self.repo}/releases/"
+               f"{release['id']}/assets?name={MARKER}")
+        h = dict(self.headers, **{"Content-Type": "text/plain"})
+        http("POST", url, headers=h, raw=text.encode())
+
+
+def make_caption(txt):
+    lines = txt.strip().splitlines()
+    lines = [l.replace("#Shorts", "#Reels") for l in lines]
+    for i in range(len(lines) - 1, -1, -1):
+        if "#" in lines[i]:
+            if "#UntoldIndia" not in lines[i]:
+                lines[i] = lines[i].rstrip() + " #UntoldIndia"
+            break
+    caption = "\n".join(lines)
+    # Instagram allows 2200 characters. Trim image-credit lines first, never the sources.
+    while len(caption) > 2200:
+        credit_idx = None
+        in_credits = False
+        for i, l in enumerate(lines):
+            if "Image credits" in l:
+                in_credits = True
+                continue
+            if in_credits and l.startswith("•"):
+                credit_idx = i
+        if credit_idx is None:
+            caption = caption[:2200]
+            break
+        del lines[credit_idx]
+        caption = "\n".join(lines)
+    return caption
+
+
+def main():
+    token = os.environ.get("IG_TOKEN", "").strip()
+    user_id = os.environ.get("IG_USER_ID", "").strip()
+    dry = os.environ.get("DRY", "no") == "yes"
+    max_age = float(os.environ.get("MAX_AGE_HOURS", "30"))
+
+    if not token or not user_id:
+        print("::notice::IG_TOKEN or IG_USER_ID secret is not set yet, so nothing was posted.")
+        return
+
+    ig = Graph(token, user_id)
+    gh = GitHub(os.environ["GITHUB_TOKEN"], os.environ["GITHUB_REPOSITORY"])
+
+    me = ig.get(user_id, fields="username")
+    print(f"Instagram account: @{me.get('username')}")
+
+    recent = ig.get(f"{user_id}/media", fields="caption,timestamp", limit=25).get("data", [])
+    recent_caps = [(m.get("caption") or "").strip() for m in recent]
+
+    now = datetime.now(timezone.utc)
+    todo = []
+    for rel in gh.releases():
+        tag = rel["tag_name"]
+        if not tag.startswith("short-") or tag in SKIP_TAGS or rel.get("draft"):
+            continue
+        published = datetime.fromisoformat(rel["published_at"].replace("Z", "+00:00"))
+        if now - published > timedelta(hours=max_age):
+            continue
+        names = {a["name"]: a for a in rel["assets"]}
+        if MARKER in names:
+            print(f"{tag}: already posted to Instagram (marker found), skipping.")
+            continue
+        todo.append(rel)
+
+    if not todo:
+        print("No new Short to post.")
+        return
+
+    for rel in sorted(todo, key=lambda r: r["published_at"]):
+        tag = rel["tag_name"]
+        names = {a["name"]: a for a in rel["assets"]}
+        mp4 = next((a for n, a in names.items() if n.endswith(".mp4")), None)
+        txt = next((a for n, a in names.items() if n.endswith(".txt")), None)
+        thumb = next((a for n, a in names.items() if n.endswith("-thumbnail.jpg")), None)
+        if not mp4 or not txt:
+            print(f"{tag}: missing .mp4 or .txt, skipping.")
+            continue
+        raw = gh.asset_text(txt)
+        title = raw.strip().splitlines()[0].strip()
+        if any(c.startswith(title) for c in recent_caps):
+            print(f"{tag}: a post with this title is already on Instagram, marking and skipping.")
+            if not dry:
+                gh.add_marker(rel, "already-posted\n")
+            continue
+        caption = make_caption(raw)
+        print(f"{tag}: will post \"{title}\" ({len(caption)} chars)")
+        if dry:
+            print("Dry run: nothing posted.")
+            continue
+
+        params = dict(media_type="REELS", video_url=mp4["browser_download_url"],
+                      caption=caption, share_to_feed="true")
+        if thumb:
+            params["cover_url"] = thumb["browser_download_url"]
+        container = ig.post(f"{user_id}/media", **params)["id"]
+        print(f"Container {container} created, waiting for Instagram to process the video...")
+
+        status = ""
+        for _ in range(60):  # up to 10 minutes
+            time.sleep(10)
+            info = ig.get(container, fields="status_code,status")
+            status = info.get("status_code", "")
+            if status == "FINISHED":
+                break
+            if status in ("ERROR", "EXPIRED"):
+                raise SystemExit(f"Instagram could not process the video: {info}")
+        if status != "FINISHED":
+            raise SystemExit("Instagram did not finish processing the video in 10 minutes.")
+
+        media_id = ig.post(f"{user_id}/media_publish", creation_id=container)["id"]
+        gh.add_marker(rel, f"{media_id}\n")
+        print(f"::notice::Posted {tag} to @{me.get('username')} as media {media_id}")
+
+
+if __name__ == "__main__":
+    main()
+    sys.exit(0)
