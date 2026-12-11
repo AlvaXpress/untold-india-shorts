@@ -12,10 +12,14 @@ jobs:
         with: {python-version: "3.12"}
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q requests pillow numpy
+          pip install -q requests pillow numpy edge-tts
           mkdir -p ~/.local/share/fonts && cd ~/.local/share/fonts
           curl -sfL -o Poppins-ExtraBold.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-ExtraBold.ttf
           curl -sfL -o Cinzel.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/cinzel/Cinzel%5Bwght%5D.ttf"
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir -p out/jesus
+          gh release download jesus-reel -p 'img_*.png' -D out/jesus -R ${{ github.repository }} || true
       - env:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
@@ -25,5 +29,5 @@ jobs:
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           ls out/jesus/ || exit 0
-          gh release delete jesus-reel -y --cleanup-tag -R ${{ github.repository }} 2>/dev/null || true
-          gh release create jesus-reel out/jesus/*.mp4 out/jesus/*.jpg out/jesus/img_*.png -R ${{ github.repository }} --title "Jesus Christmas reel (preview)" --notes "Preview only, not posted" --prerelease
+          gh release delete jesus-reel-vo -y --cleanup-tag -R ${{ github.repository }} 2>/dev/null || true
+          gh release create jesus-reel-vo out/jesus/*.mp4 out/jesus/*.jpg -R ${{ github.repository }} --title "Jesus Christmas reel with voice over" --notes "Preview only, not posted" --prerelease

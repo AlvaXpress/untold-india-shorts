@@ -19,7 +19,8 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 HERE = Path(__file__).parent
 OUT = Path("out/jesus")
 W, H, FPS = 1080, 1920, 30
-SCENE_S, FADE_S = 4.3, 0.6
+SCENE_MIN, FADE_S = 4.3, 0.6
+VOICE = os.environ.get("VOICE", "hi-IN-MadhurNeural")
 FONTS = Path(os.environ.get("FONT_DIR", str(Path.home() / ".local/share/fonts")))
 GOLD = (255, 205, 80)
 
@@ -30,28 +31,36 @@ STYLE = ("cinematic biblical epic film still, vertical 9:16, reverent and peacef
 SCENES = [
     {"prompt": "a giant radiant star of Bethlehem shining with long rays of light over the ancient small town of "
                "Bethlehem at night, flat-roof stone houses, palm trees, deep blue starry sky",
+     "vo": "दो हज़ार साल पहले... एक ऐसी रात आई, जिसने पूरी दुनिया बदल दी।",
      "text": "2000 saal pehle...\nek raat jisne *duniya badal di*", "big": True},
     {"prompt": "Mary in a blue veil riding a donkey led by Joseph in a brown robe on a dusty road towards Bethlehem "
                "at dusk, seen from the side, orange and purple sky, long shadows",
+     "vo": "मैरी और जोसेफ़, लंबा सफ़र तय करके, बेथलेहेम पहुँचे।",
      "text": "Mary aur Joseph\n*Bethlehem* pahunche..."},
     {"prompt": "a humble wooden stable with a glowing oil lantern, straw, an ox and a donkey, a manger, warm golden "
                "light spilling out into the cold blue night",
+     "vo": "पर किसी सराय में जगह नहीं मिली... बस एक छोटी सी गौशाला मिली।",
      "text": "Kahin jagah nahi mili...\nbas ek *chhota sa gaushala*"},
     {"prompt": "the nativity: newborn baby Jesus wrapped in white cloth lying in a straw manger, soft heavenly glow "
                "around the baby, Mary in a blue veil kneeling and gazing with love, Joseph standing behind holding a "
                "lantern, Renaissance painting style lighting",
+     "vo": "और वहीं, उस ठंडी रात में, जन्म हुआ यीशु का... दुनिया के प्रकाश का।",
      "text": "Wahin janme *Yeshu*\nduniya ka *Prakash*"},
     {"prompt": "shepherds with their sheep on a hillside at night looking up in awe at a bright angel of light with "
                "white wings glowing in the sky, beams of golden light",
+     "vo": "पास के खेतों में चरवाहों के सामने एक फ़रिश्ता आया, और बोला, डरो मत! मैं तुम्हारे लिए बड़ी खुशख़बरी लाया हूँ।",
      "text": "Farishte ne kaha:\n*\"Daro mat, khushkhabri hai!\"*"},
     {"prompt": "three wise men in rich colourful royal robes and crowns riding camels across moonlit desert dunes, "
                "following a bright star, carrying gifts of gold",
+     "vo": "दूर देश से ज्ञानी राजा, तारे के पीछे-पीछे चलकर आए, और सोना, लोबान और गंधरस भेंट किया।",
      "text": "Gyaani raja *taare ke peeche*\nsona, loban aur gandharas laaye"},
     {"prompt": "Jesus as a grown man in a white robe and red sash standing on a green hill at golden sunrise, seen "
                "from behind with arms open, a crowd of people listening below, divine light rays",
+     "vo": "यीशु का संदेश आज भी वही है... प्यार, माफ़ी, और उम्मीद।",
      "text": "Unka sandesh aaj bhi wahi:\n*Pyaar. Maafi. Ummeed.*"},
     {"prompt": "a single glowing candle beside a small wooden nativity scene and a decorated Christmas tree with warm "
                "fairy lights in a cosy Indian home at night, bokeh",
+     "vo": "मेरी क्रिसमस! इस क्रिसमस आप किसके लिए दुआ करेंगे? कमेंट में ज़रूर लिखिए।",
      "text": "*Merry Christmas*\nAap kiske liye dua karoge?", "end": True},
 ]
 
@@ -103,6 +112,32 @@ def images():
             continue
         ok &= gen(s["prompt"], p, 7000 + i)
     sys.exit(0 if ok else 1)
+
+
+def dur(p):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)],
+                       capture_output=True, text=True, check=True)
+    return float(r.stdout.strip())
+
+
+def voices():
+    """One Hindi voice clip per scene (edge-tts); returns their lengths in seconds."""
+    import asyncio
+    import edge_tts
+
+    lens = []
+    for i, s in enumerate(SCENES):
+        p = OUT / f"vo_{i:02d}.mp3"
+        for k in range(6):
+            try:
+                asyncio.run(edge_tts.Communicate(s["vo"], VOICE, rate="+4%", pitch="-2Hz").save(str(p)))
+                break
+            except Exception as e:
+                print("   voice retry", k, str(e)[:100])
+                time.sleep(10 * (k + 1))
+        lens.append(dur(p))
+        print(f"   voice {i}: {lens[-1]:.1f}s")
+    return lens
 
 
 def prep(path):
@@ -160,9 +195,9 @@ def text_layer(s):
     return lay
 
 
-def frame_at(im, t, i):
+def frame_at(im, t, i, SCENE_S=5.0):
     """Ken Burns: slow zoom (alternating in/out) + gentle drift, sampled at full resolution."""
-    p = t / (SCENE_S + FADE_S)
+    p = min(1.0, t / (SCENE_S + FADE_S))
     p = p * p * (3 - 2 * p)
     z = 1.0 + 0.09 * (p if i % 2 == 0 else 1 - p)
     sw, sh = im.size
@@ -176,19 +211,35 @@ def render():
     imgs = [prep(OUT / f"img_{i:02d}.png") for i in range(len(SCENES))]
     texts = [text_layer(s) for s in SCENES]
     n = len(SCENES)
-    total = n * SCENE_S + FADE_S
+    vl = voices()
+    lens = [max(SCENE_MIN, v + 0.9) for v in vl]
+    starts = [sum(lens[:k]) for k in range(n)]
+    total = sum(lens) + FADE_S + 0.6
     subprocess.run([sys.executable, str(HERE / "music.py"), str(OUT / "music.wav"), f"{total + 0.3:.2f}"], check=True)
+    # voice track: each clip starts 0.35 s into its scene; music sits quietly underneath
+    inp, fl = [], []
+    for k in range(n):
+        inp += ["-i", str(OUT / f"vo_{k:02d}.mp3")]
+        ms = int((starts[k] + 0.35) * 1000)
+        fl.append(f"[{k + 1}:a]aresample=44100,aformat=channel_layouts=stereo,adelay={ms}|{ms}[v{k}]")
+    fl.append(f"[0:a]volume=0.30[m]")
+    fl.append("".join(f"[v{k}]" for k in range(n)) + f"amix=inputs={n}:normalize=0,volume=1.6,"
+              "acompressor=threshold=0.2:ratio=3:attack=5:release=120[vo]")
+    fl.append("[m][vo]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=9[out]")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(OUT / "music.wav"), *inp, "-filter_complex", ";".join(fl),
+                    "-map", "[out]", "-ar", "44100", "-t", f"{total:.2f}", str(OUT / "mix.wav")], check=True)
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                           "-r", str(FPS), "-i", "-", "-i", str(OUT / "music.wav"),
+                           "-r", str(FPS), "-i", "-", "-i", str(OUT / "mix.wav"),
                            "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-profile:v", "high", "-tune", "film",
                            "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                            "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
                            str(OUT / "jesus_reel.mp4")], stdin=subprocess.PIPE)
     for k in range(int(total * FPS)):
         t = k / FPS
-        i = min(int(t // SCENE_S), n - 1)
-        lt = t - i * SCENE_S
-        fr = frame_at(imgs[i], lt, i).convert("RGBA")
+        i = max(k2 for k2 in range(n) if starts[k2] <= t + 1e-9)
+        lt = t - starts[i]
+        SCENE_S = lens[i]
+        fr = frame_at(imgs[i], lt, i, SCENE_S).convert("RGBA")
         # text: fade + rise in after 0.25 s
         a = np.clip((lt - 0.25) / 0.45, 0, 1)
         if a > 0:
@@ -203,14 +254,14 @@ def render():
         # crossfade into next scene
         if i + 1 < n and lt > SCENE_S - FADE_S:
             b = (lt - (SCENE_S - FADE_S)) / FADE_S
-            nxt = frame_at(imgs[i + 1], 0, i + 1).convert("RGBA")
+            nxt = frame_at(imgs[i + 1], 0, i + 1, lens[i + 1]).convert("RGBA")
             fr = Image.blend(fr, nxt, b)
         if t < 0.4:
             fr = Image.blend(Image.new("RGBA", (W, H), (0, 0, 0, 255)), fr, t / 0.4)
         ff.stdin.write(fr.convert("RGB").tobytes())
     ff.stdin.close()
     ff.wait()
-    cover = frame_at(imgs[3], 1.5, 3).convert("RGBA")
+    cover = frame_at(imgs[3], 1.5, 3, lens[3]).convert("RGBA")
     cover.alpha_composite(texts[3])
     cover.convert("RGB").save(OUT / "cover.jpg", quality=95)
     print("done", OUT / "jesus_reel.mp4")

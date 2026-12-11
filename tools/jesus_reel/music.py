@@ -52,6 +52,9 @@ def reverb(x):
 
 
 def make(seconds=None):
+    global BEAT
+    if seconds:
+        BEAT = min(0.62, max(0.5, (seconds - 2) / sum(d for _, d in MELODY)))
     total = sum(d for _, d in MELODY) * BEAT + 3
     L = int(SR * total)
     mel = np.zeros(L)
