@@ -23,6 +23,7 @@ SCENE_MIN, FADE_S = 4.3, 0.6
 VOICE = os.environ.get("VOICE", "hi-IN-MadhurNeural")
 FONTS = Path(os.environ.get("FONT_DIR", str(Path.home() / ".local/share/fonts")))
 GOLD = (255, 205, 80)
+SEED = 7000
 
 STYLE = ("cinematic biblical epic film still, vertical 9:16, reverent and peaceful, golden warm candlelight and "
          "deep blue night tones, rich vivid colours, ultra sharp focus, highly detailed, 8k, masterpiece, "
@@ -110,7 +111,7 @@ def images():
         p = OUT / f"img_{i:02d}.png"
         if p.exists():
             continue
-        ok &= gen(s["prompt"], p, 7000 + i)
+        ok &= gen(s["prompt"], p, SEED + i)
     sys.exit(0 if ok else 1)
 
 
@@ -267,5 +268,20 @@ def render():
     print("done", OUT / "jesus_reel.mp4")
 
 
+def load_story(path):
+    """Use a story file from content/jesus/queue instead of the built-in Christmas story."""
+    global SCENES, OUT, SEED
+    import json
+    st = json.loads(Path(path).read_text(encoding="utf-8"))
+    SCENES = st["scenes"]
+    OUT = Path("out/jesus") / st["id"]
+    SEED = 9000 + sum(map(ord, st["id"])) * 10
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "caption.txt").write_text(st["caption"], encoding="utf-8")
+    (OUT / "title.txt").write_text(st["title"], encoding="utf-8")
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 2:
+        load_story(sys.argv[2])
     {"images": images, "render": render}[sys.argv[1]]()

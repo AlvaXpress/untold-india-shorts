@@ -1,0 +1,44 @@
+{
+ "id": "10-bartimaeus",
+ "title": "Andhe ne chilla kar pukara... aur uski aankhen khul gayi",
+ "caption": "Andhe ne chilla kar pukara... aur uski aankhen khul gayi 🙏\n\nPoori kahani dekho aur comment mein \"Amen\" likho 👇\n\n(Visuals AI-generated · Bible story)\n\n#Jesus #Yeshu #BibleStory #JesusLovesYou #Faith #Christian #Prayer #Hinglish #ReelsIndia #Amen",
+ "scenes": [
+  {
+   "prompt": "a blind beggar in a worn cloak sitting by the dusty roadside outside the gates of ancient Jericho, eyes closed",
+   "vo": "यरीहो के बाहर, सड़क किनारे एक अंधा भिखारी बैठा था। उसका नाम था बरतिमाई।",
+   "text": "Ek *andha bhikhari*...\nnaam Bartimaeus",
+   "big": true
+  },
+  {
+   "prompt": "a crowd passing by on the road with dust in the air, the beggar turning his head to listen",
+   "vo": "उसने सुना, यीशु इसी रास्ते से जा रहे हैं।",
+   "text": "Usne suna...\n*Yeshu aa rahe hain*"
+  },
+  {
+   "prompt": "the blind beggar shouting with hands raised, people around telling him to be quiet",
+   "vo": "वह ज़ोर से चिल्लाया, यीशु, मुझ पर दया कीजिए! लोगों ने उसे चुप कराया, पर वह और ज़ोर से पुकारने लगा।",
+   "text": "\"Yeshu, *mujh par daya karo!*\""
+  },
+  {
+   "prompt": "Jesus (a Middle Eastern man with shoulder-length dark brown hair and a short beard, kind eyes, white robe with a red sash) stopping on the road and turning towards the blind man with compassion",
+   "vo": "यीशु रुक गए, और पूछा, तुम क्या चाहते हो कि मैं तुम्हारे लिए करूँ?",
+   "text": "\"Tum kya chahte ho?\""
+  },
+  {
+   "prompt": "Jesus (a Middle Eastern man with shoulder-length dark brown hair and a short beard, kind eyes, white robe with a red sash) gently touching the eyes of the kneeling blind man, soft golden light",
+   "vo": "उसने कहा, प्रभु, मैं देखना चाहता हूँ। यीशु बोले, जा, तेरे विश्वास ने तुझे चंगा किया।",
+   "text": "\"*Tere vishwas* ne\ntujhe changa kiya\""
+  },
+  {
+   "prompt": "the healed man opening his eyes with tears of joy, seeing the sunlight for the first time, close-up",
+   "vo": "और उसी पल, उसकी आँखें खुल गईं!",
+   "text": "Aur usi pal...\n*aankhen khul gayi!*"
+  },
+  {
+   "prompt": "the healed man joyfully following Jesus and the crowd down the road at golden hour",
+   "vo": "जब कोई आपको चुप कराए, तब भी प्रार्थना मत छोड़िए। अपनी प्रार्थना कमेंट में लिखिए, हम आपके लिए दुआ करेंगे।",
+   "text": "Prarthana *mat chhodo*\nComment mein likho",
+   "end": true
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "id": "06-good-samaritan",
+ "title": "Ghayal aadmi ko sab chhod gaye... phir ek ajnabi aaya",
+ "caption": "Ghayal aadmi ko sab chhod gaye... phir ek ajnabi aaya 🙏\n\nPoori kahani dekho aur comment mein \"Amen\" likho 👇\n\n(Visuals AI-generated · Bible story)\n\n#Jesus #Yeshu #BibleStory #JesusLovesYou #Faith #Christian #Prayer #Hinglish #ReelsIndia #Amen",
+ "scenes": [
+  {
+   "prompt": "an ancient rocky desert road from Jerusalem to Jericho, a traveller walking alone, harsh sun",
+   "vo": "यरूशलेम से यरीहो जाने वाली सुनसान सड़क पर एक आदमी अकेला जा रहा था।",
+   "text": "Ek sunsaan sadak...\nek *akela musafir*",
+   "big": true
+  },
+  {
+   "prompt": "a wounded traveller lying on the roadside among rocks, robbers running away in the distance, dust",
+   "vo": "डाकुओं ने उसे लूटा, मारा, और अधमरा छोड़ गए।",
+   "text": "Daakuon ne loota...\n*adhmara chhod gaye*"
+  },
+  {
+   "prompt": "a priest in fine robes walking past the wounded man on the other side of the road, looking away",
+   "vo": "एक पुजारी आया... देखा... और दूसरी तरफ़ से निकल गया।",
+   "text": "Ek pujari aaya...\n*nazar pher li*"
+  },
+  {
+   "prompt": "a kind traveller with a donkey kneeling beside the wounded man, pouring oil on his wounds and bandaging them, compassion",
+   "vo": "फिर एक सामरी आया, जिसे लोग पराया मानते थे। उसका दिल पसीज गया।",
+   "text": "Phir aaya ek *ajnabi*...\nuska dil *paseej* gaya"
+  },
+  {
+   "prompt": "the kind traveller lifting the wounded man onto his donkey and leading him to an ancient inn at dusk",
+   "vo": "उसने मरहम-पट्टी की, अपने गधे पर बिठाया, और सराय ले गया।",
+   "text": "Marham-patti ki...\n*sarai tak le gaya*"
+  },
+  {
+   "prompt": "Jesus (a Middle Eastern man with shoulder-length dark brown hair and a short beard, kind eyes, white robe with a red sash) teaching a crowd on a hillside, pointing gently, warm light",
+   "vo": "यीशु ने पूछा, इनमें से सच्चा पड़ोसी कौन था? जिसने दया दिखाई। जाओ, तुम भी ऐसा ही करो।",
+   "text": "\"Jao, *tum bhi*\naisa hi karo\""
+  },
+  {
+   "prompt": "two hands, one helping the other up, warm sunset light, close-up",
+   "vo": "आज किसी की मदद कीजिए, बिना यह देखे कि वह कौन है। कमेंट में बताइए, आज आप किसकी मदद करेंगे?",
+   "text": "Aaj kiski *madad* karoge?\nComment mein batao",
+   "end": true
+  }
+ ]
+}

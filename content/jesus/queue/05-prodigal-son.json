@@ -1,0 +1,44 @@
+{
+ "id": "05-prodigal-son",
+ "title": "Beta sab kuch luta kar laut aaya... pita ne kya kiya?",
+ "caption": "Beta sab kuch luta kar laut aaya... pita ne kya kiya? 🙏\n\nPoori kahani dekho aur comment mein \"Amen\" likho 👇\n\n(Visuals AI-generated · Bible story)\n\n#Jesus #Yeshu #BibleStory #JesusLovesYou #Faith #Christian #Prayer #Hinglish #ReelsIndia #Amen",
+ "scenes": [
+  {
+   "prompt": "a young man in rich ancient clothes leaving his father's farmhouse with a bag of coins, the old father watching sadly from the door",
+   "vo": "एक बेटे ने अपने पिता से अपना हिस्सा माँगा, और घर छोड़कर चला गया।",
+   "text": "Beta hissa lekar\n*ghar chhod gaya*",
+   "big": true
+  },
+  {
+   "prompt": "the young man partying wildly in an ancient city at night, wine, gold coins spilling, lavish feast",
+   "vo": "दूर शहर में उसने सारा पैसा मौज-मस्ती में उड़ा दिया।",
+   "text": "Saara paisa\n*mauj-masti* mein uda diya"
+  },
+  {
+   "prompt": "the same young man now in torn ragged clothes, hungry and sitting in mud beside pigs, grey sky, despair",
+   "vo": "फिर अकाल पड़ा। भूखा, अकेला, वह सूअरों के बीच काम करने लगा।",
+   "text": "Bhookha... akela...\n*suaron ke beech*"
+  },
+  {
+   "prompt": "the ragged young man walking slowly on a long dusty road towards a distant farmhouse at sunset, ashamed, head down",
+   "vo": "उसने सोचा, मैं पिता के पास लौटूँगा, और कहूँगा, मुझे अपना नौकर बना लो।",
+   "text": "\"Main laut jaunga...\n*mujhe naukar bana lo*\""
+  },
+  {
+   "prompt": "an old father with grey beard running with open arms down a road towards his son, robe flowing, golden light",
+   "vo": "लेकिन पिता ने उसे दूर से ही देख लिया... और दौड़कर उसे गले लगा लिया।",
+   "text": "Pita *daudkar* aaye...\naur *gale laga liya*"
+  },
+  {
+   "prompt": "a joyful feast at the farmhouse, the father putting a ring on his son's finger and a fine robe on him, family celebrating",
+   "vo": "पिता बोले, मेरा बेटा खो गया था, अब मिल गया है। जश्न मनाओ!",
+   "text": "\"Mera beta *mil gaya*!\nJashn manao!\""
+  },
+  {
+   "prompt": "a warm doorway of a farmhouse at night with light spilling out and an open door, welcoming",
+   "vo": "परमेश्वर का प्यार भी ऐसा ही है। आप कितनी भी दूर चले जाएँ, दरवाज़ा हमेशा खुला है। आमीन?",
+   "text": "Darwaaza *hamesha khula* hai\nAmen?",
+   "end": true
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "id": "09-zacchaeus",
+ "title": "Sab usse nafrat karte the... par Yeshu uske ghar gaye",
+ "caption": "Sab usse nafrat karte the... par Yeshu uske ghar gaye 🙏\n\nPoori kahani dekho aur comment mein \"Amen\" likho 👇\n\n(Visuals AI-generated · Bible story)\n\n#Jesus #Yeshu #BibleStory #JesusLovesYou #Faith #Christian #Prayer #Hinglish #ReelsIndia #Amen",
+ "scenes": [
+  {
+   "prompt": "an ancient busy street of Jericho with a large crowd gathered, palm trees, bright day",
+   "vo": "यरीहो शहर में भीड़ उमड़ पड़ी थी। यीशु आ रहे थे।",
+   "text": "Jericho mein *bheed*...\nYeshu aa rahe the",
+   "big": true
+  },
+  {
+   "prompt": "a short wealthy tax collector in fine robes trying to see over the tall crowd, frustrated",
+   "vo": "ज़क्कई, एक अमीर टैक्स वसूलने वाला, जिससे सब नफ़रत करते थे, कद में छोटा था।",
+   "text": "Zacchaeus... *chhota kad*,\nsab nafrat karte the"
+  },
+  {
+   "prompt": "the short man climbing a large sycamore fig tree beside the road, determined",
+   "vo": "उसने हार नहीं मानी। वह दौड़कर एक पेड़ पर चढ़ गया।",
+   "text": "Haar nahi maani...\n*ped par chadh gaya*"
+  },
+  {
+   "prompt": "Jesus (a Middle Eastern man with shoulder-length dark brown hair and a short beard, kind eyes, white robe with a red sash) stopping under the tree and looking up with a warm smile, crowd around",
+   "vo": "यीशु रुके, ऊपर देखा, और बोले, ज़क्कई, जल्दी नीचे आओ, आज मैं तुम्हारे घर रहूँगा।",
+   "text": "\"Zacchaeus, neeche aao...\n*aaj tumhare ghar* aaunga\""
+  },
+  {
+   "prompt": "the crowd murmuring and frowning, pointing at the tax collector",
+   "vo": "लोग बड़बड़ाने लगे, यह तो एक पापी के घर जा रहा है!",
+   "text": "Log bole:\n\"*Paapi ke ghar?*\""
+  },
+  {
+   "prompt": "the tax collector joyfully giving bags of coins to poor people at his doorstep",
+   "vo": "ज़क्कई का दिल बदल गया। उसने कहा, मैं आधा धन गरीबों को दूँगा।",
+   "text": "Dil *badal* gaya...\naadha dhan *gareebon* ko"
+  },
+  {
+   "prompt": "Jesus (a Middle Eastern man with shoulder-length dark brown hair and a short beard, kind eyes, white robe with a red sash) smiling at a dinner table with the tax collector, warm lamplight",
+   "vo": "यीशु किसी को उसके अतीत से नहीं, उसके दिल से देखते हैं। आप भी किसी को दूसरा मौका दीजिए।",
+   "text": "Yeshu *dil* dekhte hain\nDoosra mauka do",
+   "end": true
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+name: Jesus daily reel (make only)
+# Makes the next Bible story reel from content/jesus/queue and publishes it as release jesus-YYYYMMDD-<id>.
+# Posting to Instagram desmon_alva is done at 9 AM Dubai by a Claude scheduled task (Windsor connector).
+on:
+  schedule:
+    - cron: "30 1 * * *"   # 5:30 AM Dubai
+    - cron: "45 2 * * *"   # backup, skips if today's reel exists
+  workflow_dispatch:
+    inputs:
+      story:
+        description: story file name in content/jesus/queue (empty = next)
+        default: ''
+permissions:
+  contents: write
+concurrency: {group: jesus-daily}
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - id: pick
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          day=$(TZ=Asia/Dubai date +%Y%m%d)
+          if [ "${{ github.event_name }}" = "schedule" ] && gh release list -R ${{ github.repository }} -L 30 --json tagName -q '.[].tagName' | grep -q "^jesus-$day-"; then
+            echo "today's reel already made"; echo "skip=1" >> $GITHUB_OUTPUT; exit 0
+          fi
+          f="${{ github.event.inputs.story }}"
+          [ -z "$f" ] && f=$(ls content/jesus/queue/*.json 2>/dev/null | sort | head -1 | xargs -r basename)
+          [ -z "$f" ] && { echo "::error::Jesus story queue is empty"; exit 1; }
+          id=$(basename "$f" .json)
+          echo "file=content/jesus/queue/$f" >> $GITHUB_OUTPUT
+          echo "id=$id" >> $GITHUB_OUTPUT
+          echo "tag=jesus-$day-$id" >> $GITHUB_OUTPUT
+      - if: steps.pick.outputs.skip != '1'
+        uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - if: steps.pick.outputs.skip != '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q requests pillow numpy edge-tts
+          mkdir -p ~/.local/share/fonts && cd ~/.local/share/fonts
+          curl -sfL -o Poppins-ExtraBold.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-ExtraBold.ttf
+          curl -sfL -o Cinzel.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/cinzel/Cinzel%5Bwght%5D.ttf"
+      - if: steps.pick.outputs.skip != '1'
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+        run: python tools/jesus_reel/make.py images ${{ steps.pick.outputs.file }}
+      - if: steps.pick.outputs.skip != '1'
+        run: python tools/jesus_reel/make.py render ${{ steps.pick.outputs.file }}
+      - if: steps.pick.outputs.skip != '1'
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          d=out/jesus/${{ steps.pick.outputs.id }}
+          gh release create ${{ steps.pick.outputs.tag }} $d/jesus_reel.mp4 $d/cover.jpg $d/caption.txt -R ${{ github.repository }} \
+            --title "Jesus reel: $(cat $d/title.txt)" --notes "Made $(date -u). Posted to desmon_alva by the 9 AM Dubai task." --prerelease
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git mv ${{ steps.pick.outputs.file }} content/jesus/done/
+          git commit -m "Jesus reel made: ${{ steps.pick.outputs.id }}" && git pull --rebase -q && git push
