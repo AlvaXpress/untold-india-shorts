@@ -1,0 +1,29 @@
+name: Jesus Christmas reel (preview, no posting)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q requests pillow numpy
+          mkdir -p ~/.local/share/fonts && cd ~/.local/share/fonts
+          curl -sfL -o Poppins-ExtraBold.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-ExtraBold.ttf
+          curl -sfL -o Cinzel.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/cinzel/Cinzel%5Bwght%5D.ttf"
+      - env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+        run: python tools/jesus_reel/make.py images
+      - run: python tools/jesus_reel/make.py render
+      - if: always()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          ls out/jesus/ || exit 0
+          gh release delete jesus-reel -y --cleanup-tag -R ${{ github.repository }} 2>/dev/null || true
+          gh release create jesus-reel out/jesus/*.mp4 out/jesus/*.jpg out/jesus/img_*.png -R ${{ github.repository }} --title "Jesus Christmas reel (preview)" --notes "Preview only, not posted" --prerelease
