@@ -1,0 +1,44 @@
+{
+ "id": "09b-journey-bethlehem",
+ "title": "Bethlehem ka safar: Jab Mary aur Joseph ko kahin jagah na mili",
+ "caption": "Bethlehem ka safar: Jab Mary aur Joseph ko kahin jagah na mili 🙏\n\nIs Christmas aap kiske liye dua karoge? Comment mein naam likho 👇\n\n(Visuals AI-generated · Bible story)\n\n#Christmas #MerryChristmas #Jesus #Yeshu #ChristmasStory #BibleStory #Faith #Christian #ReelsIndia #Amen",
+ "scenes": [
+  {
+   "prompt": "a Roman herald reading a scroll decree to a crowd in an ancient town square, soldiers, banners, sunny day",
+   "vo": "रोम के राजा ने हुक्म दिया: हर कोई अपने पुरखों के शहर जाकर नाम लिखवाए।",
+   "text": "Raja ka *hukm*:\nsab apne shehar jao",
+   "big": true
+  },
+  {
+   "prompt": "Joseph in a brown tunic leading a donkey carrying pregnant Mary in a blue veil along a dusty road through hills, long journey, late afternoon",
+   "vo": "यूसुफ़ और गर्भवती मरियम नाज़रेथ से बेतलेहम के लंबे सफ़र पर निकले।",
+   "text": "Nazareth se *Bethlehem*...\nlamba *safar*"
+  },
+  {
+   "prompt": "Mary on the donkey looking tired, Joseph holding the reins, cold wind, rocky desert path, evening sky",
+   "vo": "कई दिनों का कठिन रास्ता था, और मरियम के दिन पूरे होने वाले थे।",
+   "text": "Kathin raasta...\naur Mary ke *din poore*"
+  },
+  {
+   "prompt": "the crowded ancient town of Bethlehem at night, many travelers, lamps in windows, narrow stone streets",
+   "vo": "बेतलेहम पहुँचे तो शहर लोगों से भरा हुआ था।",
+   "text": "Bethlehem *bhara* hua tha"
+  },
+  {
+   "prompt": "Joseph knocking at the door of an ancient inn, the innkeeper shaking his head, warm light inside, cold night outside",
+   "vo": "यूसुफ़ ने हर दरवाज़ा खटखटाया, पर हर जगह से एक ही जवाब मिला: जगह नहीं है।",
+   "text": "Har darwaza:\n*\"Jagah nahi hai\"*"
+  },
+  {
+   "prompt": "a humble stable cave with a wooden manger and hay, oxen and a donkey, a single lantern glowing, starry night",
+   "vo": "आख़िर उन्हें जानवरों का एक छोटा सा अस्तबल मिला।",
+   "text": "Mila bas ek *chhota sa astabal*"
+  },
+  {
+   "prompt": "Joseph and Mary entering the lantern-lit stable, a bright star beginning to shine above in the night sky, hope",
+   "vo": "जहाँ किसी ने जगह नहीं दी, वहीं परमेश्वर ने सबसे बड़ा तोहफ़ा भेजा। कल देखिए आगे की कहानी।",
+   "text": "Wahin aaya *sabse bada tohfa*...\n*Kal* dekho aage",
+   "end": true
+  }
+ ]
+}
