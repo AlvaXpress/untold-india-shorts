@@ -12,12 +12,14 @@ import datetime as dt
 import json
 import os
 import re
-import shutil
 import sys
 import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from jesus_names import fix_story  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 J = ROOT / "content" / "jesus"
@@ -81,6 +83,11 @@ def prompt(t):
 faith account in India. Story: {t['topic']} ({t['ref']}).
 Rules:
 - Stay faithful to the Bible account in {t['ref']}. Do not invent events, names or quotes that are not in it.
+- NAMES: use only names of people and places that appear in this Bible passage, never an invented name
+  (for unnamed people say "ek aadmi", "ek aurat", "ek bachcha" etc.). Write them as the Hindi Bible does:
+  voice-over यीशु, मरियम, यूसुफ़, पतरस, यूहन्ना, इलीशिबा, बैतलहम, नासरत, यरूशलेम, गलील; on-screen and
+  title Yeshu, Mariyam, Yusuf, Patras, Yuhanna, Ilishiba, Baitlaham, Nasrat, Yerushalem, Galil.
+  Never English forms like Jesus, Mary, Joseph, Peter, John in the voice-over, text or title.
 - Exactly 7 scenes. Warm, reverent, simple language for ordinary Indian viewers. Total voice-over 70 to 110 Hindi words.
 - "prompt": an English description of ONE cinematic, reverent picture for an AI image model (place, people, light,
   mood). No text in the picture. Whenever Jesus appears, describe him exactly as "Jesus ({JESUS})".
@@ -162,7 +169,7 @@ def build(t, raw, n):
     title = raw["title"].strip()
     cta = (raw.get("cta") or "").strip() or 'Poori kahani dekho aur comment mein "Amen" likho'
     caption = f"{title} 🙏\n\n{cta.rstrip(' 👇')} 👇\n\n(Visuals AI-generated · Bible story · {t['ref']})\n\n{TAGS}"
-    return {"id": f"{n}-{t['slug']}", "title": title, "caption": caption, "ref": t["ref"], "scenes": sc}
+    return fix_story({"id": f"{n}-{t['slug']}", "title": title, "caption": caption, "ref": t["ref"], "scenes": sc})
 
 
 def recycle(used):
@@ -175,7 +182,8 @@ def recycle(used):
     if not fresh:
         return False
     sid = fresh[0]
-    shutil.copy(DONE / f"{sid}.json", QUEUE / f"{sid}.json")
+    d = fix_story(json.loads((DONE / f"{sid}.json").read_text(encoding="utf-8")))
+    (QUEUE / f"{sid}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     used["recycled"].append(sid)
     print(f"Gemini unavailable: re-using older story {sid} so today's reel still goes out.")
     return True

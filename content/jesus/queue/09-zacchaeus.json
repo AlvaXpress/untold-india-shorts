@@ -6,13 +6,13 @@
   {
    "prompt": "an ancient busy street of Jericho with a large crowd gathered, palm trees, bright day",
    "vo": "यरीहो शहर में भीड़ उमड़ पड़ी थी। यीशु आ रहे थे।",
-   "text": "Jericho mein *bheed*...\nYeshu aa rahe the",
+   "text": "Yariho mein *bheed*...\nYeshu aa rahe the",
    "big": true
   },
   {
    "prompt": "a short wealthy tax collector in fine robes trying to see over the tall crowd, frustrated",
-   "vo": "ज़क्कई, एक अमीर टैक्स वसूलने वाला, जिससे सब नफ़रत करते थे, कद में छोटा था।",
-   "text": "Zacchaeus... *chhota kad*,\nsab nafrat karte the"
+   "vo": "जक्कई, एक अमीर टैक्स वसूलने वाला, जिससे सब नफ़रत करते थे, कद में छोटा था।",
+   "text": "Zakkai... *chhota kad*,\nsab nafrat karte the"
   },
   {
    "prompt": "the short man climbing a large sycamore fig tree beside the road, determined",
@@ -21,8 +21,8 @@
   },
   {
    "prompt": "Jesus (a Middle Eastern man with shoulder-length dark brown hair and a short beard, kind eyes, white robe with a red sash) stopping under the tree and looking up with a warm smile, crowd around",
-   "vo": "यीशु रुके, ऊपर देखा, और बोले, ज़क्कई, जल्दी नीचे आओ, आज मैं तुम्हारे घर रहूँगा।",
-   "text": "\"Zacchaeus, neeche aao...\n*aaj tumhare ghar* aaunga\""
+   "vo": "यीशु रुके, ऊपर देखा, और बोले, जक्कई, जल्दी नीचे आओ, आज मैं तुम्हारे घर रहूँगा।",
+   "text": "\"Zakkai, neeche aao...\n*aaj tumhare ghar* aaunga\""
   },
   {
    "prompt": "the crowd murmuring and frowning, pointing at the tax collector",
@@ -31,7 +31,7 @@
   },
   {
    "prompt": "the tax collector joyfully giving bags of coins to poor people at his doorstep",
-   "vo": "ज़क्कई का दिल बदल गया। उसने कहा, मैं आधा धन गरीबों को दूँगा।",
+   "vo": "जक्कई का दिल बदल गया। उसने कहा, मैं आधा धन गरीबों को दूँगा।",
    "text": "Dil *badal* gaya...\naadha dhan *gareebon* ko"
   },
   {

@@ -25,6 +25,7 @@
    - `jesus-daily.yml` (8:23 am Dubai + backups 10:13 am, 12:43 pm, 4:33 pm) refills the story queue, makes the next story from `content/jesus/queue/` into release `jesus-YYYYMMDD-<id>`, then posts it with `tools/ig_crosspost.py` (KIND=jesus, one per run, same marker guard).
    - `tools/jesus_refill.py` writes 7 new stories with the free Gemini key from `content/jesus/topics.json` when fewer than 4 are queued (state in `content/jesus/used.json`). If Gemini fails and the queue is empty it re-uses the oldest story, so a reel still goes out.
    - Manual run: input post = dry (default, shows what would post), yes, or no.
+   - Names (owner rule 2026-12-12): only names that appear in the Bible passage, never invented ones, spelled as the Hindi Bible does (voice: यीशु, मरियम, यूसुफ़, पतरस...; on-screen/title: Yeshu, Mariyam, Yusuf, Patras...). `tools/jesus_names.py` fixes English forms automatically; image prompts stay English.
 
 ## Rules
 - Free only. This repo is public, so GitHub minutes are free.

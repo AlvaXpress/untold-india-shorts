@@ -5,8 +5,8 @@
  "scenes": [
   {
    "prompt": "a humble lantern-lit stable in Bethlehem at night, a great bright star shining above, silent snowy-blue sky",
-   "vo": "बेतलेहम की वह रात बहुत शांत थी... और आसमान में एक तारा चमक रहा था।",
-   "text": "Bethlehem ki woh *raat*...\nek *chamakta taara*",
+   "vo": "बैतलहम की वह रात बहुत शांत थी... और आसमान में एक तारा चमक रहा था।",
+   "text": "Baitlaham ki woh *raat*...\nek *chamakta taara*",
    "big": true
   },
   {
