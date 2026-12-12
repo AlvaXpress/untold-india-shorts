@@ -1,41 +1,59 @@
-name: Jesus daily reel (make only)
-# Makes the next Bible story reel from content/jesus/queue and publishes it as release jesus-YYYYMMDD-<id>.
-# Posting to Instagram desmon_alva is done at 9 AM Dubai by a Claude scheduled task (Windsor connector).
+name: Jesus daily reel (make + post)
+# Runs on GitHub alone, no Claude needed:
+#  1. keeps the story queue stocked (tools/jesus_refill.py, free Gemini key; re-uses an old story if Gemini is down),
+#  2. makes today's Bible story reel from content/jesus/queue -> release jesus-YYYYMMDD-<id>,
+#  3. posts it to Instagram desmon_alva (tools/ig_crosspost.py, KIND=jesus; needs secrets IG_TOKEN + IG_USER_ID).
+# Every timer does whatever is still due, so a late or skipped GitHub timer is caught by the next one.
 on:
   schedule:
-    - cron: "30 1 * * *"   # 5:30 AM Dubai
-    - cron: "45 2 * * *"   # backup, skips if today's reel exists
+    - cron: "23 4 * * *"    # 8:23 AM Dubai, posts about 8:40-9:00
+    - cron: "13 6 * * *"    # backup 10:13 AM Dubai
+    - cron: "43 8 * * *"    # backup 12:43 PM Dubai
+    - cron: "33 12 * * *"   # backup 4:33 PM Dubai
   workflow_dispatch:
     inputs:
       story:
         description: story file name in content/jesus/queue (empty = next)
         default: ''
+      post:
+        description: "Post to Instagram? (no = make only, dry = only show what would post)"
+        default: "dry"
+        type: choice
+        options: ["dry", "yes", "no"]
 permissions:
   contents: write
 concurrency: {group: jesus-daily}
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - name: Keep the story queue stocked
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python tools/jesus_refill.py
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/jesus
+          if ! git diff --cached --quiet; then git commit -qm "Jesus stories: refill queue (auto)" && git pull --rebase -q && git push -q; fi
       - id: pick
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           day=$(TZ=Asia/Dubai date +%Y%m%d)
-          if [ "${{ github.event_name }}" = "schedule" ] && gh release list -R ${{ github.repository }} -L 30 --json tagName -q '.[].tagName' | grep -q "^jesus-$day-"; then
+          if [ -z "${{ github.event.inputs.story }}" ] && gh release list -R ${{ github.repository }} -L 30 --json tagName -q '.[].tagName' | grep -q "^jesus-$day-"; then
             echo "today's reel already made"; echo "skip=1" >> $GITHUB_OUTPUT; exit 0
           fi
           f="${{ github.event.inputs.story }}"
-          [ -z "$f" ] && f=$(ls content/jesus/queue/*.json 2>/dev/null | sort | head -1 | xargs -r basename)
+          [ -z "$f" ] && f=$(ls content/jesus/queue/*.json 2>/dev/null | LC_ALL=C sort | head -1 | xargs -r basename)
           [ -z "$f" ] && { echo "::error::Jesus story queue is empty"; exit 1; }
           id=$(basename "$f" .json)
           echo "file=content/jesus/queue/$f" >> $GITHUB_OUTPUT
           echo "id=$id" >> $GITHUB_OUTPUT
           echo "tag=jesus-$day-$id" >> $GITHUB_OUTPUT
-      - if: steps.pick.outputs.skip != '1'
-        uses: actions/setup-python@v6
-        with: {python-version: "3.12"}
       - if: steps.pick.outputs.skip != '1'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
@@ -55,7 +73,19 @@ jobs:
         run: |
           d=out/jesus/${{ steps.pick.outputs.id }}
           gh release create ${{ steps.pick.outputs.tag }} $d/jesus_reel.mp4 $d/cover.jpg $d/caption.txt -R ${{ github.repository }} \
-            --title "Jesus reel: $(cat $d/title.txt)" --notes "Made $(date -u). Posted to desmon_alva by the 9 AM Dubai task." --prerelease
+            --title "Jesus reel: $(cat $d/title.txt)" --notes "Made $(date -u). Posted to desmon_alva by this workflow." --prerelease
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git mv ${{ steps.pick.outputs.file }} content/jesus/done/
-          git commit -m "Jesus reel made: ${{ steps.pick.outputs.id }}" && git pull --rebase -q && git push
+          git pull --rebase -q || true
+          if [ -f content/jesus/done/${{ steps.pick.outputs.id }}.json ]; then git rm -q ${{ steps.pick.outputs.file }}; else git mv ${{ steps.pick.outputs.file }} content/jesus/done/; fi
+          git commit -m "Jesus reel made: ${{ steps.pick.outputs.id }}" && git push
+      - name: Post to Instagram desmon_alva
+        if: github.event_name == 'schedule' || github.event.inputs.post != 'no'
+        env:
+          KIND: jesus
+          MAX_POSTS: "1"
+          MAX_AGE_HOURS: "40"
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY: ${{ github.event.inputs.post == 'yes' && 'no' || (github.event_name == 'schedule' && 'no' || 'yes') }}
+        run: python3 tools/ig_crosspost.py

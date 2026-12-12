@@ -1,8 +1,10 @@
 name: Refill script queue
-# Manual only now: Claude's scheduled task 'Untold India script refill' keeps the queue stocked. This is an optional Gemini-key backup.
+# Runs by itself every Monday and Thursday (no Claude needed) and can be started by hand.
 # Keeps 4+ scripts ready. When the queue is down to 4 or fewer, writes the next batch of scripts from content/calendar.json
 # using a free Gemini API key (repo secret GEMINI_API_KEY) and Wikipedia text. Nothing is posted here; the daily Short workflow does that.
 on:
+  schedule:
+    - cron: "17 5 * * 1,4"   # Mon + Thu 9:17 am Dubai; does nothing while 5+ scripts are queued
   workflow_dispatch:
     inputs:
       force:

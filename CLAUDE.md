@@ -6,7 +6,7 @@
    - Scripts wait in `content/queue/` and are rendered by `pipeline/run.py`.
    - Style: story videos with AI cinematic pictures (Cloudflare FLUX, Apache-2.0) and Wikimedia photos, animated fx (`pipeline/fx.py`), 2–3 word captions with yellow `*keywords*`, Part 1/Part 2 cliffhangers, and a bold thumbnail (`pipeline/thumbnail.py`).
    - When AI pictures are used, `containsSyntheticMedia` is set to true.
-   - The weekly script refill is a Claude scheduled task. See `CLAUDE_WEEKLY_PROMPT.md`.
+   - Script refill runs on GitHub alone: `refill.yml` (Mon + Thu) writes new scripts with the free Gemini key when 8 or fewer are queued. `CLAUDE_WEEKLY_PROMPT.md` is only for hand-written batches.
 2. **AlvaX daily AI reel (the maker only):**
    - `alvax-reel.yml` runs twice a day: 9:15 am India for the morning reel and 6:15 pm India for the evening reel. `tools/alvax_reel/make.py` builds the reel and publishes it as the release `alvax-reel-latest`.
    - It is **posted** from the `AlvaXpress/alvax-reels` repo (its `aireel.yml`) to the **AlvaX** Instagram and Facebook. It never goes to AlvaXpress.
@@ -20,6 +20,11 @@
    - Double-post guard: an `ig-posted.txt` asset is added to the release after posting; the same title already on Instagram also counts as posted.
    - Secrets IG_TOKEN (Facebook Page token, never expires; or an Instagram-login token starting "IG", which expires in 60 days) and IG_USER_ID. Without them the job just skips.
    - Manual run: "Run workflow" with dry = yes checks the token and shows what would post.
+
+4. **Daily Jesus / Bible story reel to desmon_alva (GitHub only, no Claude):**
+   - `jesus-daily.yml` (8:23 am Dubai + backups 10:13 am, 12:43 pm, 4:33 pm) refills the story queue, makes the next story from `content/jesus/queue/` into release `jesus-YYYYMMDD-<id>`, then posts it with `tools/ig_crosspost.py` (KIND=jesus, one per run, same marker guard).
+   - `tools/jesus_refill.py` writes 7 new stories with the free Gemini key from `content/jesus/topics.json` when fewer than 4 are queued (state in `content/jesus/used.json`). If Gemini fails and the queue is empty it re-uses the oldest story, so a reel still goes out.
+   - Manual run: input post = dry (default, shows what would post), yes, or no.
 
 ## Rules
 - Free only. This repo is public, so GitHub minutes are free.

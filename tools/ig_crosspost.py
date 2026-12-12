@@ -16,6 +16,7 @@ Double-post guard (two layers):
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -26,6 +27,9 @@ from datetime import datetime, timedelta, timezone
 MARKER = "ig-posted.txt"
 API_VERSION = "v23.0"
 SKIP_TAGS = ("alvax-reel-latest", "voice-samples", "video-test", "ai-image-test")
+# KIND=short: Untold India Shorts (tags short-*). KIND=jesus: daily Bible story reels (tags jesus-YYYYMMDD-*).
+KIND = os.environ.get("KIND", "short")
+TAG_RE = re.compile(r"^jesus-\d{8}-" if KIND == "jesus" else r"^short-")
 
 
 def http(method, url, data=None, headers=None, raw=None):
@@ -85,6 +89,8 @@ class GitHub:
 
 
 def make_caption(txt):
+    if KIND == "jesus":
+        return txt.strip()[:2200]
     lines = txt.strip().splitlines()
     lines = [l.replace("#Shorts", "#Reels") for l in lines]
     for i in range(len(lines) - 1, -1, -1):
@@ -116,6 +122,7 @@ def main():
     user_id = os.environ.get("IG_USER_ID", "").strip()
     dry = os.environ.get("DRY", "no") == "yes"
     max_age = float(os.environ.get("MAX_AGE_HOURS", "30"))
+    max_posts = int(os.environ.get("MAX_POSTS", "5"))
 
     if not token or not user_id:
         print("::notice::IG_TOKEN or IG_USER_ID secret is not set yet, so nothing was posted.")
@@ -134,7 +141,7 @@ def main():
     todo = []
     for rel in gh.releases():
         tag = rel["tag_name"]
-        if not tag.startswith("short-") or tag in SKIP_TAGS or rel.get("draft"):
+        if not TAG_RE.match(tag) or tag in SKIP_TAGS or rel.get("draft"):
             continue
         published = datetime.fromisoformat(rel["published_at"].replace("Z", "+00:00"))
         if now - published > timedelta(hours=max_age):
@@ -146,15 +153,19 @@ def main():
         todo.append(rel)
 
     if not todo:
-        print("No new Short to post.")
+        print("Nothing new to post.")
         return
 
+    posted = 0
     for rel in sorted(todo, key=lambda r: r["published_at"]):
+        if posted >= max_posts:
+            print(f"Posted {posted} already this run; the rest wait for the next run.")
+            break
         tag = rel["tag_name"]
         names = {a["name"]: a for a in rel["assets"]}
         mp4 = next((a for n, a in names.items() if n.endswith(".mp4")), None)
         txt = next((a for n, a in names.items() if n.endswith(".txt")), None)
-        thumb = next((a for n, a in names.items() if n.endswith("-thumbnail.jpg")), None)
+        thumb = next((a for n, a in names.items() if n.endswith("-thumbnail.jpg") or n == "cover.jpg"), None)
         if not mp4 or not txt:
             print(f"{tag}: missing .mp4 or .txt, skipping.")
             continue
@@ -192,6 +203,7 @@ def main():
 
         media_id = ig.post(f"{user_id}/media_publish", creation_id=container)["id"]
         gh.add_marker(rel, f"{media_id}\n")
+        posted += 1
         print(f"::notice::Posted {tag} to @{me.get('username')} as media {media_id}")
 
 

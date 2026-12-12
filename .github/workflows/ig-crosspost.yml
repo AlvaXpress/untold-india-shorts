@@ -10,6 +10,7 @@ on:
     - cron: "47 15 * * *"   # 7:47 pm Dubai
     - cron: "47 16 * * *"   # backup, skips if already posted
     - cron: "17 18 * * *"   # backup, skips if already posted
+    - cron: "7 4 * * *"     # next-morning catch-up (8:07 am Dubai) if GitHub skipped the evening timers
   workflow_dispatch:
     inputs:
       dry:
