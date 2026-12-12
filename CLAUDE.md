@@ -15,7 +15,7 @@
    - Site link is alvax.in plus WhatsApp +91 89715 92040. UPI only; no Cash on Delivery.
    - Facts: DTF print; 180 GSM tees, 220 GSM oversized, 320 GSM hoodies.
 
-3. **Instagram cross-post to desmon_alva:**
+3. **Instagram cross-post to desmon_alva: STOPPED 2026-12-12** (owner: desmon_alva gets ONLY Jesus story reels; `ig-crosspost.yml` is disabled, don't re-enable). Old notes:
    - `ig-crosspost.yml` (7:47 pm Dubai, backups 8:47 and 10:17 pm) posts each new `short-*` release as a Reel to the owner's personal Instagram desmon_alva with `tools/ig_crosspost.py` (Instagram Graph API).
    - Double-post guard: an `ig-posted.txt` asset is added to the release after posting; the same title already on Instagram also counts as posted.
    - Secrets IG_TOKEN (Facebook Page token, never expires; or an Instagram-login token starting "IG", which expires in 60 days) and IG_USER_ID. Without them the job just skips.
