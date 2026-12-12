@@ -273,6 +273,9 @@ def load_story(path):
     global SCENES, OUT, SEED
     import json
     st = json.loads(Path(path).read_text(encoding="utf-8"))
+    sys.path.insert(0, str(HERE.parent))
+    from jesus_names import fix_story  # Bible names only, Hindi Bible spelling (owner rule)
+    st = fix_story(st)
     SCENES = st["scenes"]
     OUT = Path("out/jesus") / st["id"]
     SEED = 9000 + sum(map(ord, st["id"])) * 10
