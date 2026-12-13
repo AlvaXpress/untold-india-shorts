@@ -191,7 +191,7 @@ def text_layer(s):
             tf.set_variation_by_name("Bold")
         except Exception:
             pass
-        t = "JOY  •  PEACE  •  HOPE"
+        t = s.get("tag") or "JOY  •  PEACE  •  HOPE"
         d.text(((W - d.textlength(t, font=tf)) / 2, y + 20), t, font=tf, fill=GOLD, stroke_width=3, stroke_fill=(10, 8, 20))
     return lay
 
@@ -268,6 +268,39 @@ def render():
     print("done", OUT / "jesus_reel.mp4")
 
 
+def add_verse(st):
+    """Owner rule 2026-12-13: every reel carries an inspiring theme and one Bible verse, quoted word for word
+    from the Hindi Bible file (tools/hindi_bible.py), never written by AI. The verse is read aloud on a
+    "Aaj ka vachan" scene just before the end scene, and is added to the caption."""
+    global SCENES
+    ref = st.get("verse")
+    if not ref:
+        return
+    from hindi_bible import verse, label, spoken
+    text = verse(ref)
+    hi, roman = label(ref)
+    theme, theme_hi = st.get("theme", ""), st.get("theme_hi", "")
+    scene = {
+        "prompt": "an old open Bible book on a wooden table, soft golden morning light through a window, "
+                  "warm glowing rays, peaceful and reverent, shallow depth of field, no readable text",
+        "vo": f"{spoken(ref)}। {text}",
+        "text": f"Aaj ka vachan\n*{roman}*",
+        "verse": True,
+    }
+    if not any(s.get("verse") for s in SCENES):
+        SCENES.insert(len(SCENES) - 1, scene)
+    for s in SCENES:
+        if s.get("end") and theme:
+            s["tag"] = theme.upper()
+    cap = st["caption"]
+    if "📖" not in cap:
+        head, _, rest = cap.partition("\n\n")
+        extra = f"📖 \"{text}\"\n— {hi}"
+        if theme:
+            extra = f"✨ Aaj ka sandesh: {theme} ({theme_hi})\n\n" + extra
+        st["caption"] = f"{head}\n\n{extra}\n\n{rest}"[:2200]
+
+
 def load_story(path):
     """Use a story file from content/jesus/queue instead of the built-in Christmas story."""
     global SCENES, OUT, SEED
@@ -277,6 +310,7 @@ def load_story(path):
     from jesus_names import fix_story  # Bible names only, Hindi Bible spelling (owner rule)
     st = fix_story(st)
     SCENES = st["scenes"]
+    add_verse(st)
     OUT = Path("out/jesus") / st["id"]
     SEED = 9000 + sum(map(ord, st["id"])) * 10
     OUT.mkdir(parents=True, exist_ok=True)

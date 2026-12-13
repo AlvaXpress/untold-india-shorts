@@ -20,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from jesus_names import fix_story  # noqa: E402
+from hindi_bible import passage, verse  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 J = ROOT / "content" / "jesus"
@@ -81,8 +82,15 @@ def example():
 def prompt(t):
     return f"""You write a short Instagram Reel story (Hindi voice-over, Hinglish on-screen text) for a Christian
 faith account in India. Story: {t['topic']} ({t['ref']}).
+Inspiring theme of this reel: {t.get('theme', '')} ({t.get('theme_hi', '')}). The whole story builds up to this one
+life lesson, and the last scene gives it as a warm, uplifting message for today.
+The Hindi Bible text of the passage (use ITS words):
+<<<{passage(t['ref'])}>>>
 Rules:
 - Stay faithful to the Bible account in {t['ref']}. Do not invent events, names or quotes that are not in it.
+- BIBLE WORDS: whenever someone speaks (Yeshu, a disciple, an angel...), quote the words exactly as they are in the
+  Hindi Bible text above (you may shorten a quote, never change or add words). Use the Bible's own words for things
+  too (दाखरस, चेले, स्वर्गदूत, सुसमाचार, चंगा...). Do not quote any other verse: the key verse is added separately.
 - NAMES: use only names of people and places that appear in this Bible passage, never an invented name
   (for unnamed people say "ek aadmi", "ek aurat", "ek bachcha" etc.). Write them as the Hindi Bible does:
   voice-over यीशु, मरियम, यूसुफ़, पतरस, यूहन्ना, इलीशिबा, बैतलहम, नासरत, यरूशलेम, गलील; on-screen and
@@ -169,7 +177,11 @@ def build(t, raw, n):
     title = raw["title"].strip()
     cta = (raw.get("cta") or "").strip() or 'Poori kahani dekho aur comment mein "Amen" likho'
     caption = f"{title} 🙏\n\n{cta.rstrip(' 👇')} 👇\n\n(Visuals AI-generated · Bible story · {t['ref']})\n\n{TAGS}"
-    return fix_story({"id": f"{n}-{t['slug']}", "title": title, "caption": caption, "ref": t["ref"], "scenes": sc})
+    d = fix_story({"id": f"{n}-{t['slug']}", "title": title, "caption": caption, "ref": t["ref"], "scenes": sc})
+    if t.get("verse"):
+        verse(t["verse"])  # must exist in the Hindi Bible file
+        d.update(verse=t["verse"], theme=t.get("theme", ""), theme_hi=t.get("theme_hi", ""))
+    return d
 
 
 def recycle(used):
