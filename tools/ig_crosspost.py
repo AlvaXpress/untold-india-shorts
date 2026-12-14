@@ -88,6 +88,30 @@ class GitHub:
         http("POST", url, headers=h, raw=text.encode())
 
 
+def use_page_token(ig):
+    """IG_TOKEN may be a (60-day) Facebook USER token. If a Page linked to this Instagram account is
+    reachable, switch to that Page's token: made from a long-lived user token, it never expires."""
+    try:
+        pages = ig.get("me/accounts", fields="name,access_token,instagram_business_account", limit=100).get("data", [])
+    except SystemExit as e:
+        print("Could not list Facebook Pages (fine for a Page token):", str(e).splitlines()[0])
+        return
+    for p in pages:
+        if (p.get("instagram_business_account") or {}).get("id") == ig.user_id and p.get("access_token"):
+            ig.token = p["access_token"]
+            print(f"Using the never-expiring token of Facebook Page '{p.get('name')}'.")
+            return
+    try:
+        info = ig.get("debug_token", input_token=ig.token).get("data", {})
+        exp = info.get("expires_at") or info.get("data_access_expires_at")
+        if exp:
+            left = (datetime.fromtimestamp(exp, timezone.utc) - datetime.now(timezone.utc)).days
+            msg = f"IG_TOKEN is a user token that expires in {left} days. Link desmon_alva to a Facebook Page so it never expires."
+            print(f"::warning::{msg}" if left < 10 else msg)
+    except SystemExit:
+        pass
+
+
 def make_caption(txt):
     if KIND == "jesus":
         return txt.strip()[:2200]
@@ -129,6 +153,8 @@ def main():
         return
 
     ig = Graph(token, user_id)
+    if not token.startswith("IG"):
+        use_page_token(ig)
     gh = GitHub(os.environ["GITHUB_TOKEN"], os.environ["GITHUB_REPOSITORY"])
 
     me = ig.get(user_id, fields="username")
