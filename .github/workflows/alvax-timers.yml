@@ -1,0 +1,48 @@
+# Backup timers for the @alvax.in jobs in AlvaXpress/alvaxpress-autopost (desmon approved, 14 Dec 2026).
+# Since 13 Dec 2026 GitHub stopped firing scheduled runs in that repo (manual runs still work), while schedules here
+# keep firing. This job starts those workflows at their usual times. Each one has its own "already posted" guard,
+# so if autopost's own timers come back nothing goes out twice.
+# Needs secret AUTOPOST_TOKEN: a fine-grained token with access to alvaxpress-autopost only, permission
+# "Actions: Read and write". Without it the job just says so and stops (no failure email).
+name: alvax.in timers
+on:
+  schedule:
+    - cron: "12 14 * * *"          # Challenge reel, ~7:42 pm India
+    - cron: "12 15 * * *"          # Challenge reel backup (skips if posted)
+    - cron: "42 16 * * *"          # Challenge reel last backup
+    - cron: "12 16 * * 0,3"        # Shop guide, Wed + Sun
+    - cron: "37 16 * * 0,3"        # Shop guide backup
+    - cron: "45 3,6,9,12,15 * * *" # Comment replies
+    - cron: "25 */3 * * *"         # Inventory update
+    - cron: "42 4 * * *"           # Daily growth stats
+    - cron: "5 2 1 * *"            # Monthly keep-alive
+  workflow_dispatch:
+    inputs:
+      which:
+        description: "Workflow file in alvaxpress-autopost to start now (e.g. challengereel.yml)"
+        default: ""
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Start the alvax.in job
+        env:
+          GH_TOKEN: ${{ secrets.AUTOPOST_TOKEN }}
+          S: ${{ github.event.schedule }}
+          WHICH: ${{ github.event.inputs.which }}
+        run: |
+          [ -n "$GH_TOKEN" ] || { echo "AUTOPOST_TOKEN secret not set - nothing to do."; exit 0; }
+          R=AlvaXpress/alvaxpress-autopost; ARGS=()
+          case "$S" in
+            "12 14 * * *"|"12 15 * * *"|"42 16 * * *") W=challengereel.yml; ARGS=(-f "inputs[dry]=no") ;;
+            "12 16 * * 0,3"|"37 16 * * 0,3") W=shop-guide.yml ;;
+            "45 3,6,9,12,15 * * *") W=ig-reply.yml ;;
+            "25 */3 * * *") W=inventory-update.yml ;;
+            "42 4 * * *") W=growth-stats.yml ;;
+            "5 2 1 * *") W=keep-alive.yml ;;
+            *) W="$WHICH"; [ "$W" = challengereel.yml ] && ARGS=(-f "inputs[dry]=no") ;;
+          esac
+          [ -n "$W" ] || { echo "nothing picked"; exit 0; }
+          echo "Starting $W"
+          gh api -X POST repos/$R/actions/workflows/$W/dispatches -f ref=main "${ARGS[@]}"

@@ -28,6 +28,8 @@
    - Theme + verse (owner rule 2026-12-13: inspirational topics, Bible names and Bible words only): every story has `theme`/`theme_hi` (Vishwas, Maafi, Himmat, Prem...) and `verse` (English ref). `make.py` adds an "Aaj ka vachan" scene before the end scene that reads the verse word for word from `content/jesus/hindi_bible.json.gz` (Hindi O.V., via `tools/hindi_bible.py`), shows the theme on the end card and puts verse + theme in the caption. Verses are never AI-written; `topics.json` holds a hand-checked verse per topic, and the refill prompt gives Gemini the Hindi passage so spoken lines use the Bible's own words. Note: that Hindi file is off by one verse in John 2, so check any new verse ref by printing it (`python3 tools/hindi_bible.py "Luke 2:10"`).
    - Names (owner rule 2026-12-12): only names that appear in the Bible passage, never invented ones, spelled as the Hindi Bible does (voice: यीशु, मरियम, यूसुफ़, पतरस...; on-screen/title: Yeshu, Mariyam, Yusuf, Patras...). `tools/jesus_names.py` fixes English forms automatically; image prompts stay English.
 
+5. **alvax.in backup timers** (`alvax-timers.yml`, desmon approved 14 Dec 2026): GitHub stopped firing scheduled runs in AlvaXpress/alvaxpress-autopost on 13 Dec, so this repo starts its jobs (challenge reel, shop guide, ig-reply, inventory, growth stats, keep-alive) at their usual times with secret AUTOPOST_TOKEN (fine-grained, autopost only, Actions read/write). Those jobs skip if already posted.
+
 ## Rules
 - Free only. This repo is public, so GitHub minutes are free.
 - The owner types all tokens and secrets himself. Secrets here: CF_ACCOUNT_ID, CF_AI_TOKEN, YT_*, GEMINI_API_KEY, IG_TOKEN, IG_USER_ID.
