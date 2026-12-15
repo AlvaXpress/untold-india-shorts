@@ -7,38 +7,45 @@
    "prompt": "a blind beggar in a worn cloak sitting by the dusty roadside outside the gates of ancient Jericho, eyes closed",
    "vo": "यरीहो के बाहर, सड़क किनारे एक अंधा भिखारी बैठा था। उसका नाम था बरतिमाई।",
    "text": "Ek *andha bhikhari*...\nnaam Bartimai",
-   "big": true
+   "big": true,
+   "vo_kn": "ಯೆರಿಕೋವಿನ ಹೊರಗೆ, ದಾರಿಯ ಬದಿಯಲ್ಲಿ ಒಬ್ಬ ಕುರುಡ ಭಿಕ್ಷುಕನು ಕೂತಿದ್ದನು. ಅವನ ಹೆಸರು ಬಾರ್ತಿಮಾಯ."
   },
   {
    "prompt": "a crowd passing by on the road with dust in the air, the beggar turning his head to listen",
    "vo": "उसने सुना, यीशु इसी रास्ते से जा रहे हैं।",
-   "text": "Usne suna...\n*Yeshu aa rahe hain*"
+   "text": "Usne suna...\n*Yeshu aa rahe hain*",
+   "vo_kn": "ಯೇಸು ಇದೇ ದಾರಿಯಲ್ಲಿ ಬರುತ್ತಿದ್ದಾರೆ ಎಂದು ಅವನು ಕೇಳಿದನು."
   },
   {
    "prompt": "the blind beggar shouting with hands raised, people around telling him to be quiet",
    "vo": "वह ज़ोर से चिल्लाया, यीशु, मुझ पर दया कीजिए! लोगों ने उसे चुप कराया, पर वह और ज़ोर से पुकारने लगा।",
-   "text": "\"Yeshu, *mujh par daya karo!*\""
+   "text": "\"Yeshu, *mujh par daya karo!*\"",
+   "vo_kn": "ಅವನು ಗಟ್ಟಿಯಾಗಿ ಕೂಗಿದನು, ಯೇಸುವೇ, ನನ್ನ ಮೇಲೆ ಕನಿಕರಿಸು! ಜನರು ಅವನನ್ನು ಸುಮ್ಮನಿರಿಸಿದರು, ಆದರೆ ಅವನು ಇನ್ನೂ ಹೆಚ್ಚಾಗಿ ಕೂಗಿದನು."
   },
   {
    "prompt": "Jesus (a Middle Eastern man with shoulder-length dark brown hair and a short beard, kind eyes, white robe with a red sash) stopping on the road and turning towards the blind man with compassion",
    "vo": "यीशु रुक गए, और पूछा, तुम क्या चाहते हो कि मैं तुम्हारे लिए करूँ?",
-   "text": "\"Tum kya chahte ho?\""
+   "text": "\"Tum kya chahte ho?\"",
+   "vo_kn": "ಯೇಸು ನಿಂತು ಕೇಳಿದರು, ನಾನು ನಿನಗೆ ಏನು ಮಾಡಬೇಕೆಂದು ಬಯಸುತ್ತೀ?"
   },
   {
    "prompt": "Jesus (a Middle Eastern man with shoulder-length dark brown hair and a short beard, kind eyes, white robe with a red sash) gently touching the eyes of the kneeling blind man, soft golden light",
    "vo": "उसने कहा, प्रभु, मैं देखना चाहता हूँ। यीशु बोले, जा, तेरे विश्वास ने तुझे चंगा किया।",
-   "text": "\"*Tere vishwas* ne\ntujhe changa kiya\""
+   "text": "\"*Tere vishwas* ne\ntujhe changa kiya\"",
+   "vo_kn": "ಅವನು ಹೇಳಿದನು, ಗುರುವೇ, ನಾನು ದೃಷ್ಟಿಯನ್ನು ಹೊಂದಬೇಕು. ಯೇಸು ಹೇಳಿದರು, ಹೋಗು, ನಿನ್ನ ನಂಬಿಕೆಯೇ ನಿನ್ನನ್ನು ಸ್ವಸ್ಥಪಡಿಸಿದೆ."
   },
   {
    "prompt": "the healed man opening his eyes with tears of joy, seeing the sunlight for the first time, close-up",
    "vo": "और उसी पल, उसकी आँखें खुल गईं!",
-   "text": "Aur usi pal...\n*aankhen khul gayi!*"
+   "text": "Aur usi pal...\n*aankhen khul gayi!*",
+   "vo_kn": "ಅದೇ ಕ್ಷಣ, ಅವನ ಕಣ್ಣುಗಳು ತೆರೆದವು!"
   },
   {
    "prompt": "the healed man joyfully following Jesus and the crowd down the road at golden hour",
    "vo": "जब कोई आपको चुप कराए, तब भी प्रार्थना मत छोड़िए। अपनी प्रार्थना कमेंट में लिखिए, हम आपके लिए दुआ करेंगे।",
    "text": "Prarthana *mat chhodo*\nComment mein likho",
-   "end": true
+   "end": true,
+   "vo_kn": "ಯಾರಾದರೂ ನಿಮ್ಮನ್ನು ಸುಮ್ಮನಿರಿಸಿದರೂ, ಪ್ರಾರ್ಥನೆಯನ್ನು ಬಿಡಬೇಡಿ. ನಿಮ್ಮ ಪ್ರಾರ್ಥನೆಯನ್ನು ಕಾಮೆಂಟ್‌ನಲ್ಲಿ ಬರೆಯಿರಿ, ನಾವು ನಿಮಗಾಗಿ ಪ್ರಾರ್ಥಿಸುತ್ತೇವೆ."
   }
  ],
  "verse": "Mark 10:52",

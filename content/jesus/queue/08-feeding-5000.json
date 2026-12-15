@@ -7,38 +7,45 @@
    "prompt": "a huge crowd of thousands of people sitting on green grassy hills by the Sea of Galilee in late afternoon light",
    "vo": "हज़ारों लोग दिन भर यीशु को सुनते रहे। शाम हो गई, और सब भूखे थे।",
    "text": "Hazaaron log...\naur sab *bhookhe*",
-   "big": true
+   "big": true,
+   "vo_kn": "ಸಾವಿರಾರು ಜನರು ದಿನವಿಡೀ ಯೇಸುವಿನ ಮಾತನ್ನು ಕೇಳುತ್ತಿದ್ದರು. ಸಂಜೆಯಾಯಿತು, ಎಲ್ಲರೂ ಹಸಿದಿದ್ದರು."
   },
   {
    "prompt": "worried disciples talking together, looking at the large crowd, sunset",
    "vo": "चेलों ने कहा, इन्हें भेज दीजिए, हमारे पास इतना खाना कहाँ?",
-   "text": "\"Itna khaana\n*kahan se laayein?*\""
+   "text": "\"Itna khaana\n*kahan se laayein?*\"",
+   "vo_kn": "ಶಿಷ್ಯರು ಹೇಳಿದರು, ಇವರನ್ನು ಕಳುಹಿಸಿಬಿಡು, ಇಷ್ಟು ಜನರಿಗೆ ನಮ್ಮ ಬಳಿ ಆಹಾರ ಎಲ್ಲಿದೆ?"
   },
   {
    "prompt": "a small boy holding a basket with five small round loaves of bread and two fish, offering it with a smile",
    "vo": "एक छोटा लड़का आगे आया। उसके पास बस पाँच रोटियाँ और दो मछलियाँ थीं।",
-   "text": "Ek bachcha...\n*5 roti, 2 machhli*"
+   "text": "Ek bachcha...\n*5 roti, 2 machhli*",
+   "vo_kn": "ಒಬ್ಬ ಹುಡುಗನು ಮುಂದೆ ಬಂದನು. ಅವನ ಬಳಿ ಕೇವಲ ಐದು ರೊಟ್ಟಿಗಳು ಮತ್ತು ಎರಡು ಮೀನುಗಳಿದ್ದವು."
   },
   {
    "prompt": "Jesus (a Middle Eastern man with shoulder-length dark brown hair and a short beard, kind eyes, white robe with a red sash) lifting the bread towards heaven and giving thanks, golden sunset rays",
    "vo": "यीशु ने उन्हें लिया, स्वर्ग की ओर देखा, और धन्यवाद दिया।",
-   "text": "Yeshu ne\n*dhanyavaad* diya"
+   "text": "Yeshu ne\n*dhanyavaad* diya",
+   "vo_kn": "ಯೇಸು ಅವುಗಳನ್ನು ತೆಗೆದುಕೊಂಡು, ಪರಲೋಕದ ಕಡೆಗೆ ನೋಡಿ, ಸ್ತೋತ್ರ ಮಾಡಿದರು."
   },
   {
    "prompt": "disciples passing baskets of bread and fish through the huge seated crowd, people eating joyfully",
    "vo": "और फिर बाँटना शुरू हुआ... रोटियाँ ख़त्म ही नहीं हो रही थीं!",
-   "text": "Roti *khatam hi nahi*\nho rahi thi!"
+   "text": "Roti *khatam hi nahi*\nho rahi thi!",
+   "vo_kn": "ಆಮೇಲೆ ಹಂಚಲು ಪ್ರಾರಂಭವಾಯಿತು... ರೊಟ್ಟಿಗಳು ಮುಗಿಯುತ್ತಲೇ ಇರಲಿಲ್ಲ!"
   },
   {
    "prompt": "twelve wicker baskets full of leftover bread pieces lined up on the grass at sunset",
    "vo": "पाँच हज़ार से ज़्यादा लोगों ने पेट भरकर खाया, और बारह टोकरियाँ बच गईं।",
-   "text": "5000 log khaaye...\n*12 tokriyan* bach gayi"
+   "text": "5000 log khaaye...\n*12 tokriyan* bach gayi",
+   "vo_kn": "ಐದು ಸಾವಿರಕ್ಕೂ ಹೆಚ್ಚು ಜನರು ತೃಪ್ತಿಯಾಗಿ ಊಟಮಾಡಿದರು, ಹನ್ನೆರಡು ಬುಟ್ಟಿಗಳು ಉಳಿದವು."
   },
   {
    "prompt": "a small boy's hands holding bread and fish in warm light, close-up",
    "vo": "आपके पास जो थोड़ा भी है, उसे परमेश्वर के हाथ में दीजिए। वह उसे बहुत बना देंगे। आमीन?",
    "text": "Thoda bhi *bahut* ban jaata hai\nAmen?",
-   "end": true
+   "end": true,
+   "vo_kn": "ನಿಮ್ಮ ಬಳಿ ಇರುವುದು ಸ್ವಲ್ಪವೇ ಆಗಿದ್ದರೂ, ಅದನ್ನು ದೇವರ ಕೈಗೆ ಕೊಡಿ. ಆತನು ಅದನ್ನು ಬಹಳವಾಗಿ ಮಾಡುವನು. ಆಮೆನ್?"
   }
  ],
  "verse": "John 6:35",

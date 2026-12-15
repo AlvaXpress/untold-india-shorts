@@ -7,38 +7,45 @@
    "prompt": "a humble lantern-lit stable in Bethlehem at night, a great bright star shining above, silent snowy-blue sky",
    "vo": "बैतलहम की वह रात बहुत शांत थी... और आसमान में एक तारा चमक रहा था।",
    "text": "Baitlaham ki woh *raat*...\nek *chamakta taara*",
-   "big": true
+   "big": true,
+   "vo_kn": "ಬೇತ್ಲೆಹೇಮಿನ ಆ ರಾತ್ರಿ ಬಹಳ ಶಾಂತವಾಗಿತ್ತು... ಆಕಾಶದಲ್ಲಿ ಒಂದು ನಕ್ಷತ್ರ ಹೊಳೆಯುತ್ತಿತ್ತು."
   },
   {
    "prompt": "Mary in a blue veil holding a newborn baby wrapped in white swaddling cloths, Joseph kneeling beside her, warm lantern light, stable",
    "vo": "उसी रात मरियम ने एक बेटे को जन्म दिया।",
-   "text": "Usi raat janme...\n*Yeshu*"
+   "text": "Usi raat janme...\n*Yeshu*",
+   "vo_kn": "ಅದೇ ರಾತ್ರಿ ಮರಿಯಳು ಒಬ್ಬ ಮಗನನ್ನು ಹೆತ್ತಳು."
   },
   {
    "prompt": "newborn baby Jesus lying in a wooden manger filled with hay, wrapped in white cloths, soft golden glow around him, animals watching gently",
    "vo": "उन्होंने बालक को कपड़े में लपेटकर चरनी में लिटाया।",
-   "text": "Raja ka *janm*...\njaanwaron ki *charni* mein"
+   "text": "Raja ka *janm*...\njaanwaron ki *charni* mein",
+   "vo_kn": "ಅವರು ಮಗುವನ್ನು ಬಟ್ಟೆಗಳಿಂದ ಸುತ್ತಿ ಗೋದಲಿಯಲ್ಲಿ ಮಲಗಿಸಿದರು."
   },
   {
    "prompt": "close-up of Mary's gentle face looking at her baby with love, tears of joy, golden light",
    "vo": "दुनिया का राजा किसी महल में नहीं, एक साधारण अस्तबल में आया।",
-   "text": "Mahal nahi...\nek *saadharan* astabal"
+   "text": "Mahal nahi...\nek *saadharan* astabal",
+   "vo_kn": "ಲೋಕದ ರಾಜನು ಅರಮನೆಯಲ್ಲಲ್ಲ, ಒಂದು ಸಾಧಾರಣ ಗೋದಲಿಯಲ್ಲಿ ಬಂದನು."
   },
   {
    "prompt": "Joseph holding a lantern, looking at the baby in awe, an ox and donkey nearby, peaceful stable",
    "vo": "यूसुफ़ ने बालक का नाम यीशु रखा, जैसा फ़रिश्ते ने कहा था।",
-   "text": "Naam rakha *Yeshu*"
+   "text": "Naam rakha *Yeshu*",
+   "vo_kn": "ದೂತನು ಹೇಳಿದಂತೆಯೇ, ಮಗುವಿಗೆ ಯೇಸು ಎಂದು ಹೆಸರಿಟ್ಟರು."
   },
   {
    "prompt": "the bright star of Bethlehem shining over the stable, light beams falling on the manger, peaceful night landscape",
    "vo": "यीशु प्रेम, माफ़ी और उम्मीद लेकर आए, हर इंसान के लिए।",
-   "text": "*Pyaar*. *Maafi*. *Ummeed*."
+   "text": "*Pyaar*. *Maafi*. *Ummeed*.",
+   "vo_kn": "ಯೇಸು ಪ್ರತಿಯೊಬ್ಬರಿಗಾಗಿ ಪ್ರೀತಿ, ಕ್ಷಮೆ ಮತ್ತು ನಿರೀಕ್ಷೆಯನ್ನು ತಂದರು."
   },
   {
    "prompt": "the holy family in the stable, Mary holding baby Jesus, Joseph beside them, warm golden light, joyful and peaceful Christmas night",
    "vo": "मेरी क्रिसमस! इस क्रिसमस आप किसके लिए दुआ करेंगे? कमेंट में नाम लिखिए।",
    "text": "*Merry Christmas!* 🎄\nComment mein *naam* likho",
-   "end": true
+   "end": true,
+   "vo_kn": "ಕ್ರಿಸ್ಮಸ್ ಶುಭಾಶಯಗಳು! ಈ ಕ್ರಿಸ್ಮಸ್‌ಗೆ ನೀವು ಯಾರಿಗಾಗಿ ಪ್ರಾರ್ಥಿಸುವಿರಿ? ಕಾಮೆಂಟ್‌ನಲ್ಲಿ ಹೆಸರು ಬರೆಯಿರಿ."
   }
  ],
  "verse": "John 3:16",

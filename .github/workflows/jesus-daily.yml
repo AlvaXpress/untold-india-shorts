@@ -15,6 +15,16 @@ on:
       story:
         description: story file name in content/jesus/queue (empty = next)
         default: ''
+      lang:
+        description: "Voice-over language (auto = Kannada on odd days, Hindi on even days; subtitles always Hinglish)"
+        default: auto
+        type: choice
+        options: ["auto", "hi", "kn"]
+      sample:
+        description: "Sample only? (yes = make a test reel as release jesus-sample-*, never posted, story stays in the queue)"
+        default: "no"
+        type: choice
+        options: ["no", "yes"]
       post:
         description: "Post to Instagram? (no = make only, dry = only show what would post)"
         default: "dry"
@@ -44,6 +54,21 @@ jobs:
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           day=$(TZ=Asia/Dubai date +%Y%m%d)
+          # Voice-over language (owner rule 2026-12-15): Kannada one day, Hindi the next (16 Dec 2026 = Kannada).
+          lang="${{ github.event.inputs.lang }}"
+          if [ -z "$lang" ] || [ "$lang" = auto ]; then
+            n=$(( $(TZ=Asia/Dubai date -d "$(TZ=Asia/Dubai date +%F) 12:00" +%s) / 86400 ))
+            if [ $(( n % 2 )) -eq 1 ]; then lang=kn; else lang=hi; fi
+          fi
+          echo "lang=$lang" >> $GITHUB_OUTPUT; echo "voice-over language: $lang"
+          if [ "${{ github.event.inputs.sample }}" = yes ]; then
+            f="${{ github.event.inputs.story }}"
+            [ -z "$f" ] && f=$(ls content/jesus/queue/*.json | LC_ALL=C sort | head -1 | xargs basename)
+            id=$(basename "$f" .json)
+            echo "file=content/jesus/queue/$f" >> $GITHUB_OUTPUT; echo "id=$id" >> $GITHUB_OUTPUT
+            echo "tag=jesus-sample-$lang-$id" >> $GITHUB_OUTPUT; echo "sample=1" >> $GITHUB_OUTPUT
+            exit 0
+          fi
           if [ -z "${{ github.event.inputs.story }}" ] && gh release list -R ${{ github.repository }} -L 30 --json tagName -q '.[].tagName' | grep -q "^jesus-$day-"; then
             echo "today's reel already made"; echo "skip=1" >> $GITHUB_OUTPUT; exit 0
           fi
@@ -65,21 +90,25 @@ jobs:
         env:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+          JESUS_LANG: ${{ steps.pick.outputs.lang }}
         run: python tools/jesus_reel/make.py images ${{ steps.pick.outputs.file }}
       - if: steps.pick.outputs.skip != '1'
+        env: {JESUS_LANG: "${{ steps.pick.outputs.lang }}"}
         run: python tools/jesus_reel/make.py render ${{ steps.pick.outputs.file }}
       - if: steps.pick.outputs.skip != '1'
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           d=out/jesus/${{ steps.pick.outputs.id }}
+          [ "${{ steps.pick.outputs.sample }}" = 1 ] && gh release delete ${{ steps.pick.outputs.tag }} --cleanup-tag -y -R ${{ github.repository }} 2>/dev/null || true
           gh release create ${{ steps.pick.outputs.tag }} $d/jesus_reel.mp4 $d/cover.jpg $d/caption.txt -R ${{ github.repository }} \
             --title "Jesus reel: $(cat $d/title.txt)" --notes "Made $(date -u). Posted to desmon_alva by this workflow." --prerelease
+          [ "${{ steps.pick.outputs.sample }}" = 1 ] && { echo "sample made, story stays in the queue"; exit 0; }
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git pull --rebase -q || true
           if [ -f content/jesus/done/${{ steps.pick.outputs.id }}.json ]; then git rm -q ${{ steps.pick.outputs.file }}; else git mv ${{ steps.pick.outputs.file }} content/jesus/done/; fi
           git commit -m "Jesus reel made: ${{ steps.pick.outputs.id }}" && git push
       - name: Post to Instagram desmon_alva
-        if: github.event_name == 'schedule' || github.event.inputs.post != 'no'
+        if: github.event_name == 'schedule' || (github.event.inputs.post != 'no' && github.event.inputs.sample != 'yes')
         env:
           KIND: jesus
           MAX_POSTS: "1"

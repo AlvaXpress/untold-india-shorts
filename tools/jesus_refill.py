@@ -30,6 +30,7 @@ BATCH = int(os.environ.get("BATCH", "7"))
 JESUS = "a Middle Eastern man with shoulder-length dark brown hair and a short beard, kind eyes, white robe with a red sash"
 TAGS = "#Jesus #Yeshu #BibleStory #JesusLovesYou #Faith #Christian #Prayer #Hinglish #ReelsIndia #Amen"
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
+KANNADA = re.compile(r"[\u0C80-\u0CFF]")
 
 
 def load_used():
@@ -101,13 +102,16 @@ Rules:
   mood). No text in the picture. Whenever Jesus appears, describe him exactly as "Jesus ({JESUS})".
   Never show God the Father as a person. No blood or gore.
 - "vo": 1 or 2 short, natural spoken Hindi sentences in Devanagari (Hindustani, not heavy Sanskrit).
+- "vo_kn": the same narration in natural, simple spoken Kannada (Kannada script), used on Kannada days. Names
+  as the Kannada Bible writes them (ಯೇಸು, ಮರಿಯಳು, ಯೋಸೇಫ, ಪೇತ್ರ, ಯೋಹಾನ, ಬೇತ್ಲೆಹೇಮ್, ನಜರೇತ್, ಯೆರೂಸಲೇಮ್, ಗಲಿಲಾಯ);
+  spoken lines use the Kannada Bible's wording where you know it.
 - "text": the on-screen line in Hinglish (Hindi in Roman letters), 2 short lines separated by \\n, at most about
   26 characters per line, with 1 to 3 key words wrapped in *stars*.
 - Scene 1 is a strong hook and has "big": true. The last scene has "end": true and gives a clear, positive life
   message from the story plus a question asking viewers to comment.
 - "title": catchy Hinglish title under 70 characters, like "Jab paani ban gaya sabse achhi wine | Yeshu ka pehla chamatkar".
 - "cta": one short Hinglish line inviting a comment, e.g. Poori kahani dekho aur comment mein "Amen" likho
-Return ONLY a JSON object: {{"title": ..., "cta": ..., "scenes": [{{"prompt": ..., "vo": ..., "text": ...}}, ...]}}
+Return ONLY a JSON object: {{"title": ..., "cta": ..., "scenes": [{{"prompt": ..., "vo": ..., "vo_kn": ..., "text": ...}}, ...]}}
 Example of the style (a different story):
 {example()}"""
 
@@ -164,6 +168,8 @@ def check(s):
             p.append(f"scene {i} text too long")
         if re.search(r"\bjesus\b", x["prompt"], re.I) and "shoulder-length" not in x["prompt"]:
             x["prompt"] = re.sub(r"\bJesus\b", f"Jesus ({JESUS})", x["prompt"], count=1)
+        if x.get("vo_kn") and not KANNADA.search(x["vo_kn"]):
+            x.pop("vo_kn")  # not Kannada: this story just stays Hindi on Kannada days
         words += len(x["vo"].split())
     if not 50 <= words <= 140:
         p.append(f"{words} voice words")
@@ -172,6 +178,9 @@ def check(s):
 
 def build(t, raw, n):
     sc = [{"prompt": x["prompt"].strip(), "vo": x["vo"].strip(), "text": x["text"].strip()} for x in raw["scenes"]]
+    if all((x.get("vo_kn") or "").strip() for x in raw["scenes"]):
+        for a, x in zip(sc, raw["scenes"]):
+            a["vo_kn"] = x["vo_kn"].strip()
     sc[0]["big"] = True
     sc[-1]["end"] = True
     title = raw["title"].strip()

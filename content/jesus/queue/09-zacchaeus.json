@@ -7,38 +7,45 @@
    "prompt": "an ancient busy street of Jericho with a large crowd gathered, palm trees, bright day",
    "vo": "यरीहो शहर में भीड़ उमड़ पड़ी थी। यीशु आ रहे थे।",
    "text": "Yariho mein *bheed*...\nYeshu aa rahe the",
-   "big": true
+   "big": true,
+   "vo_kn": "ಯೆರಿಕೋ ಪಟ್ಟಣದಲ್ಲಿ ದೊಡ್ಡ ಜನಸಮೂಹ ಕೂಡಿತ್ತು. ಯೇಸು ಬರುತ್ತಿದ್ದರು."
   },
   {
    "prompt": "a short wealthy tax collector in fine robes trying to see over the tall crowd, frustrated",
    "vo": "जक्कई, एक अमीर टैक्स वसूलने वाला, जिससे सब नफ़रत करते थे, कद में छोटा था।",
-   "text": "Zakkai... *chhota kad*,\nsab nafrat karte the"
+   "text": "Zakkai... *chhota kad*,\nsab nafrat karte the",
+   "vo_kn": "ಜಕ್ಕಾಯನು, ಸುಂಕದವರಲ್ಲಿ ಮುಖ್ಯಸ್ಥನೂ ಐಶ್ವರ್ಯವಂತನೂ ಆಗಿದ್ದನು, ಆದರೆ ಅವನು ಕುಳ್ಳನಾಗಿದ್ದನು."
   },
   {
    "prompt": "the short man climbing a large sycamore fig tree beside the road, determined",
    "vo": "उसने हार नहीं मानी। वह दौड़कर एक पेड़ पर चढ़ गया।",
-   "text": "Haar nahi maani...\n*ped par chadh gaya*"
+   "text": "Haar nahi maani...\n*ped par chadh gaya*",
+   "vo_kn": "ಅವನು ಸೋಲೊಪ್ಪಲಿಲ್ಲ. ಮುಂದೆ ಓಡಿ ಒಂದು ಮರವನ್ನು ಹತ್ತಿದನು."
   },
   {
    "prompt": "Jesus (a Middle Eastern man with shoulder-length dark brown hair and a short beard, kind eyes, white robe with a red sash) stopping under the tree and looking up with a warm smile, crowd around",
    "vo": "यीशु रुके, ऊपर देखा, और बोले, जक्कई, जल्दी नीचे आओ, आज मैं तुम्हारे घर रहूँगा।",
-   "text": "\"Zakkai, neeche aao...\n*aaj tumhare ghar* aaunga\""
+   "text": "\"Zakkai, neeche aao...\n*aaj tumhare ghar* aaunga\"",
+   "vo_kn": "ಯೇಸು ನಿಂತು, ಮೇಲೆ ನೋಡಿ ಹೇಳಿದರು, ಜಕ್ಕಾಯನೇ, ಬೇಗ ಇಳಿದು ಬಾ, ಈ ದಿನ ನಾನು ನಿನ್ನ ಮನೆಯಲ್ಲಿ ಇರಬೇಕು."
   },
   {
    "prompt": "the crowd murmuring and frowning, pointing at the tax collector",
    "vo": "लोग बड़बड़ाने लगे, यह तो एक पापी के घर जा रहा है!",
-   "text": "Log bole:\n\"*Paapi ke ghar?*\""
+   "text": "Log bole:\n\"*Paapi ke ghar?*\"",
+   "vo_kn": "ಜನರು ಗುಣುಗುಟ್ಟಿದರು, ಈತನು ಪಾಪಿಯ ಮನೆಗೆ ಹೋಗುತ್ತಿದ್ದಾನೆ!"
   },
   {
    "prompt": "the tax collector joyfully giving bags of coins to poor people at his doorstep",
    "vo": "जक्कई का दिल बदल गया। उसने कहा, मैं आधा धन गरीबों को दूँगा।",
-   "text": "Dil *badal* gaya...\naadha dhan *gareebon* ko"
+   "text": "Dil *badal* gaya...\naadha dhan *gareebon* ko",
+   "vo_kn": "ಜಕ್ಕಾಯನ ಹೃದಯ ಬದಲಾಯಿತು. ಅವನು ಹೇಳಿದನು, ನನ್ನ ಆಸ್ತಿಯಲ್ಲಿ ಅರ್ಧವನ್ನು ಬಡವರಿಗೆ ಕೊಡುತ್ತೇನೆ."
   },
   {
    "prompt": "Jesus (a Middle Eastern man with shoulder-length dark brown hair and a short beard, kind eyes, white robe with a red sash) smiling at a dinner table with the tax collector, warm lamplight",
    "vo": "यीशु किसी को उसके अतीत से नहीं, उसके दिल से देखते हैं। आप भी किसी को दूसरा मौका दीजिए।",
    "text": "Yeshu *dil* dekhte hain\nDoosra mauka do",
-   "end": true
+   "end": true,
+   "vo_kn": "ಯೇಸು ಯಾರನ್ನೂ ಅವರ ಹಿಂದಿನ ಜೀವನದಿಂದ ಅಲ್ಲ, ಅವರ ಹೃದಯದಿಂದ ನೋಡುತ್ತಾರೆ. ನೀವೂ ಯಾರಿಗಾದರೂ ಇನ್ನೊಂದು ಅವಕಾಶ ಕೊಡಿ."
   }
  ],
  "verse": "Luke 19:10",

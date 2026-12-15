@@ -7,38 +7,45 @@
    "prompt": "a Roman herald reading a scroll decree to a crowd in an ancient town square, soldiers, banners, sunny day",
    "vo": "रोम के राजा ने हुक्म दिया: हर कोई अपने पुरखों के शहर जाकर नाम लिखवाए।",
    "text": "Raja ka *hukm*:\nsab apne shehar jao",
-   "big": true
+   "big": true,
+   "vo_kn": "ಚಕ್ರವರ್ತಿಯು ಆಜ್ಞೆ ಕೊಟ್ಟನು: ಪ್ರತಿಯೊಬ್ಬನೂ ತನ್ನ ಊರಿಗೆ ಹೋಗಿ ಹೆಸರು ಬರೆಸಿಕೊಳ್ಳಬೇಕು."
   },
   {
    "prompt": "Joseph in a brown tunic leading a donkey carrying pregnant Mary in a blue veil along a dusty road through hills, long journey, late afternoon",
    "vo": "यूसुफ़ और गर्भवती मरियम नासरत से बैतलहम के लंबे सफ़र पर निकले।",
-   "text": "Nasrat se *Baitlaham*...\nlamba *safar*"
+   "text": "Nasrat se *Baitlaham*...\nlamba *safar*",
+   "vo_kn": "ಯೋಸೇಫನು ಗರ್ಭಿಣಿಯಾಗಿದ್ದ ಮರಿಯಳೊಂದಿಗೆ ನಜರೇತಿನಿಂದ ಬೇತ್ಲೆಹೇಮಿಗೆ ದೀರ್ಘ ಪ್ರಯಾಣ ಹೊರಟನು."
   },
   {
    "prompt": "Mary on the donkey looking tired, Joseph holding the reins, cold wind, rocky desert path, evening sky",
    "vo": "कई दिनों का कठिन रास्ता था, और मरियम के दिन पूरे होने वाले थे।",
-   "text": "Kathin raasta...\naur Mariyam ke *din poore*"
+   "text": "Kathin raasta...\naur Mariyam ke *din poore*",
+   "vo_kn": "ಅನೇಕ ದಿನಗಳ ಕಷ್ಟದ ದಾರಿ, ಮರಿಯಳಿಗೆ ಹೆರಿಗೆಯ ದಿನಗಳು ಹತ್ತಿರವಾಗಿದ್ದವು."
   },
   {
    "prompt": "the crowded ancient town of Bethlehem at night, many travelers, lamps in windows, narrow stone streets",
    "vo": "बैतलहम पहुँचे तो शहर लोगों से भरा हुआ था।",
-   "text": "Baitlaham *bhara* hua tha"
+   "text": "Baitlaham *bhara* hua tha",
+   "vo_kn": "ಬೇತ್ಲೆಹೇಮನ್ನು ತಲುಪಿದಾಗ ಪಟ್ಟಣ ಜನರಿಂದ ತುಂಬಿಹೋಗಿತ್ತು."
   },
   {
    "prompt": "Joseph knocking at the door of an ancient inn, the innkeeper shaking his head, warm light inside, cold night outside",
    "vo": "यूसुफ़ ने हर दरवाज़ा खटखटाया, पर हर जगह से एक ही जवाब मिला: जगह नहीं है।",
-   "text": "Har darwaza:\n*\"Jagah nahi hai\"*"
+   "text": "Har darwaza:\n*\"Jagah nahi hai\"*",
+   "vo_kn": "ಯೋಸೇಫನು ಪ್ರತಿಯೊಂದು ಬಾಗಿಲನ್ನು ತಟ್ಟಿದನು, ಆದರೆ ಎಲ್ಲೆಡೆಯಿಂದ ಒಂದೇ ಉತ್ತರ: ಸ್ಥಳವಿಲ್ಲ."
   },
   {
    "prompt": "a humble stable cave with a wooden manger and hay, oxen and a donkey, a single lantern glowing, starry night",
    "vo": "आख़िर उन्हें जानवरों का एक छोटा सा अस्तबल मिला।",
-   "text": "Mila bas ek *chhota sa astabal*"
+   "text": "Mila bas ek *chhota sa astabal*",
+   "vo_kn": "ಕೊನೆಗೆ ಅವರಿಗೆ ಪಶುಗಳಿರುವ ಒಂದು ಚಿಕ್ಕ ಸ್ಥಳ ಸಿಕ್ಕಿತು."
   },
   {
    "prompt": "Joseph and Mary entering the lantern-lit stable, a bright star beginning to shine above in the night sky, hope",
    "vo": "जहाँ किसी ने जगह नहीं दी, वहीं परमेश्वर ने सबसे बड़ा तोहफ़ा भेजा। कल देखिए आगे की कहानी।",
    "text": "Wahin aaya *sabse bada tohfa*...\n*Kal* dekho aage",
-   "end": true
+   "end": true,
+   "vo_kn": "ಯಾರೂ ಸ್ಥಳ ಕೊಡದ ಅಲ್ಲಿಯೇ, ದೇವರು ಅತಿ ದೊಡ್ಡ ಉಡುಗೊರೆಯನ್ನು ಕಳುಹಿಸಿದನು. ನಾಳೆ ಮುಂದಿನ ಕಥೆ ನೋಡಿ."
   }
  ],
  "verse": "Luke 2:7",

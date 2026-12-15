@@ -20,7 +20,10 @@ HERE = Path(__file__).parent
 OUT = Path("out/jesus")
 W, H, FPS = 1080, 1920, 30
 SCENE_MIN, FADE_S = 4.3, 0.6
-VOICE = os.environ.get("VOICE", "hi-IN-MadhurNeural")
+# Voice-over language (owner rule 2026-12-15): one day Hindi, next day Kannada; on-screen text stays Hinglish.
+LANG = os.environ.get("JESUS_LANG", "hi").strip() or "hi"
+VOICES = {"hi": "hi-IN-MadhurNeural", "kn": "kn-IN-GaganNeural"}  # free Microsoft voices via edge-tts
+VOICE = os.environ.get("VOICE") or VOICES.get(LANG, VOICES["hi"])
 FONTS = Path(os.environ.get("FONT_DIR", str(Path.home() / ".local/share/fonts")))
 GOLD = (255, 205, 80)
 SEED = 7000
@@ -277,13 +280,13 @@ def add_verse(st):
     if not ref:
         return
     from hindi_bible import verse, label, spoken
-    text = verse(ref)
-    hi, roman = label(ref)
+    text = verse(ref, LANG)
+    hi, roman = label(ref, LANG)
     theme, theme_hi = st.get("theme", ""), st.get("theme_hi", "")
     scene = {
         "prompt": "an old open Bible book on a wooden table, soft golden morning light through a window, "
                   "warm glowing rays, peaceful and reverent, shallow depth of field, no readable text",
-        "vo": f"{spoken(ref)}। {text}",
+        "vo": f"{spoken(ref, LANG)}{'.' if LANG == 'kn' else '।'} {text}",
         "text": f"Aaj ka vachan\n*{roman}*",
         "verse": True,
     }
@@ -297,8 +300,26 @@ def add_verse(st):
         head, _, rest = cap.partition("\n\n")
         extra = f"📖 \"{text}\"\n— {hi}"
         if theme:
-            extra = f"✨ Aaj ka sandesh: {theme} ({theme_hi})\n\n" + extra
+            extra = f"✨ Aaj ka sandesh: {theme}{'' if LANG == 'kn' else f' ({theme_hi})'}\n\n" + extra
+        if LANG == "kn":
+            rest = rest.replace("#Hinglish", "#Kannada #KannadaChristian #Hinglish")
         st["caption"] = f"{head}\n\n{extra}\n\n{rest}"[:2200]
+
+
+def use_language(st):
+    """Kannada day: speak each scene's "vo_kn" (Kannada, Bible names as the Kannada Bible spells them).
+    A story without a full Kannada voice-over stays Hindi, so a reel always goes out."""
+    global LANG, VOICE
+    if LANG == "hi":
+        return
+    key = f"vo_{LANG}"
+    if all(s.get(key, "").strip() for s in SCENES):
+        for s in SCENES:
+            s["vo"] = s[key]
+        print(f"Voice-over language: {LANG} ({VOICE})")
+    else:
+        print(f"::notice::{st['id']} has no {key} voice-over, so this reel is in Hindi.")
+        LANG, VOICE = "hi", os.environ.get("VOICE") or VOICES["hi"]
 
 
 def load_story(path):
@@ -310,12 +331,14 @@ def load_story(path):
     from jesus_names import fix_story  # Bible names only, Hindi Bible spelling (owner rule)
     st = fix_story(st)
     SCENES = st["scenes"]
+    use_language(st)
     add_verse(st)
     OUT = Path("out/jesus") / st["id"]
     SEED = 9000 + sum(map(ord, st["id"])) * 10
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "caption.txt").write_text(st["caption"], encoding="utf-8")
     (OUT / "title.txt").write_text(st["title"], encoding="utf-8")
+    (OUT / "lang.txt").write_text(LANG, encoding="utf-8")
 
 
 if __name__ == "__main__":
