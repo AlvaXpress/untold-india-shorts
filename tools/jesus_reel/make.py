@@ -68,9 +68,9 @@ SCENES = [
      "text": "*Merry Christmas*\nAap kiske liye dua karoge?", "end": True},
 ]
 
-MODELS = [("@cf/black-forest-labs/flux-2-dev", (1152, 2048), 28),
-          ("@cf/black-forest-labs/flux-2-klein-9b", (1152, 2048), None),
-          ("@cf/black-forest-labs/flux-1-schnell", None, 8)]
+# desmon 20 Dec 2026: Cloudflare back to the FREE plan from 19 Jan 2027 (10k Workers AI neurons a day). flux-2-dev at
+# 1152x2048/28 steps used ~450k neurons a month; flux-1-schnell is ~100 neurons a picture, well inside the free allowance.
+MODELS = [("@cf/black-forest-labs/flux-1-schnell", None, 8)]
 
 
 def gen(prompt, path, seed):
