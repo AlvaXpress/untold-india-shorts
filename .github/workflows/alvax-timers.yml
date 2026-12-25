@@ -36,7 +36,7 @@ jobs:
           R=AlvaXpress/alvaxpress-autopost; ARGS=()
           case "$S" in
             "12 14 * * *"|"12 15 * * *"|"42 16 * * *") W=challengereel.yml; ARGS=(-f "inputs[dry]=no") ;;
-            "12 16 * * 0,3"|"37 16 * * 0,3") W=shop-guide.yml ;;
+            "12 16 * * 0,3"|"37 16 * * 0,3") W="" ;;  # shop guide dropped 25 Dec 2026 (weakest format, 3 views)
             "45 3,6,9,12,15 * * *") W=ig-reply.yml ;;
             "25 */3 * * *") W=inventory-update.yml ;;
             "42 4 * * *") W=growth-stats.yml ;;
