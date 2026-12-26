@@ -15,13 +15,13 @@
    - Site link is alvax.in plus WhatsApp +91 89715 92040. UPI only; no Cash on Delivery.
    - Facts: DTF print; 180 GSM tees, 220 GSM oversized, 320 GSM hoodies.
 
-3. **Instagram cross-post to desmon_alva: STOPPED 2026-12-12** (owner: desmon_alva gets ONLY Jesus story reels; `ig-crosspost.yml` is disabled, don't re-enable). Old notes:
+3. **Instagram cross-post to desmon_alva: STOPPED 2026-12-12** (`ig-crosspost.yml` is disabled, don't re-enable). Old notes:
    - `ig-crosspost.yml` (7:47 pm Dubai, backups 8:47 and 10:17 pm) posts each new `short-*` release as a Reel to the owner's personal Instagram desmon_alva with `tools/ig_crosspost.py` (Instagram Graph API).
    - Double-post guard: an `ig-posted.txt` asset is added to the release after posting; the same title already on Instagram also counts as posted.
    - Secrets IG_TOKEN (Facebook Page token, never expires; or an Instagram-login token starting "IG", which expires in 60 days) and IG_USER_ID. Without them the job just skips.
    - Manual run: "Run workflow" with dry = yes checks the token and shows what would post.
 
-4. **Daily Jesus / Bible story reel to desmon_alva (GitHub only, no Claude):**
+4. **Daily Jesus / Bible story reel to desmon_alva: STOPPED 2026-12-26** (owner: amazing facts instead; `jesus-daily.yml` is disabled, don't re-enable unless the owner asks). Old notes:
    - `jesus-daily.yml` (8:23 am Dubai + backups 10:13 am, 12:43 pm, 4:33 pm) refills the story queue, makes the next story from `content/jesus/queue/` into release `jesus-YYYYMMDD-<id>`, then posts it with `tools/ig_crosspost.py` (KIND=jesus, one per run, same marker guard).
    - `tools/jesus_refill.py` writes 7 new stories with the free Gemini key from `content/jesus/topics.json` when fewer than 4 are queued (state in `content/jesus/used.json`). If Gemini fails and the queue is empty it re-uses the oldest story, so a reel still goes out.
    - Manual run: input post = dry (default, shows what would post), yes, or no.
@@ -30,6 +30,14 @@
    - Names (owner rule 2026-12-12): only names that appear in the Bible passage, never invented ones, spelled as the Hindi Bible does (voice: यीशु, मरियम, यूसुफ़, पतरस...; on-screen/title: Yeshu, Mariyam, Yusuf, Patras...). `tools/jesus_names.py` fixes English forms automatically; image prompts stay English.
 
 5. **alvax.in backup timers** (`alvax-timers.yml`, desmon approved 14 Dec 2026): GitHub stopped firing scheduled runs in AlvaXpress/alvaxpress-autopost on 13 Dec, so this repo starts its jobs (challenge reel, shop guide, ig-reply, inventory, growth stats, keep-alive) at their usual times with secret AUTOPOST_TOKEN (fine-grained, autopost only, Actions read/write). Those jobs skip if already posted.
+
+6. **Daily amazing-facts reel to desmon_alva (owner approved 26 Dec 2026):**
+   - `facts-daily.yml` (8:23 am Dubai + backups) takes the first folder in `content/facts/queue/`, makes release `facts-YYYYMMDD-<id>`, posts it (`tools/ig_crosspost.py`, KIND=facts) and moves the folder to `content/facts/done/`.
+   - Steps in `tools/facts_reel/`: `assets.py` (pictures, depth maps, voice with word times), `geo.py` (map zoom and real Sentinel-2 pictures), `render.py` (edit), `sound.py` (own music and effects).
+   - Stories are written by hand (Claude) and every fact is checked against a source named in the caption. The queue does not refill itself; an empty queue fails the job. Real people are shown only from behind.
+   - `cap` (Hinglish) must have exactly as many words as `vo` (Hindi); word numbers in `title`/`shots`/`bars` count from 0.
+   - Manual run with post = preview makes a test video in release `facts-assets-<id>` without posting; its pictures are re-used on the day.
+   - **Must never cost money:** at most 16 pictures a run (~210 of the 10,000 free Cloudflare neurons each), 7-12 per story, one story a day.
 
 ## Rules
 - Free only. This repo is public, so GitHub minutes are free.
