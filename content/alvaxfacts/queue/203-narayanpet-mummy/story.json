@@ -1,0 +1,156 @@
+{
+ "id": "203-narayanpet-mummy",
+ "title": "Mummy vs 50 sarees: Narayanpet Silk Saree",
+ "voice": "hi-IN-SwaraNeural",
+ "rate": "+10%",
+ "handle": "@alvax.in",
+ "disclaimer": "Product photos: alvax.in.",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "मम्मी: तेरे पास पहले से पचास साड़ियाँ हैं!",
+   "cap": "Mummy tere paas pehle se pachaas saadiyan hain",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/daa24f6d-9755-4eb7-982d-bbb9438e395b.webp",
+   "cam": "push",
+   "title": {
+    "kicker": "POV: MUMMY",
+    "flap": [
+     "50 SAREES?!"
+    ],
+    "big": 1
+   }
+  },
+  {
+   "id": "me",
+   "vo": "मैं: हाँ, पर शादी वाली एक भी नहीं!",
+   "cap": "Main haan par shaadi waali ek bhi nahi",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/0ad505ee-51fb-41de-8a10-3e8fde506627.webp",
+   "cam": "left",
+   "title": {
+    "kicker": "ME",
+    "flap": [
+     "SHAADI WALI?",
+     [
+      "EK BHI NAHI",
+      "red",
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "id": "found",
+   "vo": "फिर मुझे मिली यह नारायणपेट सिल्क साड़ी।",
+   "cap": "Phir mujhe mili yeh Narayanpet silk saree",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/f7bd8466-b104-4933-8266-155932bb9bb5.webp",
+   "cam": "pull",
+   "title": {
+    "kicker": "THEN I FOUND",
+    "text": "NARAYANPET SILK SAREE",
+    "at": 4
+   }
+  },
+  {
+   "id": "border",
+   "vo": "ज़री वाला कॉन्ट्रास्ट बॉर्डर, और भारी बुना हुआ पल्लू।",
+   "cap": "Zari waala contrast border aur bhaari buna hua pallu",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/a72d225a-8585-496a-84b2-b3c16b74bc97.webp",
+   "cam": "right",
+   "title": {
+    "kicker": "DETAIL",
+    "text": "ZARI WOVEN BORDER",
+    "at": 0
+   }
+  },
+  {
+   "id": "for",
+   "vo": "शादी, त्योहार, हर फ़ंक्शन के लिए परफ़ेक्ट।",
+   "cap": "Shaadi tyohaar har function ke liye perfect",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/6e295047-6eba-41a1-90d2-c9014aa0dc5a.webp",
+   "cam": "up",
+   "title": {
+    "kicker": "PERFECT FOR",
+    "flap": [
+     "WEDDINGS",
+     [
+      "FESTIVALS",
+      "red",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "twist",
+   "vo": "मम्मी ने देखी, और बोली…",
+   "cap": "Mummy ne dekhi aur boli",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/8b02eaaa-5130-4cf0-ac60-0c7bcf0c990d.webp",
+   "cam": "push",
+   "title": {
+    "kicker": "PLOT TWIST",
+    "flap": [
+     "MUMMY..."
+    ]
+   }
+  },
+  {
+   "id": "punch",
+   "vo": "मेरे लिए भी एक मँगवा दे!",
+   "cap": "Mere liye bhi ek mangwa de",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/11c1747c-a898-47ba-8f5f-9511da1426bc.webp",
+   "cam": "pull",
+   "title": {
+    "kicker": "MUMMY",
+    "flap": [
+     "MERE LIYE",
+     [
+      "BHI!",
+      "red",
+      2
+     ]
+    ],
+    "big": 1
+   }
+  },
+  {
+   "id": "end",
+   "vo": "अपनी मम्मी को भेजो, और फ़ॉलो करो अलवाएक्स डॉट इन।",
+   "cap": "Apni mummy ko bhejo aur follow karo alvax dot in",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/53de3cf3-67e0-4e02-89b0-571b50c7fa0c.webp",
+   "cam": "pull",
+   "title": {
+    "kicker": "SHOP AT",
+    "flap": [
+     "ALVAX.IN"
+    ],
+    "center": 1,
+    "sub": "SEND THIS TO MUMMY"
+   },
+   "end": 1
+  }
+ ],
+ "cover": {
+  "photo": "hook",
+  "kicker": "POV: MUMMY",
+  "lines": [
+   [
+    "50 SAREES?!",
+    "w"
+   ],
+   [
+    "EK AUR!",
+    "red"
+   ]
+  ],
+  "sub": "NARAYANPET SILK SAREE"
+ },
+ "caption": "Mummy: tere paas pehle se 50 saree hain! 😤\nMain: haan, par shaadi waali ek bhi nahi 🙈\n...aur end mein twist 😂\n\nNarayanpet Silk Saree 🥻\n• Plain solid body with a rich woven pallu\n• Zari woven contrast border with traditional motifs\n• Soft silk, comes with blouse\n• For weddings, festivals and traditional functions\n\n💌 Apni mummy ya behen ko bhejo, dekho kya bolti hain!\n👇 Aapke paas kitni sarees hain? Comment karo\n🛍️ Shop: alvax.in/product/narayanpet-silk-saree\nFollow @alvax.in 🔔\n\n#saree #silksaree #narayanpetsaree #mummy #relatable"
+}
