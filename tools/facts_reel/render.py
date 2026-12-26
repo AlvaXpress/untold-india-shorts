@@ -733,6 +733,46 @@ def part(a):
     return p
 
 
+def make_cover(r):
+    """A proper thumbnail (desmon, 26 Dec 2026): the hook photo, clean, with the title boards inside the 3:4 profile-grid
+    crop (y 240-1680), so it reads both full screen and in the grid. story["cover"] = {"photo": scene id, "kicker": str,
+    "lines": [[text, colour], ...], "sub": str}."""
+    cv = r.story["cover"]
+    im = Image.open(r.out / f"{cv.get('photo') or r.scenes[0]['id']}.png").convert("RGB")
+    sc = max(W / im.width, H / im.height)
+    im = im.resize((round(im.width * sc), round(im.height * sc)), Image.LANCZOS)
+    x0, y0 = (im.width - W) // 2, (im.height - H) // 2
+    fr = np.array(im.crop((x0, y0, x0 + W, y0 + H)))
+    y = np.arange(H, dtype=np.float32)
+    g = 1 - 0.62 * np.clip(1 - (y - 240) / 520, 0, 1) - 0.55 * np.clip((y - 1360) / 320, 0, 1)
+    fr = (fr.astype(np.float32) * np.clip(g, 0.25, 1)[:, None, None]).astype(np.uint8)
+    yk = 292
+    kick = cv.get("kicker", "")
+    if kick:
+        kw = sum(font(KICK, 44).getlength(c) + 6 for c in kick)
+        kx = int((W - kw - 30) / 2)
+        cv2.circle(fr, (kx + 8, yk + 30), 8, RED, -1, cv2.LINE_AA)
+        blend(fr, cached_text(kick, KICK, 44, WHITE, 6), kx + 6, yk - 24)
+    yb = yk + 80
+    for i, (tx, col) in enumerate(cv.get("lines", [])):
+        ch = 200 if i == 0 else 128
+        ch = min(ch, int((W - 90) / max(1, len(tx)) / 0.62))
+        chars = [(c, COLS.get(col, WHITE), 1.0) for c in tx.upper()]
+        draw_flap(fr, chars, int((W - int(ch * 0.62) * len(chars) - 18) / 2), yb, ch)
+        yb += ch + 34
+    sub = cv.get("sub")
+    if sub:
+        f = font(HEAD, 64)
+        tw = int(f.getlength(sub))
+        pill = Image.new("RGBA", (tw + 80, 104), (0, 0, 0, 0))
+        d = ImageDraw.Draw(pill)
+        d.rounded_rectangle((0, 0, tw + 79, 103), 52, fill=RED + (255,))
+        d.text(((tw + 80) / 2, 52), sub, font=f, fill=WHITE + (255,), anchor="mm")
+        blend(fr, np.array(pill), (W - tw - 80) // 2, 1520)
+    blend(fr, cached_text(r.story.get("handle", ""), KICK, 34, WHITE, 3), W - 250, 1640)
+    Image.fromarray(fr).save(r.out / "cover.jpg", quality=93)
+
+
 def main():
     sdir, out = sys.argv[1], sys.argv[2]
     r = Reel(sdir, out)
@@ -755,7 +795,10 @@ def main():
     for p in parts:
         p.unlink()
     h = r.scenes[0]
-    Image.fromarray(r.frame(int((h["t0"] + h["len"] - 0.4) * FPS))).save(r.out / "cover.jpg", quality=95)
+    if r.story.get("cover"):
+        make_cover(r)
+    else:
+        Image.fromarray(r.frame(int((h["t0"] + h["len"] - 0.4) * FPS))).save(r.out / "cover.jpg", quality=95)
     print(f"done {r.total:.1f}s")
 
 
