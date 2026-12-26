@@ -13,6 +13,7 @@ from pathlib import Path
 
 from assets import STYLE
 
+W, H = os.environ.get("SIZE", "768x1360").split("x")  # 1072x1904 as on Cloudflare takes over 25 minutes a picture on 4 cores
 FILES = [("unsloth/FLUX.2-klein-4B-GGUF", ("Q8_0.gguf",)),          # picture model
          ("unsloth/Qwen3-4B-GGUF", ("Q8_0.gguf",)),                 # text encoder
          ("Comfy-Org/flux2-klein-4B", ("flux2-vae.safetensors",))]  # picture decoder
@@ -43,7 +44,7 @@ def main():
     model, llm, vae = fetch()
     t = time.time()
     subprocess.run([os.environ["SD_CLI"], "--diffusion-model", model, "--llm", llm, "--vae", vae, "-p", f"{s['prompt']}. {STYLE}",
-                    "--cfg-scale", "1.0", "--steps", "4", "-W", "1072", "-H", "1904", "--seed", str(s.get("seed", 4100 + i)),
+                    "--cfg-scale", "1.0", "--steps", "4", "-W", W, "-H", H, "--seed", str(s.get("seed", 4100 + i)),
                     "--diffusion-fa", "--vae-tiling", "-t", str(os.cpu_count() or 4), "-o", str(png)], check=True)
     print(f"{png.name}: {time.time() - t:.0f} s")
 

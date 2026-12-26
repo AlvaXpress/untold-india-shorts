@@ -44,4 +44,4 @@ jobs:
           export SD_CLI=$(find /tmp/sd -type f \( -name sd-cli -o -name sd \) | head -1); chmod +x "$SD_CLI"
           export LD_LIBRARY_PATH=$(dirname "$SD_CLI")
           python tools/facts_reel/local_pictures.py "content/facts/queue/$ID" out "$SCENE"
-          gh release upload "facts-assets-$ID" out/*.png --clobber
+          gh release upload "facts-assets-$ID" out/*.png || echo "already there, kept"   # never replaces a picture
