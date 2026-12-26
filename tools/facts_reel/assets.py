@@ -1,7 +1,8 @@
 """Amazing-facts reel, step 1: AI pictures, depth maps and Hindi voice with word timings.
 
   python tools/facts_reel/assets.py content/facts/<id> out/facts/<id>
-Pictures: Cloudflare FLUX.2 [klein] 4B at 1152x2048, about 300 neurons each (the free allowance is 10,000 a day).
+Pictures: Cloudflare FLUX.2 [klein] 4B at 1072x1904 (just under 2 megapixels), about 210 neurons each.
+The account's free allowance is 10,000 neurons a day, shared with the daily Short; see free_room().
 Files that already exist in the output folder are kept, so a re-run only makes what is missing.
 """
 import asyncio
@@ -20,7 +21,7 @@ STYLE = ("Photorealistic documentary film still, vertical 9:16, tack sharp focus
          "rich natural colours, clean realistic light, 35mm lens. No text, no letters, no watermark, no logo")
 
 
-MAX_CALLS = 16  # hard stop per run, about 5,000 of the 10,000 free neurons a day
+MAX_CALLS = 16  # hard stop per run: about 3,400 of the 10,000 free neurons a day
 calls = 0
 
 
@@ -31,7 +32,7 @@ def picture(prompt, path, seed, source=None):
     hdr = {"Authorization": f"Bearer {os.environ['CF_AI_TOKEN'].strip()}"}
     for wait in (0, 6, 20):
         time.sleep(wait)
-        form = {"prompt": (None, prompt), "width": (None, "1152"), "height": (None, "2048"), "seed": (None, str(seed))}
+        form = {"prompt": (None, prompt), "width": (None, "1072"), "height": (None, "1904"), "seed": (None, str(seed))}
         if source:
             small = path.with_suffix(".src.jpg")  # input pictures must be under 512x512
             im = Image.open(source).convert("RGB")
@@ -54,6 +55,28 @@ def picture(prompt, path, seed, source=None):
         if r.status_code in (400, 401, 403, 404):
             break
     raise SystemExit(f"picture failed: {path.name}")
+
+
+def free_room():
+    """Owner rule: nothing may ever be billed. If Cloudflare reports today's use, stop before the free allowance is near."""
+    acc = "".join(c for c in os.environ["CF_ACCOUNT_ID"] if c.isalnum())
+    day = time.strftime("%Y-%m-%d", time.gmtime())
+    q = ("query($a:String!,$d:Date!){viewer{accounts(filter:{accountTag:$a}){aiInferenceAdaptiveGroups(limit:100,"
+         "filter:{date:$d}){sum{totalNeurons} dimensions{modelId}}}}}")
+    try:
+        r = requests.post("https://api.cloudflare.com/client/v4/graphql", timeout=30,
+                          headers={"Authorization": f"Bearer {os.environ['CF_AI_TOKEN'].strip()}"},
+                          json={"query": q, "variables": {"a": acc, "d": day}}).json()
+        rows = r["data"]["viewer"]["accounts"][0]["aiInferenceAdaptiveGroups"]
+    except (requests.RequestException, KeyError, TypeError, IndexError, ValueError):
+        print("  Cloudflare does not show today's use to this token; the per-run limit applies.")
+        return
+    used = sum(x["sum"]["totalNeurons"] for x in rows)
+    print(f"  Cloudflare neurons used today: {used:.0f} of 10,000 free")
+    for x in rows:
+        print(f"    {x['dimensions']['modelId']}: {x['sum']['totalNeurons']:.0f}")
+    if used > 6000:
+        raise SystemExit("Not enough free Cloudflare allowance left today; the next timer tries again.")
 
 
 async def speak(text, voice, rate, path):
@@ -84,6 +107,7 @@ def main(story_dir, out):
     out.mkdir(parents=True, exist_ok=True)
     story = json.loads((story_dir / "story.json").read_text(encoding="utf-8"))
     pics = []
+    free_room()
     for i, s in enumerate(story["scenes"]):
         if "prompt" in s:
             name = s.get("img", s["id"])  # change "img" to get a new picture
