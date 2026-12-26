@@ -26,7 +26,7 @@ W, H, FPS = 1080, 1920, 30
 FONTS = Path(os.environ.get("FONT_DIR", str(Path.home() / ".local/share/fonts")))
 ORANGE, WHITE, RED = (255, 150, 60), (255, 255, 255), (255, 74, 74)
 COLS = {"w": WHITE, "red": RED, "pink": (255, 110, 160), "green": (96, 226, 130)}
-MAP_CREDIT = ("Map: DataMeet India (CC BY 4.0), Natural Earth, USGS SRTM/GMTED2010, NOAA ETOPO1",
+MAP_CREDIT = ("Map: DataMeet India (CC BY), Natural Earth, USGS SRTM/GMTED2010, NOAA ETOPO1",
               "Satellite: contains modified Copernicus Sentinel data")
 GAP, TR = 0.30, 5  # pause after each scene (s), transition half-length (frames)
 cv2.setNumThreads(1)
