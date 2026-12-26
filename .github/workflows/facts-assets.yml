@@ -5,7 +5,7 @@ on:
       story: {description: "Folder in content/facts", default: "001-lonar"}
   push:
     branches: [facts-reel]
-    paths: ["content/facts/**/story.json", "tools/facts_reel/assets.py", ".github/workflows/facts-assets.yml"]
+    paths: ["tools/facts_reel/assets.py", ".github/workflows/facts-assets.yml"]
 permissions:
   contents: write
 concurrency: facts-assets

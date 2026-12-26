@@ -1,7 +1,7 @@
 """Amazing-facts reel, step 1: AI pictures, depth maps and Hindi voice with word timings.
 
   python tools/facts_reel/assets.py content/facts/<id> out/facts/<id>
-Pictures: Cloudflare FLUX.2 [klein] 4B at 1152x2048, about 300 neurons each (free allowance is 10,000 a day).
+Pictures: Cloudflare FLUX.2 [klein] 4B at 1152x2048, about 300 neurons each (the free allowance is 10,000 a day).
 Files that already exist in the output folder are kept, so a re-run only makes what is missing.
 """
 import asyncio
