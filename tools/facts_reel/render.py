@@ -616,7 +616,7 @@ class Reel:
         voice /= np.abs(voice).max()
         env = cv2.GaussianBlur(np.abs(voice[::441]).astype(np.float32)[None], (0, 0), 14)[0]
         duck = 1 - 0.55 * np.clip(np.interp(np.arange(N) / 441, np.arange(len(env)), env) * 9, 0, 1)
-        mus = sound.music(N / SR)[:N]
+        mus = sound.music(N / SR + 0.1)[:N]
         mix = (voice * 0.95 + sfx)[:, None] + mus * (0.34 * duck)[:, None]
         mix = np.tanh(mix * 0.9)
         with wave.open(str(self.out / "mix.wav"), "wb") as w:
