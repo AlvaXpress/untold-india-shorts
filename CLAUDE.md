@@ -42,7 +42,7 @@
 7. **@alvax.in product reel in the facts format (LIVE from 26 Dec 2026, desmon approved):**
    - Real alvax.in products only, for @alvax.in only (never desmon_alva). Same maker as section 6, own queue `content/alvaxfacts/queue/`.
    - Scenes with "photo" use the product's own shop photo (`tools/facts_reel/photos.py`, untouched, no depth warp, gentle zoom); no AI pictures. Facts only from the product page, plus true fabric origin. No price. Avoid watermarked photos. A story can carry a `cover` dict for a proper thumbnail (boards inside the 3:4 grid crop).
-   - desmon "change format every day": it posts at 5 PM India on **Wed + Sat** only (`alvax-facts.yml` crons, poster `alvax-facts-post.yml` in alvaxpress-autopost); other days the colour reel rotates formats. The queue does not refill itself: a weekly Claude task writes 2 stories.
+   - desmon "change format every day": it posts at 5 PM India on **Wed + Sat** only (`alvax-facts.yml` crons, poster `alvax-facts-post.yml` in alvaxpress-autopost); other days the colour reel rotates formats. When the queue is empty, the scheduled run writes the next story itself with `tools/facts_reel/autostory.py` (no AI writer): Saturday = funny reel from its hand-written joke bank (each joke once, `content/alvaxfacts/used.json`), other days = product story with facts from the product page and a true craft-origin map from its ORIGINS table (map dropped if geo fails). Voice en-IN-NeerjaNeural reading Roman Hinglish.
    - The 8 PM Challenge reel (alvaxpress-autopost `challengereel.yml`) uses this maker on even Day numbers (`.github/challenge/story.py`), the classic look on odd days.
 
 ## Rules
