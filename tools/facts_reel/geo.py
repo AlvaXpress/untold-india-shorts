@@ -259,8 +259,9 @@ def main(sdir):
         try:
             dates[n] = place(out / f"{n}.jpg", B["place"], w)
         except SystemExit as e:  # no Sentinel-2 scene for that spot (some coastal squares are missing): terrain map instead
-            print(f"  {n}: {e}; using a terrain map", flush=True)
-            relief(out / f"{n}.jpg", B["place"], 12)
+            print(f"  {n}: {e}; the district picture is used instead", flush=True)
+            (out / f"{n}.jpg").write_bytes((out / "district.jpg").read_bytes())
+            B["place"] = B["district"]
             dates[n] = None
     (out / "map.json").write_text(json.dumps({"bounds": B, "states": states, "district": dist, "dates": dates}))
 
