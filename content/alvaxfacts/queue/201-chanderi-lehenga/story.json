@@ -1,0 +1,202 @@
+{
+ "id": "201-chanderi-lehenga",
+ "title": "Chanderi Zari Woven Lehenga",
+ "voice": "hi-IN-SwaraNeural",
+ "rate": "+10%",
+ "handle": "@alvax.in",
+ "disclaimer": "Product photos: alvax.in. Satellite picture is real (Copernicus Sentinel-2).",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "शादी के लिए हल्का और रॉयल लहंगा चाहिए? यह है चंदेरी का जादू!",
+   "cap": "Shaadi ke liye halka aur royal lehenga chahiye Yeh hai Chanderi ka jaadu",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/5a8226c9-498b-4dd4-a89e-78ea3ea03ff4.webp",
+   "cam": "push",
+   "title": {
+    "kicker": "NEW AT ALVAX.IN",
+    "flap": [
+     "CHANDERI",
+     [
+      "LEHENGA",
+      "red",
+      6
+     ]
+    ],
+    "big": 1
+   }
+  },
+  {
+   "id": "map",
+   "vo": "चंदेरी कपड़ा, मध्य प्रदेश के चंदेरी शहर से आता है।",
+   "cap": "Chanderi kapda Madhya Pradesh ke Chanderi shehar se aata hai",
+   "hold": 1.0
+  },
+  {
+   "id": "gi",
+   "vo": "और चंदेरी कपड़े को, जीआई टैग भी मिला है।",
+   "cap": "Aur Chanderi kapde ko GI tag bhi mila hai",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/8fe00585-7b87-406d-a864-fcc9c536e8c5.webp",
+   "cam": "left",
+   "title": {
+    "kicker": "CHANDERI FABRIC",
+    "text": "GI TAG",
+    "at": 4
+   }
+  },
+  {
+   "id": "flair",
+   "vo": "इस लहंगे पर, ज़री की बुनाई है, और घेर पूरे पाँच मीटर का!",
+   "cap": "Is lehenge par zari ki bunaai hai aur gher poore paanch metre ka",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/44ced1c7-0521-4fd7-abc0-3fd33a87b30b.webp",
+   "cam": "up",
+   "title": {
+    "kicker": "ZARI WEAVE + FLAIR",
+    "flap": [
+     "5 METRE"
+    ],
+    "at": 9
+   }
+  },
+  {
+   "id": "blouse",
+   "vo": "साथ में, क्रेप का स्टिच्ड पेप्लम ब्लाउज़, बुनाई के काम के साथ।",
+   "cap": "Saath mein crepe ka stitched peplum blouse bunaai ke kaam ke saath",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/18640053-304a-45e0-98a2-f45aa0429307.webp",
+   "cam": "push",
+   "title": {
+    "kicker": "BLOUSE",
+    "text": "PEPLUM STYLE",
+    "at": 5
+   }
+  },
+  {
+   "id": "c1",
+   "vo": "यह चार रंगों में है। मस्टर्ड,",
+   "cap": "Yeh chaar rangon mein hai Mustard",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/eb4a3ed2-40a4-402f-955a-1c7eb5e587ae.webp",
+   "cam": "right",
+   "title": {
+    "kicker": "COLOUR 1 OF 4",
+    "flap": [
+     "4 COLOURS",
+     [
+      "MUSTARD",
+      "red",
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c2",
+   "vo": "टील ब्लू,",
+   "cap": "Teal blue",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/92ca8d2f-c347-4f27-84fb-9183197905d5.webp",
+   "cam": "left",
+   "title": {
+    "kicker": "COLOUR 2 OF 4",
+    "flap": [
+     "TEAL BLUE"
+    ]
+   }
+  },
+  {
+   "id": "c3",
+   "vo": "पर्पल,",
+   "cap": "Purple",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/f7a71372-c6c8-4ce0-9dab-158eef0f9255.webp",
+   "cam": "right",
+   "title": {
+    "kicker": "COLOUR 3 OF 4",
+    "flap": [
+     "PURPLE"
+    ]
+   }
+  },
+  {
+   "id": "c4",
+   "vo": "और पैरट ग्रीन। आपको कौन सा पसंद है?",
+   "cap": "aur parrot green Aapko kaun sa pasand hai",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/d0e87e94-2257-46c7-a7e5-775d648636f6.webp",
+   "cam": "left",
+   "title": {
+    "kicker": "COLOUR 4 OF 4",
+    "flap": [
+     "PARROT GREEN",
+     [
+      "1, 2, 3, 4?",
+      "red",
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "end",
+   "vo": "ऐसे ही नए कलेक्शन के लिए, अलवाएक्स डॉट इन को फ़ॉलो करें, और शॉप करें अलवाएक्स डॉट इन पर।",
+   "cap": "Aise hi naye collection ke liye alvax dot in ko follow karein aur shop karein alvax dot in par",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/e446db5a-c63d-4bfe-a16b-d91fba7f05e3.webp",
+   "cam": "pull",
+   "title": {
+    "kicker": "SHOP AT",
+    "flap": [
+     "ALVAX.IN"
+    ],
+    "center": 1,
+    "sub": "FOLLOW @ALVAX.IN"
+   },
+   "end": 1
+  }
+ ],
+ "map": {
+  "steps": [
+   [
+    "india",
+    "INDIA",
+    "COUNTRY",
+    0
+   ],
+   [
+    "state",
+    "MADHYA PRADESH",
+    "STATE",
+    2
+   ],
+   [
+    "district",
+    "ASHOKNAGAR",
+    "DISTRICT",
+    4
+   ],
+   [
+    "place",
+    "CHANDERI",
+    "WEAVERS TOWN",
+    5
+   ]
+  ],
+  "state": "Madhya Pradesh",
+  "district": "Ashoknagar",
+  "pin": [
+   78.135,
+   24.715
+  ],
+  "place_width": 5000,
+  "scenes": {
+   "place": "2024-03"
+  },
+  "district_months": [
+   "2024-03"
+  ]
+ },
+ "caption": "Shaadi ke liye halka aur royal lehenga? Yeh hai CHANDERI ka jaadu ✨\n\nChanderi Zari Woven Lehenga 👗\n• Pure Chanderi fabric, zari weaving\n• 5 metre flair (canvas + inner ke saath)\n• Stitched crepe peplum blouse, weaving work\n• 4 colours: Mustard, Teal Blue, Purple, Parrot Green\n\nChanderi kapda Madhya Pradesh ke Chanderi shehar ki pehchaan hai, aur ise GI tag mila hai. 🏅\n\n👇 Comment karo: 1, 2, 3 ya 4?\n💌 Us friend ko bhejo jiski shaadi aa rahi hai\n🛍️ Shop: alvax.in/product/chanderi-zari-woven-lehenga-for-women\n🚚 Delivery all over India\n📸 Follow @alvax.in for new arrivals every day\n\n🛰️ Satellite picture: contains modified Copernicus Sentinel data 2024. 🗺️ Map: DataMeet India (CC BY), Natural Earth, USGS, NOAA\n\n#ChanderiLehenga #Chanderi #LehengaCholi #WeddingSeason #alvax"
+}
