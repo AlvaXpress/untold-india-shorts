@@ -106,13 +106,13 @@ def cell(ch, col, ch_h):
 
 def flap_state(states, t):
     """Characters shown at time t. states = [(start, text, colour)]; every cell spins, then lands left to right."""
-    n = max(len(s[1]) for s in states)
     prev, cur = None, None
     for s in states:
         if t >= s[0]:
             prev, cur = cur, s
     if cur is None:
         return None
+    n = max(len(cur[1]), len(prev[1]) if prev else 0)
     out = []
     for i in range(n):
         ch = cur[1][i] if i < len(cur[1]) else " "
@@ -270,12 +270,11 @@ class Reel:
         if not hasattr(self, key):
             im = cv2.cvtColor(cv2.imread(str(self.sdir / f"map/{name}.jpg")), cv2.COLOR_BGR2RGB)
             k = 3
-            im = cv2.resize(im[250:-250], None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
+            im = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
             bl = cv2.GaussianBlur(im, (0, 0), 3.2)
             im = cv2.addWeighted(im, 1.9, bl, -0.9, 6)
             b = self.load_map()["lv"]["lonar"][1]
-            r = (b[2] - b[0]) / 1000
-            setattr(self, key, (im, [b[0], b[1] + 250 * r, b[2], b[3] - 250 * r]))
+            setattr(self, key, (im, b))
         return self.frame_map(*getattr(self, key), cx, cy, width)
 
     @staticmethod
@@ -313,7 +312,7 @@ class Reel:
                 f = (a[2] - w) / (a[2] - b[2])  # keeps the target steady while zooming
                 cx, cy, lw = a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, math.log(w)
         width = math.exp(lw) * (1 - 0.012 * t)
-        order = [("india", 1e12), ("state", 1.9e6), ("district", 2.05e5), ("lonar", 1.0e4)]
+        order = [("india", 1e12), ("state", 1.9e6), ("district", 2.05e5), ("lonar", 9.6e3)]
         fr = None
         for name, lim in order:
             a = min(1, max(0, (math.log(lim) - math.log(width)) / 0.35)) if lim < 1e12 else 1
@@ -636,7 +635,7 @@ def wrap(tx, n):
 def shade():
     """Soft darkening at the top (titles) and behind the captions."""
     y = np.arange(H, dtype=np.float32)
-    g = 1 - 0.50 * np.clip(1 - y / 560, 0, 1) - 0.30 * np.exp(-((y - 1445) / 120) ** 2)
+    g = 1 - 0.60 * np.clip(1 - y / 560, 0, 1) - 0.30 * np.exp(-((y - 1445) / 120) ** 2)
     return (np.clip(g, 0, 1) * 256).astype(np.uint16)[:, None, None]
 
 
@@ -710,7 +709,7 @@ def part(a):
     r = Reel(sdir, out)
     p = r.out / f"part{k}.mp4"
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                           "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "fast", "-crf", "17",
+                           "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
                            "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                            "-threads", "2", str(p)], stdin=subprocess.PIPE)
     for n in range(n0, n1):

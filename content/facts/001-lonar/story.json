@@ -138,7 +138,7 @@
     ]
    ],
    "title": {
-    "kicker": "REAL SATELLITE PICTURES",
+    "kicker": "REAL SATELLITE PICTURES, 2020",
     "flap": [
      "26 MAY",
      [
@@ -152,7 +152,8 @@
       9
      ]
     ]
-   }
+   },
+   "hold": 0.7
   },
   {
    "id": "lab",
@@ -167,6 +168,12 @@
    },
    "fx": [
     "target"
+   ],
+   "box": [
+    300,
+    650,
+    790,
+    1330
    ]
   },
   {
