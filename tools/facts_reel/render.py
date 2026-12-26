@@ -256,7 +256,7 @@ class Reel:
         if self.map:
             return self.map
         m = json.loads((self.sdir / "map/map.json").read_text())
-        lv = {k: (cv2.cvtColor(cv2.imread(str(self.sdir / f"map/{'lonar_0526' if k == 'lonar' else k}.jpg")), cv2.COLOR_BGR2RGB), b)
+        lv = {k: (cv2.cvtColor(cv2.imread(str(self.sdir / f"map/{k}.jpg")), cv2.COLOR_BGR2RGB), b)
               for k, b in m["bounds"].items()}
         im, b = lv["district"]
         lv["district"] = (np.clip(im * 1.18, 0, 255).astype(np.uint8), b)
@@ -273,7 +273,7 @@ class Reel:
             im = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
             bl = cv2.GaussianBlur(im, (0, 0), 3.2)
             im = cv2.addWeighted(im, 1.9, bl, -0.9, 6)
-            b = self.load_map()["lv"]["lonar"][1]
+            b = self.load_map()["lv"]["place"][1]
             setattr(self, key, (im, b))
         return self.frame_map(*getattr(self, key), cx, cy, width)
 
@@ -296,11 +296,14 @@ class Reel:
         m, cfg = self.load_map(), self.story["map"]
         R = 6378137.0
         pin = (R * math.radians(cfg["pin"][0]), R * math.log(math.tan(math.pi / 4 + math.radians(cfg["pin"][1]) / 2)))
-        st = next(p for n, p in m["states"] if n == cfg["state"])
+        st = max((p for n, p in m["states"] if n == cfg["state"]), key=cv2.contourArea)
         di = max(m["district"], key=len)
         mid = lambda p: ((p[:, 0].min() + p[:, 0].max()) / 2, (p[:, 1].min() + p[:, 1].max()) / 2)
         ind = (R * math.radians(81.5), R * math.log(math.tan(math.pi / 4 + math.radians(22.0) / 2)))
-        views = [(*ind, 3.95e6), (*mid(st), 1.10e6), (*mid(di), 1.75e5), (*pin, 7.0e3)]
+        # whole state / district fits the frame; big outlines get a wider view
+        fit = lambda p: max(np.ptp(p[:, 0]) / 0.86, np.ptp(p[:, 1]) / 0.60 * W / H)
+        vs, vd = max(fit(st), 3.0e5), min(max(fit(di), 6.0e4), 4.0e5)
+        views = [(*ind, 3.95e6), (*mid(st), vs), (*mid(di), vd), (*pin, cfg.get("place_width", 7.0e3))]
         times = [self.wt(s, x[3]) for x in cfg["steps"]]
         cx, cy, lw = views[0][0], views[0][1], math.log(views[0][2])
         for k in range(1, 4):
@@ -312,13 +315,14 @@ class Reel:
                 f = (a[2] - w) / (a[2] - b[2])  # keeps the target steady while zooming
                 cx, cy, lw = a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, math.log(w)
         width = math.exp(lw) * (1 - 0.012 * t)
-        order = [("india", 1e12), ("state", 1.9e6), ("district", 2.05e5), ("lonar", 9.6e3)]
+        pb = m["lv"]["place"][1]
+        order = [("india", 1e12), ("state", 1.75 * vs), ("district", 1.17 * vd), ("place", 0.92 * (pb[2] - pb[0]))]
         fr = None
         for name, lim in order:
             a = min(1, max(0, (math.log(lim) - math.log(width)) / 0.35)) if lim < 1e12 else 1
-            if a <= 0 or (name == "india" and width < 1.2e6) or (name == "state" and width < 1.3e5):
+            if a <= 0 or (name == "india" and width < 1.1 * vs) or (name == "state" and width < 0.74 * vd):
                 continue
-            im = self.sat("lonar_0526", cx, cy, width) if name == "lonar" else self.frame_map(*m["lv"][name], cx, cy, width)
+            im = self.sat("place", cx, cy, width) if name == "place" else self.frame_map(*m["lv"][name], cx, cy, width)
             fr = im if fr is None or a >= 1 else cv2.addWeighted(fr, 1 - a, im, a, 0)
         sc = W / width
 
@@ -328,7 +332,7 @@ class Reel:
             q[:, 1] = H / 2 - (p[:, 1] - cy) * sc
             return np.clip(q * 8, -3e6, 3e6).astype(np.int32)
         dim = 0.0
-        if width > 4e5:
+        if width > max(0.36 * vs, 1.3 * vd):
             ov, mask = fr.copy(), np.zeros((H, W), np.uint8)
             sel = ease((t - times[1] + 0.3) / 0.5)
             pal = [(222, 184, 70), (112, 176, 110), (205, 110, 110), (104, 160, 196), (164, 124, 190), (222, 150, 84)]
@@ -347,7 +351,7 @@ class Reel:
                 fr = cv2.addWeighted(fr, 1 - sel, lit, sel, 0)
             for n, p in m["states"]:
                 cv2.polylines(fr, [scr(p)], True, (245, 245, 235), 1 if n != cfg["state"] else 1 + int(4 * sel), cv2.LINE_AA, 3)
-        if width < 1.6e6 and width > 1.5e4:
+        if width < 1.45 * vs and width > 0.09 * vd:
             a = ease((t - times[2] + 0.6) / 0.4)
             if a > 0:
                 ov = fr.copy()
@@ -356,7 +360,7 @@ class Reel:
                     cv2.polylines(ov, [scr(p)], True, (255, 96, 86), 5, cv2.LINE_AA, 3)
                 fr = cv2.addWeighted(fr, 1 - a, ov, a, 0)
         a = ease((t - times[2] - 0.35) / 0.25)
-        if a > 0 and width > 1.2e4:
+        if a > 0 and width > 1.7 * views[3][2]:
             x, y = int((pin[0] - cx) * sc + W / 2), int(H / 2 - (pin[1] - cy) * sc)
             y0 = y - int((1 - a) * 160)
             cv2.ellipse(fr, (x, y), (26, 9), 0, 0, 360, (20, 20, 20), -1, cv2.LINE_AA)
@@ -525,8 +529,8 @@ class Reel:
         elif "shots" in s:
             pin = self.story["map"]["pin"]
             R = 6378137.0
-            cx, cy = R * math.radians(pin[0]) - 60, R * math.log(math.tan(math.pi / 4 + math.radians(pin[1]) / 2)) + 60
-            wd = 4300 - 900 * (0.4 * p + 0.6 * ease(p))
+            cx, cy = R * math.radians(pin[0]), R * math.log(math.tan(math.pi / 4 + math.radians(pin[1]) / 2))
+            wd = s.get("width", 4300) * (1 - 0.21 * (0.4 * p + 0.6 * ease(p)))
             fr = self.sat(s["shots"][0][0], cx, cy, wd)
             for nm, w in s["shots"][1:]:
                 a = ease((t - self.wt(s, w) + 0.1) / 0.45)
@@ -674,8 +678,8 @@ def inset_card(reel, nm, lab):
     if nm not in _cards:
         R = 6378137.0
         pin = reel.story["map"]["pin"]
-        cx, cy = R * math.radians(pin[0]) - 60, R * math.log(math.tan(math.pi / 4 + math.radians(pin[1]) / 2)) + 60
-        im = reel.sat(nm, cx, cy, 3900)[420:1500]
+        cx, cy = R * math.radians(pin[0]), R * math.log(math.tan(math.pi / 4 + math.radians(pin[1]) / 2))
+        im = reel.sat(nm, cx, cy, reel.story["map"].get("inset_width", 3900))[420:1500]
         im = Image.fromarray(im).resize((620, 620), Image.LANCZOS)
         c = Image.new("RGBA", (660, 740), (250, 250, 247, 255))
         c.paste(im, (20, 20))

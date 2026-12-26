@@ -1,0 +1,101 @@
+name: Amazing facts daily reel (make + post)
+# Runs on GitHub alone. Replaced the Jesus reel on desmon_alva (owner, 26 Dec 2026).
+#  1. takes the next story from content/facts/queue (hand-checked facts, one folder each),
+#  2. makes pictures, voice, map and video -> release facts-YYYYMMDD-<id>, moves the story to content/facts/done,
+#  3. posts it to Instagram desmon_alva (tools/ig_crosspost.py, KIND=facts).
+# Every timer does whatever is still due, so a late or skipped GitHub timer is caught by the next one.
+on:
+  schedule:
+    - cron: "23 4 * * *"    # 8:23 AM Dubai
+    - cron: "13 6 * * *"    # backups
+    - cron: "43 8 * * *"
+    - cron: "33 12 * * *"
+  workflow_dispatch:
+    inputs:
+      story: {description: "Story folder in content/facts/queue (empty = next)", default: ""}
+      post:
+        description: "Post to Instagram? (dry = only show what would post, no = make only)"
+        default: dry
+        type: choice
+        options: [dry, "yes", "no"]
+  push:
+    branches: [facts-reel]   # test runs: make the reel, never post
+    paths: [".github/workflows/facts-daily.yml", "tools/facts_reel/**"]
+permissions:
+  contents: write
+concurrency: {group: facts-daily}
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - id: pick
+        env: {WANT: "${{ github.event.inputs.story }}"}
+        run: |
+          day=$(TZ=Asia/Dubai date +%Y%m%d)
+          if [ -z "$WANT" ] && gh release list -L 30 --json tagName -q '.[].tagName' | grep -q "^facts-$day-"; then
+            echo "today's reel already made"; echo "skip=1" >> $GITHUB_OUTPUT; exit 0
+          fi
+          id="$WANT"
+          [ -z "$id" ] && id=$(ls content/facts/queue | LC_ALL=C sort | head -1)
+          [ -f "content/facts/queue/$id/story.json" ] || { echo "::error::Facts queue is empty"; exit 1; }
+          left=$(ls content/facts/queue | wc -l); [ "$left" -le 3 ] && echo "::warning::Only $left facts stories left"
+          echo "id=$id" >> $GITHUB_OUTPUT; echo "tag=facts-$day-$id" >> $GITHUB_OUTPUT
+      - if: steps.pick.outputs.skip != '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q requests pillow numpy edge-tts transformers opencv-python-headless rasterio pyshp mgrs
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          mkdir -p ~/.local/share/fonts && cd ~/.local/share/fonts
+          for f in barlowcondensed/BarlowCondensed-ExtraBold barlowcondensed/BarlowCondensed-SemiBold poppins/Poppins-SemiBold; do
+            curl -sfL -O "https://raw.githubusercontent.com/google/fonts/main/ofl/$f.ttf"
+          done
+      - if: steps.pick.outputs.skip != '1'
+        name: Pictures, voice and map
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+          ID: ${{ steps.pick.outputs.id }}
+        run: |
+          mkdir -p "out/facts/$ID"
+          gh release download "facts-assets-$ID" -p '*.png' -D "out/facts/$ID" 2>/dev/null || true   # pictures from an earlier try
+          python tools/facts_reel/assets.py "content/facts/queue/$ID" "out/facts/$ID"
+          python tools/facts_reel/geo.py "content/facts/queue/$ID"
+      - if: always() && steps.pick.outputs.skip != '1'
+        name: Keep the pictures, so a retry does not make them again
+        env: {ID: "${{ steps.pick.outputs.id }}"}
+        run: |
+          ls out/facts/"$ID"/*.png >/dev/null 2>&1 || exit 0
+          gh release view "facts-assets-$ID" >/dev/null 2>&1 || gh release create "facts-assets-$ID" --prerelease --title "Facts reel assets $ID" --notes "Working files, not posted"
+          gh release upload "facts-assets-$ID" out/facts/"$ID"/*.png --clobber
+      - if: steps.pick.outputs.skip != '1'
+        name: Render and publish the release
+        env:
+          ID: ${{ steps.pick.outputs.id }}
+          TAG: ${{ steps.pick.outputs.tag }}
+        run: |
+          d=out/facts/$ID
+          python tools/facts_reel/render.py "content/facts/queue/$ID" "$d"
+          python -c "import json,sys;s=json.load(open(sys.argv[1],encoding='utf-8'));open(sys.argv[2],'w',encoding='utf-8').write(s['caption'])" "content/facts/queue/$ID/story.json" "$d/caption.txt"
+          gh release create "$TAG" "$d/reel.mp4" "$d/cover.jpg" "$d/caption.txt" --title "Facts reel: $(head -1 "$d/caption.txt")" --notes "Made $(date -u). Posted to desmon_alva by this workflow." --prerelease
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase -q || true
+          mkdir -p content/facts/done && git mv "content/facts/queue/$ID" content/facts/done/
+          git commit -qm "Facts reel made: $ID" && git push -q
+      - name: Post to Instagram desmon_alva
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.post != 'no')
+        env:
+          KIND: facts
+          MAX_POSTS: "1"
+          MAX_AGE_HOURS: "40"
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY: ${{ (github.event_name == 'schedule' || github.event.inputs.post == 'yes') && 'no' || 'yes' }}
+        run: python3 tools/ig_crosspost.py

@@ -29,7 +29,8 @@ API_VERSION = "v23.0"
 SKIP_TAGS = ("alvax-reel-latest", "voice-samples", "video-test", "ai-image-test")
 # KIND=short: Untold India Shorts (tags short-*). KIND=jesus: daily Bible story reels (tags jesus-YYYYMMDD-*).
 KIND = os.environ.get("KIND", "short")
-TAG_RE = re.compile(r"^jesus-\d{8}-" if KIND == "jesus" else r"^short-")
+# KIND=facts: daily amazing-facts reels (tags facts-YYYYMMDD-*).
+TAG_RE = re.compile(rf"^{KIND}-\d{{8}}-" if KIND in ("jesus", "facts") else r"^short-")
 
 
 def http(method, url, data=None, headers=None, raw=None):
@@ -113,7 +114,7 @@ def use_page_token(ig):
 
 
 def make_caption(txt):
-    if KIND == "jesus":
+    if KIND in ("jesus", "facts"):
         return txt.strip()[:2200]
     lines = txt.strip().splitlines()
     lines = [l.replace("#Shorts", "#Reels") for l in lines]

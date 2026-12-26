@@ -20,7 +20,12 @@ STYLE = ("Photorealistic documentary film still, vertical 9:16, tack sharp focus
          "rich natural colours, clean realistic light, 35mm lens. No text, no letters, no watermark, no logo")
 
 
+MAX_CALLS = 16  # hard stop per run, about 5,000 of the 10,000 free neurons a day
+calls = 0
+
+
 def picture(prompt, path, seed, source=None):
+    global calls
     acc = "".join(c for c in os.environ["CF_ACCOUNT_ID"] if c.isalnum())
     url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{MODEL}"
     hdr = {"Authorization": f"Bearer {os.environ['CF_AI_TOKEN'].strip()}"}
@@ -33,6 +38,9 @@ def picture(prompt, path, seed, source=None):
             im.thumbnail((504, 504))
             im.save(small, quality=95)
             form["input_image_0"] = (small.name, small.read_bytes(), "image/jpeg")
+        calls += 1
+        if calls > MAX_CALLS:
+            raise SystemExit("picture limit for one run reached (keeps the job free)")
         try:
             r = requests.post(url, headers=hdr, files=form, timeout=240)
         except requests.RequestException as e:
