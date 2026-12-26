@@ -1,0 +1,143 @@
+{
+ "id": "zz-autotest-1",
+ "slug": "cotton-printed-kurta-pant-dupatta-set",
+ "title": "Cotton Printed Kurta Pant Dupatta Set",
+ "voice": "en-IN-NeerjaNeural",
+ "rate": "+8%",
+ "handle": "@alvax.in",
+ "kind": "funny",
+ "disclaimer": "Product photos: alvax.in.",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Papa: phir se parcel aaya?",
+   "cap": "Papa phir se parcel aaya",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/010997df-8820-4e18-be72-01f630c65bf7.webp",
+   "cam": "push",
+   "title": {
+    "kicker": "POV: PAPA",
+    "flap": [
+     "PHIR PARCEL?"
+    ],
+    "big": 1
+   }
+  },
+  {
+   "id": "me",
+   "vo": "Main: papa, yeh toh investment hai!",
+   "cap": "Main papa yeh toh investment hai",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/66ad613e-f2f1-456e-9d29-c7edab320fdd.webp",
+   "cam": "left",
+   "title": {
+    "kicker": "ME",
+    "flap": [
+     "INVESTMENT!"
+    ]
+   }
+  },
+  {
+   "id": "found",
+   "vo": "Phir mujhe mila yeh Cotton Printed Kurta Pant Dupatta Set.",
+   "cap": "Phir mujhe mila yeh Cotton Printed Kurta Pant Dupatta Set",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/b32c3d49-3a9c-4cf4-84c6-d23a8f9bafaa.webp",
+   "cam": "pull",
+   "title": {
+    "kicker": "THEN I FOUND",
+    "text": "COTTON PRINTED KURTA",
+    "at": 3
+   }
+  },
+  {
+   "id": "fact0",
+   "vo": "Cotton kurti with all-over printed motifs.",
+   "cap": "Cotton kurti with all-over printed motifs",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/66a461b9-3b2c-40be-a951-f254530f58d7.webp",
+   "cam": "right",
+   "title": {
+    "kicker": "DETAIL",
+    "text": "COTTON KURTI",
+    "at": 0
+   }
+  },
+  {
+   "id": "fact1",
+   "vo": "Cotton pant with pocket and elasticated waist.",
+   "cap": "Cotton pant with pocket and elasticated waist",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/4de51caa-a610-40a4-9bcd-caca1e0bf731.webp",
+   "cam": "up",
+   "title": {
+    "kicker": "DETAIL",
+    "text": "COTTON PANT",
+    "at": 0
+   }
+  },
+  {
+   "id": "twist",
+   "vo": "Papa ne dekha, aur bole...",
+   "cap": "Papa ne dekha aur bole",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/d97e45e5-08d1-419c-9ea9-214a39b20c6b.webp",
+   "cam": "push",
+   "title": {
+    "kicker": "PLOT TWIST",
+    "flap": [
+     "PAPA NE DEKHA"
+    ]
+   }
+  },
+  {
+   "id": "punch",
+   "vo": "Achha hai, mummy ko mat batana!",
+   "cap": "Achha hai mummy ko mat batana",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/ddca386d-be40-4a22-a45f-43e38d0bac0e.webp",
+   "cam": "pull",
+   "title": {
+    "kicker": "PAPA",
+    "flap": [
+     "MAT BATANA!"
+    ],
+    "big": 1
+   }
+  },
+  {
+   "id": "end",
+   "vo": "Yeh reel papa ko bhejo, aur follow karo alvax dot in.",
+   "cap": "Yeh reel papa ko bhejo aur follow karo alvax dot in",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/010997df-8820-4e18-be72-01f630c65bf7.webp",
+   "cam": "pull",
+   "title": {
+    "kicker": "SHOP AT",
+    "flap": [
+     "ALVAX.IN"
+    ],
+    "center": 1,
+    "sub": "SEND TO PAPA"
+   },
+   "end": 1
+  }
+ ],
+ "cover": {
+  "photo": "hook",
+  "kicker": "POV: PAPA",
+  "lines": [
+   [
+    "PHIR PARCEL?",
+    "w"
+   ],
+   [
+    "MAT BATANA!",
+    "red"
+   ]
+  ],
+  "sub": "COTTON PRINTED KURTA PANT"
+ },
+ "caption": "Papa: phir se parcel aaya? 😤\nMain: papa, yeh toh investment hai! 🙈\n...aur end mein twist 😂\n\nCotton Printed Kurta Pant Dupatta Set 👗\n• Cotton kurti with all-over printed motifs\n• Cotton pant with pocket and elasticated waist\n• Printed cotton dupatta, about 2.40 m long\n• Kurti length about 44 inches, bottom length about 38 inches\n🎨 Colours: Black, Rust, Teal Blue, Charcoal Black, Wine Purple, Maroon, Mustard Yellow\n\n👇 Comment karo, kaisa laga?\n💌 Us friend ko bhejo jise yeh pasand aayega\n🛍️ Shop: alvax.in/product/cotton-printed-kurta-pant-dupatta-set\nFollow @alvax.in 🔔\n\n#ethnicwear #kurtaset #alvax #indianwear #ethnicfashion",
+ "joke": "papa-parcel"
+}

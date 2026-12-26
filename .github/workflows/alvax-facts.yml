@@ -13,7 +13,7 @@ on:
     - cron: "37 9 * * 3,6"
   workflow_dispatch:
     inputs:
-      story: {description: "Story folder in content/alvaxfacts/queue (empty = next)", default: ""}
+      story: {description: "Story folder in content/alvaxfacts/queue (empty = next, auto = write one if the queue is empty)", default: ""}
       post:
         description: "yes = make + post at 5 PM, no = make only, preview = test video in release alvaxfacts-assets-<id> (story stays queued)"
         default: preview
@@ -35,8 +35,20 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
+      # desmon 26 Dec 2026 "make it in github": when the queue is empty, write the next story here (no AI writer):
+      # Saturday = funny reel (next unused joke), other days = product story (facts from the product page + true origin map)
+      - name: Write the next story if the queue is empty
+        if: github.event_name == 'schedule' || github.event.inputs.story == 'auto'
+        run: |
+          ls $Q/*/story.json >/dev/null 2>&1 && { echo "queue has a story"; exit 0; }
+          day=$(TZ=Asia/Kolkata date +%Y%m%d)
+          gh release list -L 30 --json tagName -q '.[].tagName' | grep -q "^alvaxfacts-$day-" && { echo "today's reel already made"; exit 0; }
+          pip install -q requests pillow numpy "opencv-python-headless<5"
+          python tools/facts_reel/autostory.py "$Q"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/alvaxfacts && git commit -qm "alvax.in story written by autostory.py" && (git push -q || (git pull --rebase -q && git push -q))
       - id: pick
-        env: {WANT: "${{ github.event.inputs.story }}"}
+        env: {WANT: "${{ github.event.inputs.story != 'auto' && github.event.inputs.story || '' }}"}
         run: |
           day=$(TZ=Asia/Kolkata date +%Y%m%d)
           if [ -z "$WANT" ] && gh release list -L 30 --json tagName -q '.[].tagName' | grep -q "^alvaxfacts-$day-"; then
@@ -49,7 +61,7 @@ jobs:
       - if: steps.pick.outputs.skip != '1'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q requests pillow numpy edge-tts transformers opencv-python-headless rasterio pyshp mgrs
+          pip install -q requests pillow numpy edge-tts transformers "opencv-python-headless<5" rasterio pyshp mgrs
           pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
           mkdir -p ~/.local/share/fonts && cd ~/.local/share/fonts
           for f in barlowcondensed/BarlowCondensed-ExtraBold barlowcondensed/BarlowCondensed-SemiBold poppins/Poppins-SemiBold; do
@@ -66,7 +78,7 @@ jobs:
           gh release download "alvaxfacts-assets-$ID" -p '*.png' -D "out/af/$ID" 2>/dev/null || true   # pictures from an earlier try
           python tools/facts_reel/photos.py "$Q/$ID" "out/af/$ID"   # alvax.in shop photos (desmon 26 Dec: real products, not AI)
           python tools/facts_reel/assets.py "$Q/$ID" "out/af/$ID"
-          python tools/facts_reel/geo.py "$Q/$ID"
+          python tools/facts_reel/geo.py "$Q/$ID" || { python tools/facts_reel/autostory.py --drop-map "$Q/$ID"; rm -rf "$Q/$ID/map"; }   # no map rather than no reel
       - if: always() && steps.pick.outputs.skip != '1'
         name: Keep the pictures, so a retry does not make them again
         env: {ID: "${{ steps.pick.outputs.id }}"}
