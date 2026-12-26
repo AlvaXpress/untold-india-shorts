@@ -5,8 +5,12 @@ name: alvax.in fashion story reel (make)
 #  2. starts AlvaXpress/alvaxpress-autopost "alvax-facts-post.yml", which posts it to @alvax.in at 5 PM India.
 # Free only: at most 10 pictures a run (MAX_PICTURES), about 2,100 of the 10,000 free Cloudflare neurons a day.
 on:
-  # schedule OFF until desmon approves a sample (26 Dec 2026). To go live, put back:
-  #   - cron: "7 7 * * *"  (12:37 PM India) + backups "22 8 * * *", "37 9 * * *"
+  # LIVE (desmon OK 26 Dec 2026; "change format every day"): the product story is the 5 pm reel on Wed + Sat only
+  # (other days the colour reel rotates its formats). 12:37 pm India + 2 backups; an empty queue skips.
+  schedule:
+    - cron: "7 7 * * 3,6"
+    - cron: "22 8 * * 3,6"
+    - cron: "37 9 * * 3,6"
   workflow_dispatch:
     inputs:
       story: {description: "Story folder in content/alvaxfacts/queue (empty = next)", default: ""}

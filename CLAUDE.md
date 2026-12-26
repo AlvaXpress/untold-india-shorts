@@ -39,10 +39,11 @@
    - Manual run with post = preview makes a test video in release `facts-assets-<id>` without posting; its pictures are re-used on the day.
    - **Must never cost money:** at most 16 pictures a run (~210 of the 10,000 free Cloudflare neurons each), 7-12 per story, one story a day.
 
-7. **@alvax.in product reel in the facts format (NOT LIVE: waiting for desmon's OK on a sample, 26 Dec 2026):**
-   - desmon: about real alvax.in products, for @alvax.in only (never mix with desmon_alva). Same maker as section 6, own queue `content/alvaxfacts/queue/`.
-   - Scenes with "photo" use the product's own shop photo from alvax.in (`tools/facts_reel/photos.py`, untouched, fills the frame); no AI pictures. Facts only from the product page, plus true fabric origin (e.g. Chanderi, MP). No price. Voice hi-IN-SwaraNeural, handle @alvax.in.
-   - `alvax-facts.yml` (dispatch only for now; post = preview makes release `alvaxfacts-assets-<id>`) and the poster `alvax-facts-post.yml` in alvaxpress-autopost (disabled) post at 5 PM India once approved.
+7. **@alvax.in product reel in the facts format (LIVE from 26 Dec 2026, desmon approved):**
+   - Real alvax.in products only, for @alvax.in only (never desmon_alva). Same maker as section 6, own queue `content/alvaxfacts/queue/`.
+   - Scenes with "photo" use the product's own shop photo (`tools/facts_reel/photos.py`, untouched, no depth warp, gentle zoom); no AI pictures. Facts only from the product page, plus true fabric origin. No price. Avoid watermarked photos. A story can carry a `cover` dict for a proper thumbnail (boards inside the 3:4 grid crop).
+   - desmon "change format every day": it posts at 5 PM India on **Wed + Sat** only (`alvax-facts.yml` crons, poster `alvax-facts-post.yml` in alvaxpress-autopost); other days the colour reel rotates formats. The queue does not refill itself: a weekly Claude task writes 2 stories.
+   - The 8 PM Challenge reel (alvaxpress-autopost `challengereel.yml`) uses this maker on even Day numbers (`.github/challenge/story.py`), the classic look on odd days.
 
 ## Rules
 - Free only. This repo is public, so GitHub minutes are free.
