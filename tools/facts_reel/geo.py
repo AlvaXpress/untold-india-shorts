@@ -254,7 +254,14 @@ def main(sdir):
         mosaic(out / "district.jpg", B["district"], cfg.get("district_months", ["2020-03", "2020-04"]))
     hw = cfg.get("place_width", 7000) * 0.74
     B["place"] = [pin[0] - hw, pin[1] - hw * 1.8, pin[0] + hw, pin[1] + hw * 1.8]
-    dates = {n: place(out / f"{n}.jpg", B["place"], w) for n, w in cfg["scenes"].items()}
+    dates = {}
+    for n, w in cfg["scenes"].items():
+        try:
+            dates[n] = place(out / f"{n}.jpg", B["place"], w)
+        except SystemExit as e:  # no Sentinel-2 scene for that spot (some coastal squares are missing): terrain map instead
+            print(f"  {n}: {e}; using a terrain map", flush=True)
+            relief(out / f"{n}.jpg", B["place"], 12)
+            dates[n] = None
     (out / "map.json").write_text(json.dumps({"bounds": B, "states": states, "district": dist, "dates": dates}))
 
 
