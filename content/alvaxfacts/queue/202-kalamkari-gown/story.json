@@ -1,0 +1,192 @@
+{
+ "id": "202-kalamkari-gown",
+ "title": "Cotton Kalamkari Anarkali Gown",
+ "voice": "hi-IN-SwaraNeural",
+ "rate": "+10%",
+ "handle": "@alvax.in",
+ "disclaimer": "Product photos: alvax.in. Satellite picture is real (Copernicus Sentinel-2).",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "यह डिज़ाइन, क़लम से बनी एक पुरानी कला से आया है!",
+   "cap": "Yeh design kalam se bani ek puraani kala se aaya hai",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/568a5581-de47-4614-870e-54a1a74099f1.webp",
+   "cam": "push",
+   "title": {
+    "kicker": "NEW AT ALVAX.IN",
+    "flap": [
+     "KALAMKARI"
+    ],
+    "big": 1
+   }
+  },
+  {
+   "id": "name",
+   "vo": "क़लम यानी पेन, और कारी यानी कारीगरी। इसीलिए नाम पड़ा, कलमकारी।",
+   "cap": "Kalam yaani pen aur kaari yaani kaarigari Isiliye naam pada Kalamkari",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/ca406f29-36ca-4492-8d4a-1241686b6f37.webp",
+   "cam": "pull",
+   "title": {
+    "kicker": "THE NAME",
+    "flap": [
+     "KALAM",
+     [
+      "+ KARI",
+      "red",
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "id": "map",
+   "vo": "ब्लॉक प्रिंट कलमकारी का बड़ा केंद्र है, आंध्र प्रदेश का मछलीपट्टनम।",
+   "cap": "Block print Kalamkari ka bada kendra hai Andhra Pradesh ka Machilipatnam",
+   "hold": 1.0
+  },
+  {
+   "id": "gown",
+   "vo": "यह अनारकली गाउन, शुद्ध कॉटन के हैंड ब्लॉक प्रिंटेड कलमकारी कपड़े से बना है।",
+   "cap": "Yeh Anarkali gown shuddh cotton ke hand block printed Kalamkari kapde se bana hai",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/9de148ea-3546-446c-8342-c21be1eb9fdb.webp",
+   "cam": "push",
+   "title": {
+    "kicker": "FABRIC",
+    "text": "PURE COTTON",
+    "at": 4
+   }
+  },
+  {
+   "id": "flare",
+   "vo": "पचास इंच लंबा, और चार मीटर का घेर!",
+   "cap": "Pachaas inch lamba aur chaar metre ka gher",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/e2522c07-07c8-4c06-ac72-34759b5e385d.webp",
+   "cam": "up",
+   "title": {
+    "kicker": "LENGTH 50 INCHES",
+    "flap": [
+     "4 METRE",
+     [
+      "FLARE",
+      "red",
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dupatta",
+   "vo": "साथ में जॉर्जेट दुपट्टा, चारों तरफ़ कलमकारी लेस बॉर्डर के साथ।",
+   "cap": "Saath mein georgette dupatta chaaron taraf Kalamkari lace border ke saath",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/e05a593e-f130-476e-8240-56399d48fe09.webp",
+   "cam": "left",
+   "title": {
+    "kicker": "DUPATTA",
+    "text": "LACE ON ALL 4 SIDES",
+    "at": 6
+   }
+  },
+  {
+   "id": "c1",
+   "vo": "यह दो रंगों में है। मरून,",
+   "cap": "Yeh do rangon mein hai Maroon",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/16606cb6-9e2b-4333-9190-d05111b60d74.webp",
+   "cam": "right",
+   "title": {
+    "kicker": "COLOUR 1 OF 2",
+    "flap": [
+     "2 COLOURS",
+     [
+      "MAROON",
+      "red",
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "id": "c2",
+   "vo": "और ब्लैक। आपको कौन सा पसंद है?",
+   "cap": "aur Black Aapko kaun sa pasand hai",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/0424c9cd-6fcb-46d8-a35c-f3160359f4c4.webp",
+   "cam": "left",
+   "title": {
+    "kicker": "COLOUR 2 OF 2",
+    "flap": [
+     "BLACK",
+     [
+      "1 OR 2?",
+      "red",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "end",
+   "vo": "ऐसे ही नए कलेक्शन के लिए, अलवाएक्स डॉट इन को फ़ॉलो करें, और शॉप करें अलवाएक्स डॉट इन पर।",
+   "cap": "Aise hi naye collection ke liye alvax dot in ko follow karein aur shop karein alvax dot in par",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/fe3d4a8a-6258-41b8-850c-9dd7dffd3067.webp",
+   "cam": "pull",
+   "title": {
+    "kicker": "SHOP AT",
+    "flap": [
+     "ALVAX.IN"
+    ],
+    "center": 1,
+    "sub": "FOLLOW @ALVAX.IN"
+   },
+   "end": 1
+  }
+ ],
+ "map": {
+  "steps": [
+   [
+    "india",
+    "INDIA",
+    "COUNTRY",
+    0
+   ],
+   [
+    "state",
+    "ANDHRA PRADESH",
+    "STATE",
+    7
+   ],
+   [
+    "district",
+    "KRISHNA",
+    "DISTRICT",
+    9
+   ],
+   [
+    "place",
+    "MACHILIPATNAM",
+    "KALAMKARI TOWN",
+    10
+   ]
+  ],
+  "state": "Andhra Pradesh",
+  "district": "Krishna",
+  "pin": [
+   81.135,
+   16.175
+  ],
+  "place_width": 7000,
+  "scenes": {
+   "place": "2024-02"
+  },
+  "district_months": [
+   "2024-02"
+  ]
+ },
+ "caption": "Yeh design ek KALAM (pen) wali puraani kala se aaya hai! 🖋️\n\nCotton Kalamkari Anarkali Gown with Dupatta 👗\n• Pure cotton, hand block printed Kalamkari\n• 50 inch length, 4 metre flare\n• Georgette dupatta, Kalamkari lace border on all 4 sides\n• Full sleeves, square neckline\n• 2 colours: Maroon, Black\n\nKalam = pen, kaari = kaarigari. Block print Kalamkari ka bada kendra Andhra Pradesh ka Machilipatnam hai. 🎨\n\n👇 Comment karo: 1 (Maroon) ya 2 (Black)?\n💌 Us friend ko bhejo jise ethnic print pasand hai\n🛍️ Shop: alvax.in/product/cotton-kalamkari-anarkali-gown-with-dupatta\n🚚 Delivery all over India\n📸 Follow @alvax.in for new arrivals every day\n\n🛰️ Satellite picture: contains modified Copernicus Sentinel data 2024. 🗺️ Map: DataMeet India (CC BY), Natural Earth, USGS, NOAA\n\n#Kalamkari #AnarkaliGown #CottonAnarkali #EthnicWear #alvax"
+}

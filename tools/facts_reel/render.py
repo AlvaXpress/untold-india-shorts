@@ -237,6 +237,9 @@ class Reel:
             z, dx, par = 1.08, sg * (e - 0.5) * 60, 0.03 * e
         elif cam == "up":
             z, dy, par = 1.08, (0.5 - e) * 90, 0.03 * e
+        if s.get("photo"):  # alvax.in shop photo (desmon 26 Dec: no stretching): no depth warp, only a slow gentle zoom or drift
+            z, dx, dy, par = {"pull": (1.05 - 0.04 * e, 0, 0), "left": (1.035, -(e - 0.5) * 24, 0), "right": (1.035, (e - 0.5) * 24, 0),
+                              "up": (1.035, 0, (0.5 - e) * 24)}.get(cam, (1.01 + 0.04 * e, 0, 0)) + (0.0,)
         if cam == "shake":
             k = 26 * math.exp(-t * 1.5)
             dx += k * math.sin(t * 61)
@@ -246,7 +249,7 @@ class Reel:
         ih, iw = im.shape[:2]
         gx, gy = np.meshgrid(np.linspace(-0.5, 0.5, 270, dtype=np.float32), np.linspace(-0.5, 0.5, 480, dtype=np.float32))
         zz = z * (1 + par * (d - 0.35))
-        side = 1 + 1.3 * (d - 0.35)
+        side = 1 if s.get("photo") else 1 + 1.3 * (d - 0.35)
         mx = (gx / zz + 0.5) * iw + dx * side
         my = (gy / zz + 0.5) * ih + dy * side
         mx = cv2.resize(mx.astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR)
