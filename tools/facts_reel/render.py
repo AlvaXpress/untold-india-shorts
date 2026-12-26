@@ -593,7 +593,7 @@ class Reel:
         self.caption(fr, s, lt)
         hd = cached_text(self.story["handle"], KICK, 32, (255, 255, 255), 3)
         blend(fr, hd, W - hd.shape[1] - 30, 110, 0.6)
-        if self.story.get("ai_label") and "prompt" in s:  # real incidents: say on the picture itself that it is not footage
+        if self.story.get("ai_label") and "prompt" in s and not s.get("end"):  # real incidents: say on the picture itself that it is not footage (the end card says it in its sources line)
             im = cached_text(self.story["ai_label"], KICK, 30, (255, 255, 255), 2)
             blend(fr, im, W - im.shape[1] - 30, 152, 0.85)
         return fr

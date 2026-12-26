@@ -1,13 +1,10 @@
 name: Free pictures on GitHub's own CPU (no Cloudflare)
 # Makes the pictures of one story with FLUX.2 klein 4B on the runner and keeps them in release facts-assets-<id>.
-# facts-daily.yml then finds them there and makes no Cloudflare pictures. Never posts.
+# About 20-50 minutes for a whole story (one machine per picture). facts-daily.yml then finds them there and makes no Cloudflare pictures. Never posts.
 on:
   workflow_dispatch:
     inputs:
       story: {description: "Story folder in content/facts/queue", required: true}
-  push:
-    branches: [incident-sample]
-    paths: [".github/workflows/local-pictures.yml", "tools/facts_reel/local_pictures.py"]
 permissions:
   contents: write
 env:

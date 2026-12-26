@@ -43,6 +43,9 @@ jobs:
             echo "today's reel already made"; echo "skip=1" >> $GITHUB_OUTPUT; exit 0
           fi
           id="$WANT"
+          if [ -z "$id" ] && [ -f content/facts/next.txt ]; then   # a story that must go first; ignored once it is done
+            n=$(tr -d '[:space:]' < content/facts/next.txt); [ -n "$n" ] && [ -f "content/facts/queue/$n/story.json" ] && id="$n"
+          fi
           [ -z "$id" ] && id=$(ls content/facts/queue | LC_ALL=C sort | head -1)
           [ -f "content/facts/queue/$id/story.json" ] || { echo "::error::Facts queue is empty"; exit 1; }
           left=$(ls content/facts/queue | wc -l); [ "$left" -le 3 ] && echo "::warning::Only $left facts stories left"

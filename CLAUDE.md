@@ -38,6 +38,8 @@
    - `cap` (Hinglish) must have exactly as many words as `vo` (Hindi); word numbers in `title`/`shots`/`bars` count from 0.
    - Manual run with post = preview makes a test video in release `facts-assets-<id>` without posting; its pictures are re-used on the day.
    - **Must never cost money:** at most 16 pictures a run (~210 of the 10,000 free Cloudflare neurons each), 7-12 per story, one story a day.
+   - Real incidents (desmon asked 26 Dec 2026, same format): only events confirmed by several news sources, nothing invented, no real person shown, `ai_label` in the story puts "AI VISUALS, NOT REAL FOOTAGE" on the pictures. `content/facts/next.txt` names a story that must go first.
+   - `local-pictures.yml` makes a story's pictures with the same FLUX model on GitHub's own CPU (no Cloudflare use), 20-50 minutes; the daily job then re-uses them.
 
 7. **@alvax.in product reel in the facts format (LIVE from 26 Dec 2026, desmon approved):**
    - Real alvax.in products only, for @alvax.in only (never desmon_alva). Same maker as section 6, own queue `content/alvaxfacts/queue/`.
