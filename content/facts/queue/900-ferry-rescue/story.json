@@ -1,0 +1,179 @@
+{
+ "id": "900-ferry-rescue",
+ "title": "Samudra mein phans gaye 105 log! Phir kya hua?",
+ "voice": "hi-IN-MadhurNeural",
+ "rate": "+12%",
+ "handle": "@desmon_alva",
+ "disclaimer": "Sources: Indian Coast Guard, UNI, Asianet Newsable. Real incident. The visuals are AI, not real footage. The satellite map is real (Copernicus Sentinel-2).",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "समुद्र में फँसी एक फ़ेरी, उस पर एक सौ पाँच तीर्थयात्री, और रोशनी घट रही थी!",
+   "cap": "Samudra mein phansi ek ferry us par ek sau paanch teerthyatri aur roshni ghat rahi thi",
+   "prompt": "a white and blue double-deck Indian passenger river ferry sitting still in a wide muddy grey-brown estuary at dusk, small distant silhouettes of passengers on its decks, orange last light under heavy clouds, aerial three-quarter view, calm tense mood",
+   "cam": "push",
+   "title": {
+    "kicker": "REAL INCIDENT, DEC 2026",
+    "flap": [
+     "STRANDED",
+     [
+      "105",
+      "red",
+      7
+     ]
+    ],
+    "suffix": "PEOPLE",
+    "big": 1
+   }
+  },
+  {
+   "id": "map",
+   "vo": "यह हुआ पश्चिम बंगाल में, गंगा के मुहाने पर, सागर द्वीप के पास।",
+   "cap": "Yeh hua Pashchim Bengal mein Ganga ke muhaane par Sagar dweep ke paas",
+   "hold": 1.2
+  },
+  {
+   "id": "stuck",
+   "vo": "द्वीप से क़रीब अठारह किलोमीटर दूर, एमवी चक्र नाम की फ़ेरी फँस गई।",
+   "cap": "Dweep se kareeb atharah kilometre door MV Chakra naam ki ferry phans gayi",
+   "prompt": "high aerial view of one small white passenger ferry alone and motionless in a huge empty expanse of brown-grey sea water, pale sandbank shapes under the surface, far hazy horizon, evening light",
+   "cam": "pull",
+   "title": {
+    "kicker": "FROM SAGAR ISLAND",
+    "flap": [
+     "18"
+    ],
+    "suffix": "KM",
+    "at": 3
+   }
+  },
+  {
+   "id": "call",
+   "vo": "मदद का संदेश मिला, और कोस्ट गार्ड ने हल्दिया से होवरक्राफ़्ट भेजा।",
+   "cap": "Madad ka sandesh mila aur Coast Guard ne Haldia se hovercraft bheja",
+   "prompt": "a large military style hovercraft with a black inflated rubber skirt and two big rear propellers speeding over grey water at dusk, huge white spray around it, seen from the front side, plain white hull without any writing",
+   "cam": "right",
+   "title": {
+    "kicker": "SENT FROM HALDIA",
+    "flap": [
+     "HOVERCRAFT"
+    ],
+    "at": 8
+   }
+  },
+  {
+   "id": "how",
+   "vo": "होवरक्राफ़्ट हवा की गद्दी पर चलता है, इसलिए उथले पानी और कीचड़ पर भी जा सकता है।",
+   "cap": "Hovercraft hawa ki gaddi par chalta hai isliye uthle paani aur keechad par bhi jaa sakta hai",
+   "prompt": "low close view of a hovercraft's black inflated rubber skirt gliding over a wet shiny mudflat and shallow water, air blowing spray and ripples outwards, sharp detail, evening light",
+   "cam": "left",
+   "title": {
+    "kicker": "IT RIDES ON",
+    "text": "A CUSHION OF AIR",
+    "at": 1
+   }
+  },
+  {
+   "id": "saved",
+   "vo": "अँधेरा होने को था, फिर भी सभी एक सौ पाँच तीर्थयात्री सुरक्षित निकाल लिए गए!",
+   "cap": "Andhera hone ko tha phir bhi sabhi ek sau paanch teerthyatri surakshit nikaal liye gaye",
+   "prompt": "Indian pilgrims with cloth bags and shawls seen only from behind, walking in a calm line along the deck towards rescuers in orange life jackets who are also seen from behind, sea and warm dusk light, hopeful mood",
+   "cam": "push",
+   "title": {
+    "kicker": "EVACUATED BY COAST GUARD",
+    "flap": [
+     "105/105"
+    ],
+    "at": 7
+   }
+  },
+  {
+   "id": "tow",
+   "vo": "फिर फ़ेरी को भी खींचकर, हिजली घाट जेटी तक पहुँचाया गया।",
+   "cap": "Phir ferry ko bhi kheenchkar Hijli Ghat jetty tak pahunchaya gaya",
+   "prompt": "a small tug boat towing an empty white passenger ferry with a thick rope across calm river water towards a simple concrete jetty with lamps, blue hour, reflections on the water",
+   "cam": "left",
+   "title": {
+    "kicker": "TOWED TO",
+    "text": "HIJLI GHAT JETTY",
+    "at": 5
+   }
+  },
+  {
+   "id": "motto",
+   "vo": "कोस्ट गार्ड का नारा है वयम् रक्षामः, यानी हम रक्षा करते हैं।",
+   "cap": "Coast Guard ka naara hai Vayam Rakshamah yaani hum raksha karte hain",
+   "prompt": "two sea rescuers in orange life jackets and helmets seen from behind standing at the rail of a vessel looking over a calm sea at night towards distant harbour lights, moonlight, quiet proud mood",
+   "cam": "up",
+   "title": {
+    "kicker": "VAYAM RAKSHAMAH",
+    "text": "WE PROTECT",
+    "at": 5
+   }
+  },
+  {
+   "id": "end",
+   "vo": "ऐसी ही सच्ची घटनाओं के लिए, फ़ॉलो कीजिए।",
+   "cap": "Aisi hi sachchi ghatnaon ke liye follow kijiye",
+   "prompt": "a wide calm river estuary at sunrise, one small ferry far away on the golden water, a few pilgrims seen from behind on the shore, huge soft sky in the upper half",
+   "cam": "pull",
+   "end": 1,
+   "title": {
+    "kicker": "SAGAR ISLAND, WEST BENGAL",
+    "flap": [
+     "ALL SAFE"
+    ],
+    "center": 1,
+    "sub": "REAL INCIDENT"
+   }
+  }
+ ],
+ "map": {
+  "steps": [
+   [
+    "india",
+    "INDIA",
+    "COUNTRY",
+    0
+   ],
+   [
+    "state",
+    "WEST BENGAL",
+    "STATE",
+    2
+   ],
+   [
+    "district",
+    "SOUTH 24 PARGANAS",
+    "DISTRICT",
+    5
+   ],
+   [
+    "place",
+    "SAGAR ISLAND",
+    "GANGA DELTA",
+    9
+   ]
+  ],
+  "state": "West Bengal",
+  "district": "South 24 Parganas",
+  "pin": [
+   88.09,
+   21.72
+  ],
+  "place_width": 36000,
+  "scenes": {
+   "place": [
+    "2020-12",
+    "2021-01",
+    "2021-02"
+   ]
+  },
+  "district_months": [
+   "2020-12",
+   "2021-01"
+  ]
+ },
+ "caption": "Samudra mein phans gaye 105 log! Phir kya hua? 🚢\n\nDec 2026, West Bengal: passenger ferry MV Chakra Sagar Island se kareeb 10 nautical mile (18.5 km) door phans gayi. Indian Coast Guard ne Haldia se hovercraft H-561 bheja aur sabhi 105 teerthyatri nikaal liye gaye. Ferry ko baad mein Hijli Ghat Jetty tak tow kiya gaya. 🙏\n\nFerry kyun phansi, yeh in reports mein nahi bataya gaya.\n\nAisi hi sachchi ghatnaon ke liye follow kijiye @desmon_alva\n\n📚 Sources: Indian Coast Guard, UNI, Asianet Newsable (24-25 Dec 2026)\n🎨 Visuals AI se bane hain, asli footage nahi. Satellite map real hai: contains modified Copernicus Sentinel data 2020-2021.\n🗺️ Map: DataMeet India (CC BY), Natural Earth, USGS, NOAA\n\n#CoastGuard #SagarIsland #WestBengal #Rescue #RealIncident #TrueStory #Hinglish #Reels",
+ "ai_label": "AI VISUALS, NOT REAL FOOTAGE"
+}
