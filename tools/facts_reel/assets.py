@@ -21,7 +21,7 @@ STYLE = ("Photorealistic documentary film still, vertical 9:16, tack sharp focus
          "rich natural colours, clean realistic light, 35mm lens. No text, no letters, no watermark, no logo")
 
 
-MAX_CALLS = 16  # hard stop per run: about 3,400 of the 10,000 free neurons a day
+MAX_CALLS = int(os.environ.get("MAX_PICTURES") or 16)  # hard stop per run: 16 = about 3,400 of the 10,000 free neurons a day; the @alvax.in reel uses 10
 calls = 0
 
 

@@ -1,0 +1,100 @@
+name: alvax.in fashion story reel (make)
+# desmon 26 Dec 2026: the amazing-facts reel format for @alvax.in, with true stories about Indian textiles
+# (Patola, Kanjivaram, Banarasi...). Same maker as facts-daily.yml (tools/facts_reel), own queue content/alvaxfacts.
+#  1. takes the next story from content/alvaxfacts/queue, makes the reel -> release alvaxfacts-YYYYMMDD-<id> (India date),
+#  2. starts AlvaXpress/alvaxpress-autopost "alvax-facts-post.yml", which posts it to @alvax.in at 5 PM India.
+# Free only: at most 10 pictures a run (MAX_PICTURES), about 2,100 of the 10,000 free Cloudflare neurons a day.
+on:
+  schedule:
+    - cron: "7 7 * * *"     # 12:37 PM India
+    - cron: "22 8 * * *"    # backups (GitHub timers often fire late)
+    - cron: "37 9 * * *"
+  workflow_dispatch:
+    inputs:
+      story: {description: "Story folder in content/alvaxfacts/queue (empty = next)", default: ""}
+      post:
+        description: "yes = make + post at 5 PM, no = make only, preview = test video in release alvaxfacts-assets-<id> (story stays queued)"
+        default: preview
+        type: choice
+        options: ["yes", "no", preview]
+permissions:
+  contents: write
+concurrency: {group: alvax-facts}
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      Q: content/alvaxfacts/queue
+      MAX_PICTURES: "10"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - id: pick
+        env: {WANT: "${{ github.event.inputs.story }}"}
+        run: |
+          day=$(TZ=Asia/Kolkata date +%Y%m%d)
+          if [ -z "$WANT" ] && gh release list -L 30 --json tagName -q '.[].tagName' | grep -q "^alvaxfacts-$day-"; then
+            echo "today's reel already made"; echo "skip=1" >> $GITHUB_OUTPUT; exit 0
+          fi
+          id="$WANT"
+          [ -z "$id" ] && id=$(ls $Q 2>/dev/null | LC_ALL=C sort | head -1)
+          if [ ! -f "$Q/$id/story.json" ]; then echo "::warning::alvax.in story queue is empty"; echo "skip=1" >> $GITHUB_OUTPUT; exit 0; fi
+          echo "id=$id" >> $GITHUB_OUTPUT; echo "tag=alvaxfacts-$day-$id" >> $GITHUB_OUTPUT
+      - if: steps.pick.outputs.skip != '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q requests pillow numpy edge-tts transformers opencv-python-headless rasterio pyshp mgrs
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          mkdir -p ~/.local/share/fonts && cd ~/.local/share/fonts
+          for f in barlowcondensed/BarlowCondensed-ExtraBold barlowcondensed/BarlowCondensed-SemiBold poppins/Poppins-SemiBold; do
+            curl -sfL -O "https://raw.githubusercontent.com/google/fonts/main/ofl/$f.ttf"
+          done
+      - if: steps.pick.outputs.skip != '1'
+        name: Pictures, voice and map
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+          ID: ${{ steps.pick.outputs.id }}
+        run: |
+          mkdir -p "out/af/$ID"
+          gh release download "alvaxfacts-assets-$ID" -p '*.png' -D "out/af/$ID" 2>/dev/null || true   # pictures from an earlier try
+          python tools/facts_reel/assets.py "$Q/$ID" "out/af/$ID"
+          python tools/facts_reel/geo.py "$Q/$ID"
+      - if: always() && steps.pick.outputs.skip != '1'
+        name: Keep the pictures, so a retry does not make them again
+        env: {ID: "${{ steps.pick.outputs.id }}"}
+        run: |
+          ls out/af/"$ID"/*.png >/dev/null 2>&1 || exit 0
+          gh release view "alvaxfacts-assets-$ID" >/dev/null 2>&1 || gh release create "alvaxfacts-assets-$ID" --prerelease --title "alvax.in story assets $ID" --notes "Working files, not posted"
+          gh release upload "alvaxfacts-assets-$ID" out/af/"$ID"/*.png --clobber
+      - if: steps.pick.outputs.skip != '1' && github.event.inputs.post == 'preview'
+        env: {ID: "${{ steps.pick.outputs.id }}"}
+        run: |
+          python tools/facts_reel/render.py "$Q/$ID" "out/af/$ID"
+          gh release upload "alvaxfacts-assets-$ID" "out/af/$ID/reel.mp4" "out/af/$ID/cover.jpg" --clobber
+      - if: steps.pick.outputs.skip != '1' && github.event.inputs.post != 'preview'
+        name: Render and publish the release
+        env:
+          ID: ${{ steps.pick.outputs.id }}
+          TAG: ${{ steps.pick.outputs.tag }}
+        run: |
+          d=out/af/$ID
+          python tools/facts_reel/render.py "$Q/$ID" "$d"
+          python -c "import json,sys;s=json.load(open(sys.argv[1],encoding='utf-8'));open(sys.argv[2],'w',encoding='utf-8').write(s['caption'])" "$Q/$ID/story.json" "$d/caption.txt"
+          gh release create "$TAG" "$d/reel.mp4" "$d/cover.jpg" "$d/caption.txt" --title "alvax.in story: $ID" --notes "Made $(date -u). Posted to @alvax.in by AlvaXpress/alvaxpress-autopost alvax-facts-post.yml." --prerelease
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase -q || true
+          mkdir -p content/alvaxfacts/done && git mv "$Q/$ID" content/alvaxfacts/done/
+          git commit -qm "alvax.in story reel made: $ID" && git push -q
+      - name: Start the @alvax.in post (waits for 5 PM India there)
+        if: steps.pick.outputs.skip != '1' && (github.event_name == 'schedule' || github.event.inputs.post == 'yes')
+        env:
+          GH_TOKEN: ${{ secrets.AUTOPOST_TOKEN }}
+          TAG: ${{ steps.pick.outputs.tag }}
+        run: |
+          [ -n "$GH_TOKEN" ] || { echo "AUTOPOST_TOKEN not set"; exit 0; }
+          gh api -X POST repos/AlvaXpress/alvaxpress-autopost/actions/workflows/alvax-facts-post.yml/dispatches -f ref=main -f "inputs[tag]=$TAG"

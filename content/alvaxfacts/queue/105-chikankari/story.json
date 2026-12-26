@@ -1,0 +1,158 @@
+{
+ "id": "105-chikankari",
+ "title": "Yeh kadhaai ek MUGHAL BEGUM ki wajah se mashhoor hui?",
+ "voice": "hi-IN-SwaraNeural",
+ "rate": "+10%",
+ "handle": "@alvax.in",
+ "disclaimer": "Sources: Lucknow District (UP Govt), GI Registry. Satellite picture is real (Copernicus Sentinel-2). Other visuals are AI.",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "कहा जाता है, यह कढ़ाई एक मुग़ल बेगम की वजह से मशहूर हुई!",
+   "cap": "Kaha jaata hai yeh kadhaai ek Mughal Begum ki wajah se mashhoor hui",
+   "prompt": "a woman seen from behind wearing a white kurta with delicate white floral chikankari embroidery, standing in the arched corridor of an old Mughal style monument, soft golden light, very sharp",
+   "cam": "push",
+   "title": {
+    "kicker": "LUCKNOW, UTTAR PRADESH",
+    "flap": [
+     "CHIKANKARI"
+    ],
+    "big": 1
+   }
+  },
+  {
+   "id": "map",
+   "vo": "यह है उत्तर प्रदेश का लखनऊ, चिकनकारी का शहर।",
+   "cap": "Yeh hai Uttar Pradesh ka Lucknow chikankari ka shehar",
+   "hold": 1.2
+  },
+  {
+   "id": "legend",
+   "vo": "कहानी है, कि बादशाह जहाँगीर की बेगम नूरजहाँ, इसे ईरान से लाईं।",
+   "cap": "Kahaani hai ki Baadshah Jahangir ki Begum Noorjahan ise Iran se laayin",
+   "prompt": "an elegant Mughal palace chamber with carved marble jali screens, a white muslin cloth with fine white floral embroidery laid on a low carved table, soft light through the jali, no people",
+   "cam": "left",
+   "title": {
+    "kicker": "THE LEGEND",
+    "text": "NOOR JAHAN",
+    "at": 7
+   }
+  },
+  {
+   "id": "white",
+   "vo": "शुरुआत में, यह सफ़ेद मलमल पर, सफ़ेद धागे से की जाती थी।",
+   "cap": "Shuruaat mein yeh safed malmal par safed dhaage se ki jaati thi",
+   "prompt": "macro of white-on-white floral embroidery on fine sheer muslin fabric held in a round wooden embroidery hoop, soft daylight, extremely sharp",
+   "cam": "push",
+   "title": {
+    "kicker": "ORIGINALLY",
+    "flap": [
+     "WHITE",
+     [
+      "ON WHITE",
+      "w",
+      6
+     ]
+    ]
+   }
+  },
+  {
+   "id": "block",
+   "vo": "पहले कपड़े पर लकड़ी के ठप्पे से, नीला डिज़ाइन छापा जाता है।",
+   "cap": "Pehle kapde par lakdi ke thappe se neela design chhaapa jaata hai",
+   "prompt": "hands pressing a carved wooden printing block onto white cotton fabric leaving a light blue floral outline print, ink tray beside, workshop table, daylight, sharp",
+   "cam": "right",
+   "title": {
+    "kicker": "STEP 1",
+    "text": "BLOCK PRINT",
+    "at": 4
+   }
+  },
+  {
+   "id": "stitch",
+   "vo": "इसमें तीस से ज़्यादा तरह के टाँके होते हैं, जैसे मुर्री, फंदा और जाली।",
+   "cap": "Ismein tees se zyada tarah ke taanke hote hain jaise murri phanda aur jaali",
+   "prompt": "close-up of hands with a needle doing fine white embroidery on a pastel pink cotton fabric in a wooden hoop, tiny knot stitches and open lattice work, warm light, macro sharp",
+   "cam": "push",
+   "title": {
+    "kicker": "TYPES OF STITCHES",
+    "flap": [
+     "30+"
+    ],
+    "at": 1
+   }
+  },
+  {
+   "id": "gi",
+   "vo": "दो हज़ार आठ में, लखनऊ चिकन को जीआई टैग मिला।",
+   "cap": "Do hazaar aath mein Lucknow chikan ko GI tag mila",
+   "prompt": "a row of pastel embroidered kurtas hanging in an old market shop, white, mint and peach with fine white embroidery, warm evening light",
+   "cam": "left",
+   "title": {
+    "kicker": "GI TAG",
+    "flap": [
+     "2008"
+    ],
+    "at": 1
+   }
+  },
+  {
+   "id": "end",
+   "vo": "क्या आपकी अलमारी में चिकनकारी है? कमेंट करें, और ऐसी फ़ैशन कहानियों के लिए, अलवाएक्स डॉट इन को फ़ॉलो करें।",
+   "cap": "Kya aapki almaari mein chikankari hai Comment karein aur aisi fashion kahaniyon ke liye alvax dot in ko follow karein",
+   "prompt": "a woman seen from behind in a white embroidered anarkali kurta walking towards a grand Mughal style gateway at golden hour, large sky above",
+   "cam": "pull",
+   "title": {
+    "kicker": "LUCKNOW CHIKANKARI",
+    "flap": [
+     "OWN ONE?"
+    ],
+    "center": 1,
+    "sub": "COMMENT + FOLLOW @ALVAX.IN"
+   },
+   "end": 1
+  }
+ ],
+ "map": {
+  "steps": [
+   [
+    "india",
+    "INDIA",
+    "COUNTRY",
+    0
+   ],
+   [
+    "state",
+    "UTTAR PRADESH",
+    "STATE",
+    2
+   ],
+   [
+    "district",
+    "LUCKNOW",
+    "DISTRICT",
+    5
+   ],
+   [
+    "place",
+    "LUCKNOW",
+    "CHIKAN CITY",
+    6
+   ]
+  ],
+  "state": "Uttar Pradesh",
+  "district": "Lucknow",
+  "pin": [
+   80.946,
+   26.85
+  ],
+  "place_width": 10000,
+  "scenes": {
+   "place": "2024-03"
+  },
+  "district_months": [
+   "2024-03"
+  ]
+ },
+ "caption": "Yeh kadhaai ek MUGHAL BEGUM ki wajah se mashhoor hui? 👑\n\nLucknow ki Chikankari ke baare mein kahaani hai ki Jahangir ki Begum Noorjahan ise Iran se laayin (yeh ek lok-katha hai). Pehle yeh safed malmal par safed dhaage se hoti thi. 🤍\nPehle lakdi ke thappe se neela design chhaapa jaata hai, phir 30 se zyada tarah ke taanke (murri, phanda, jaali...). 2008 mein \"Lucknow Chikan Craft\" ko GI tag mila. ✨\nAapki almaari mein chikankari hai? Comment mein bataiye 👇\n\n💌 Ye story us friend ko bhejo jo ethnic wear ki deewani hai\n📸 Aisi fashion stories ke liye follow karein @alvax.in\n🛍️ Ethnic wear shop karein: alvax.in\n🚚 Delivery all over India\n\n📚 Sources: Lucknow District (Govt of UP), GI Registry India\n🛰️ Satellite picture real hai: contains modified Copernicus Sentinel data 2024. Baaki visuals AI se bane hain.\n🗺️ Map: DataMeet India (CC BY), Natural Earth, USGS, NOAA\n\n#Chikankari #Lucknow #ChikanKurti #Handloom #alvax"
+}

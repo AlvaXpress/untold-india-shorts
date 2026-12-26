@@ -39,6 +39,12 @@
    - Manual run with post = preview makes a test video in release `facts-assets-<id>` without posting; its pictures are re-used on the day.
    - **Must never cost money:** at most 16 pictures a run (~210 of the 10,000 free Cloudflare neurons each), 7-12 per story, one story a day.
 
+7. **Daily fashion-story reel to @alvax.in (owner OK 26 Dec 2026):**
+   - Same maker as section 6, own queue `content/alvaxfacts/queue/` (true stories about Indian textiles: Patola, Kanjivaram, Banarasi...), voice hi-IN-SwaraNeural, handle @alvax.in, ends with "follow alvax dot in". No price.
+   - `alvax-facts.yml` (12:37 PM India + backups) makes release `alvaxfacts-YYYYMMDD-<id>` (India date) and starts `alvax-facts-post.yml` in AlvaXpress/alvaxpress-autopost (AUTOPOST_TOKEN), which posts it to @alvax.in through the store at 5 PM India.
+   - At most 10 pictures a run (`MAX_PICTURES=10`). With the desmon_alva facts reel (16) and the Short this stays under the 10,000 free neurons a day.
+   - Manual run with post = preview makes a test video in release `alvaxfacts-assets-<id>`. The queue does not refill itself; an empty queue just skips.
+
 ## Rules
 - Free only. This repo is public, so GitHub minutes are free.
 - The owner types all tokens and secrets himself. Secrets here: CF_ACCOUNT_ID, CF_AI_TOKEN, YT_*, GEMINI_API_KEY, IG_TOKEN, IG_USER_ID.
