@@ -1,0 +1,191 @@
+{
+ "id": "004-barren-island",
+ "title": "Bharat ka ZINDA jwalamukhi kahan hai?",
+ "voice": "hi-IN-MadhurNeural",
+ "rate": "+12%",
+ "handle": "@desmon_alva",
+ "disclaimer": "Sources: Smithsonian Global Volcanism Program, Wikipedia (Barren Island). Satellite pictures are real (Copernicus Sentinel-2). Other visuals are AI.",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "क्या आप जानते हैं? भारत में एक ज़िंदा ज्वालामुखी है, जो आज भी आग उगलता है!",
+   "cap": "Kya aap jaante hain Bharat mein ek zinda jwalamukhi hai jo aaj bhi aag ugalta hai",
+   "prompt": "a small dark volcanic island in a deep blue tropical sea erupting at dusk, glowing red lava running down the black cone into the sea, tall ash plume, aerial view, dramatic light",
+   "cam": "push",
+   "fx": [
+    "embers"
+   ],
+   "title": {
+    "kicker": "INDIA HAS ONE",
+    "flap": [
+     "ASLEEP?",
+     [
+      "ALIVE",
+      "red",
+      7
+     ]
+    ],
+    "big": 1
+   }
+  },
+  {
+   "id": "map",
+   "vo": "यह है अंडमान द्वीपों के पास, समुद्र के बीच, बैरन आइलैंड।",
+   "cap": "Yeh hai Andaman dweepon ke paas samudra ke beech Barren Island",
+   "hold": 1.2
+  },
+  {
+   "id": "only",
+   "vo": "वैज्ञानिकों के रिकॉर्ड में, सुमात्रा से बर्मा तक की कतार में, यही एक सक्रिय ज्वालामुखी है।",
+   "cap": "Vaigyanikon ke record mein Sumatra se Burma tak ki kataar mein yahi ek sakriya jwalamukhi hai",
+   "prompt": "aerial view of a line of lush green tropical islands in a turquoise blue sea stretching to the horizon, one island in the distance with a thin column of grey volcanic smoke, morning light",
+   "cam": "right",
+   "title": {
+    "kicker": "IN THIS VOLCANIC ARC",
+    "text": "THE ONLY ACTIVE ONE",
+    "at": 10
+   }
+  },
+  {
+   "id": "under",
+   "vo": "और जो आपको दिखता है, वह सिर्फ़ उसकी चोटी है!",
+   "cap": "Aur jo aapko dikhta hai woh sirf uski choti hai",
+   "prompt": "split view cutaway half above and half under water, a small volcanic island cone with smoke above the sea surface in the upper third, and below the water a gigantic dark underwater mountain widening down into the deep blue ocean",
+   "cam": "up",
+   "title": {
+    "kicker": "WHAT YOU SEE",
+    "text": "ONLY THE TIP",
+    "at": 5
+   }
+  },
+  {
+   "id": "deep",
+   "vo": "असली पहाड़ समुद्र के अंदर, दो हज़ार मीटर से भी नीचे से शुरू होता है।",
+   "cap": "Asli pahaad samudra ke andar do hazaar metre se bhi neeche se shuru hota hai",
+   "prompt": "deep underwater view of the base of a huge submarine volcano on the dark ocean floor, black lava rocks, faint blue light from far above, small glowing cracks, a few deep sea fish",
+   "cam": "pull",
+   "fx": [
+    "motes"
+   ],
+   "title": {
+    "kicker": "STARTS BELOW THE SEA",
+    "flap": [
+     "2,250"
+    ],
+    "suffix": "M",
+    "at": 5
+   }
+  },
+  {
+   "id": "sleep",
+   "vo": "डेढ़ सौ साल तक यह शांत रहा, फिर उन्नीस सौ इक्यानवे में, अचानक फट पड़ा!",
+   "cap": "Dedh sau saal tak yeh shaant raha phir unnees sau ikyaanve mein achanak phat pada",
+   "prompt": "violent explosive eruption of a volcanic island at night, fountains of bright orange lava, volcanic lightning in the ash cloud, red reflections on the black sea",
+   "cam": "shake",
+   "fx": [
+    "flash",
+    "embers"
+   ],
+   "title": {
+    "kicker": "AFTER 150 QUIET YEARS",
+    "flap": [
+     "SILENT",
+     [
+      "1991",
+      "red",
+      8
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sat",
+   "vo": "यह सैटेलाइट की असली तस्वीर है, यहाँ कोई इंसान नहीं रहता।",
+   "cap": "Yeh satellite ki asli tasveer hai yahan koi insaan nahi rehta",
+   "shots": [
+    [
+     "place",
+     0
+    ]
+   ],
+   "width": 5600,
+   "title": {
+    "kicker": "REAL SATELLITE PICTURE",
+    "flap": [
+     "0"
+    ],
+    "suffix": "PEOPLE",
+    "at": 6
+   }
+  },
+  {
+   "id": "goats",
+   "vo": "पर यहाँ जंगली बकरियाँ रहती हैं, जो एक सदी से भी पहले छोड़ी गई थीं!",
+   "cap": "Par yahan jungli bakriyan rehti hain jo ek sadi se bhi pehle chhodi gayi thin",
+   "prompt": "a few wild goats standing on black volcanic rocks among green bushes on a tropical island, a smoking volcano cone behind them, blue sea, sharp detail",
+   "cam": "left",
+   "title": {
+    "kicker": "THE ONLY RESIDENTS",
+    "text": "WILD GOATS",
+    "at": 2
+   }
+  },
+  {
+   "id": "end",
+   "vo": "क्या आपको यह पता था? कमेंट में बताइए, और रोज़ ऐसे अमेज़िंग फ़ैक्ट्स के लिए, फ़ॉलो कीजिए।",
+   "cap": "Kya aapko yeh pata tha Comment mein bataiye aur roz aise amazing facts ke liye follow kijiye",
+   "prompt": "a small boat with two people seen from behind floating on a calm dark sea at blue hour, a distant volcanic island with a faint red glow at its top on the horizon, big starry sky in the upper half",
+   "cam": "pull",
+   "end": 1,
+   "title": {
+    "kicker": "BARREN ISLAND, ANDAMAN",
+    "flap": [
+     "DID YOU KNOW?"
+    ],
+    "center": 1,
+    "sub": "COMMENT YOUR ANSWER"
+   }
+  }
+ ],
+ "map": {
+  "steps": [
+   [
+    "india",
+    "INDIA",
+    "COUNTRY",
+    0
+   ],
+   [
+    "state",
+    "ANDAMAN",
+    "STATE",
+    2
+   ],
+   [
+    "district",
+    "ANDAMAN SEA",
+    "DISTRICT",
+    5
+   ],
+   [
+    "place",
+    "BARREN ISLAND",
+    "VOLCANO",
+    8
+   ]
+  ],
+  "state": "Andaman & Nicobar",
+  "district": "North & Middle Andaman",
+  "pin": [
+   93.858,
+   12.278
+  ],
+  "place_width": 8000,
+  "scenes": {
+   "place": "2021-02"
+  },
+  "district_state": "Andaman & Nicobar Island",
+  "district_relief": true
+ },
+ "caption": "Bharat ka ZINDA jwalamukhi kahan hai?\n\nAndaman ke paas Barren Island par Bharat ka zinda jwalamukhi hai! 🌋 1991 mein yeh kareeb 150 saal ki shaanti ke baad phir phata, aur haal ke saalon mein bhi activity record hui hai.\n\nJo dikhta hai woh sirf choti hai: pahaad samudra mein 2,250 metre neeche se shuru hota hai.\n\nAise hi amazing facts ke liye follow kijiye @desmon_alva\n\n📚 Sources: Smithsonian Global Volcanism Program, Wikipedia (Barren Island)\n🛰️ Satellite pictures real hain: contains modified Copernicus Sentinel data. Baaki visuals AI se bane hain.\n\n#BarrenIsland #Andaman #Volcano #Science #AmazingFacts #IncredibleIndia #FactsInHindi #Hinglish #DidYouKnow #Reels"
+}

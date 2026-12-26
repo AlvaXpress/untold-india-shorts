@@ -1,0 +1,201 @@
+{
+ "id": "003-root-bridge",
+ "title": "Yeh pul banaya nahi, UGAYA jaata hai!",
+ "voice": "hi-IN-MadhurNeural",
+ "rate": "+12%",
+ "handle": "@desmon_alva",
+ "disclaimer": "Sources: UNESCO tentative list (Jingkieng Jri), Wikipedia (Living root bridge). Satellite pictures are real (Copernicus Sentinel-2). Other visuals are AI.",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "भारत में एक ऐसा पुल है, जिसे बनाया नहीं, उगाया जाता है!",
+   "cap": "Bharat mein ek aisa pul hai jise banaya nahi ugaya jaata hai",
+   "prompt": "a magnificent living root bridge made of thick twisted tree roots spanning a clear green stream in a lush misty rainforest gorge in Meghalaya, big mossy boulders, soft sun rays, viewed from the stream",
+   "cam": "push",
+   "title": {
+    "kicker": "MEGHALAYA, INDIA",
+    "flap": [
+     "BUILT?",
+     [
+      "GROWN",
+      "green",
+      9
+     ]
+    ],
+    "big": 1
+   }
+  },
+  {
+   "id": "map",
+   "vo": "यह है मेघालय की, पूर्वी खासी पहाड़ियों का, नोंगरियाट गाँव।",
+   "cap": "Yeh hai Meghalaya ki Purvi Khasi pahadiyon ka Nongriat gaon",
+   "hold": 1.2
+  },
+  {
+   "id": "rain",
+   "vo": "यहाँ इतनी बारिश होती है, कि लकड़ी के पुल सड़ जाते हैं।",
+   "cap": "Yahan itni baarish hoti hai ki lakdi ke pul sad jaate hain",
+   "prompt": "a broken rotten bamboo footbridge collapsing over a roaring flooded brown river in a dark green rainforest gorge, extremely heavy rain, mist",
+   "cam": "right",
+   "fx": [
+    "rain"
+   ],
+   "title": {
+    "kicker": "THE PROBLEM",
+    "text": "WOOD ROTS HERE",
+    "at": 6
+   }
+  },
+  {
+   "id": "idea",
+   "vo": "तो खासी लोगों ने रबर के पेड़ की, ज़िंदा जड़ों से पुल बना दिया।",
+   "cap": "To Khasi logon ne rubber ke ped ki zinda jadon se pul bana diya",
+   "prompt": "close-up of the hands of an Indian villager carefully weaving and tying long thin living aerial roots of a rubber fig tree along a bamboo guide over a stream, green rainforest background",
+   "cam": "push",
+   "title": {
+    "kicker": "THE TREE",
+    "text": "FICUS ELASTICA",
+    "at": 4
+   }
+  },
+  {
+   "id": "grow",
+   "vo": "जड़ों को नदी के पार मोड़ा जाता है, और इसमें क़रीब पंद्रह साल लगते हैं।",
+   "cap": "Jadon ko nadi ke paar moda jaata hai aur ismein kareeb pandrah saal lagte hain",
+   "prompt": "young thin tree roots stretched from one river bank to the other along split bamboo poles over a clear rocky stream, an early stage living root bridge, rainforest, soft light",
+   "cam": "left",
+   "bars": [
+    [
+     "YEAR 1",
+     0.0,
+     0.12,
+     1
+    ],
+    [
+     "YEAR 8",
+     0.0,
+     0.5,
+     6
+    ],
+    [
+     "YEAR 15",
+     0.0,
+     1.0,
+     11
+    ]
+   ],
+   "title": {
+    "kicker": "GROWING TIME",
+    "text": "ABOUT 15 YEARS",
+    "at": 9
+   }
+  },
+  {
+   "id": "strong",
+   "vo": "सीमेंट का पुल पुराना होकर कमज़ोर होता है, पर यह और मज़बूत होता जाता है!",
+   "cap": "Cement ka pul purana hokar kamzor hota hai par yeh aur mazboot hota jaata hai",
+   "prompt": "extreme close-up of massive interlocked living tree roots forming the deck and railing of an old root bridge, moss, rain drops, stone slabs laid in the walkway, very detailed",
+   "cam": "up",
+   "title": {
+    "kicker": "WITH AGE IT GETS",
+    "flap": [
+     "WEAKER",
+     [
+      "STRONGER",
+      "green",
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "id": "people",
+   "vo": "कुछ पुलों पर, एक साथ पचास लोग चल सकते हैं।",
+   "cap": "Kuch pulon par ek saath pachaas log chal sakte hain",
+   "prompt": "a cheerful group of many Khasi villagers and children in colourful clothes seen from behind walking across a wide strong living root bridge in a green rainforest",
+   "cam": "pull",
+   "title": {
+    "kicker": "CARRIES AT ONCE",
+    "flap": [
+     "50"
+    ],
+    "suffix": "PEOPLE",
+    "at": 5
+   }
+  },
+  {
+   "id": "double",
+   "vo": "नोंगरियाट में तो दो मंज़िला पुल है, जो क़रीब दो सौ साल पुराना माना जाता है!",
+   "cap": "Nongriat mein to do manzila pul hai jo kareeb do sau saal purana maana jaata hai",
+   "prompt": "a double decker living root bridge, two separate root walkways one exactly above the other spanning the same rocky stream with a small waterfall and blue green pool, dense Meghalaya rainforest, sun rays",
+   "cam": "push",
+   "title": {
+    "kicker": "DOUBLE DECKER BRIDGE",
+    "flap": [
+     "200"
+    ],
+    "suffix": "YEARS OLD",
+    "at": 8
+   }
+  },
+  {
+   "id": "end",
+   "vo": "क्या आपको यह पता था? कमेंट में बताइए, और रोज़ ऐसे अमेज़िंग फ़ैक्ट्स के लिए, फ़ॉलो कीजिए।",
+   "cap": "Kya aapko yeh pata tha Comment mein bataiye aur roz aise amazing facts ke liye follow kijiye",
+   "prompt": "two friends seen from behind sitting on a mossy boulder beside a clear pool looking at a living root bridge in a misty green rainforest gorge at dusk, soft sky opening above the trees in the upper half",
+   "cam": "pull",
+   "end": 1,
+   "title": {
+    "kicker": "NONGRIAT, MEGHALAYA",
+    "flap": [
+     "WOULD YOU GO?"
+    ],
+    "center": 1,
+    "sub": "COMMENT YOUR ANSWER"
+   }
+  }
+ ],
+ "map": {
+  "steps": [
+   [
+    "india",
+    "INDIA",
+    "COUNTRY",
+    0
+   ],
+   [
+    "state",
+    "MEGHALAYA",
+    "STATE",
+    2
+   ],
+   [
+    "district",
+    "KHASI HILLS",
+    "DISTRICT",
+    4
+   ],
+   [
+    "place",
+    "NONGRIAT",
+    "VILLAGE",
+    8
+   ]
+  ],
+  "state": "Meghalaya",
+  "district": "East Khasi Hills",
+  "pin": [
+   91.672,
+   25.2508
+  ],
+  "place_width": 8000,
+  "scenes": {
+   "place": "2020-12"
+  },
+  "district_months": [
+   "2020-11",
+   "2020-12"
+  ]
+ },
+ "caption": "Yeh pul banaya nahi, UGAYA jaata hai!\n\nMeghalaya ke Khasi log rubber fig ke ped ki zinda jadon ko nadi ke paar modkar pul UGATE hain. Banne mein kareeb 15 saal lagte hain, aur kuch pul 50 logon ka wazan utha lete hain! 🌿\n\nCement ka pul kamzor hota hai, yeh samay ke saath mazboot hota hai.\n\nAise hi amazing facts ke liye follow kijiye @desmon_alva\n\n📚 Sources: UNESCO tentative list (Jingkieng Jri), Wikipedia (Living root bridge)\n🛰️ Satellite pictures real hain: contains modified Copernicus Sentinel data. Baaki visuals AI se bane hain.\n\n#Meghalaya #LivingRootBridge #Nongriat #NatureLovers #AmazingFacts #IncredibleIndia #FactsInHindi #Hinglish #DidYouKnow #Reels"
+}

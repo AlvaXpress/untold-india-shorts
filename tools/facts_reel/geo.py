@@ -165,24 +165,24 @@ def read(scene, b, w):
 def mosaic(path, b, months):
     """Cloud-free district picture: scenes are matched in tone, then the darker-middle value is kept per pixel."""
     jobs = [(t, m) for t in tiles(b) for m in months]
-    with ThreadPoolExecutor(12) as p:
+    with ThreadPoolExecutor(8) as p:
         found = list(p.map(lambda a: scenes(*a), jobs))
         by = {}
         for (t, _), f in zip(jobs, found):
             by.setdefault(t, []).extend(f)
-        st = list(p.map(lambda s: read(s, b, 1200), [s for f in by.values() for s in f[-9:]]))
+        st = list(p.map(lambda s: read(s, b, 1000), [s for f in by.values() for s in f[-7:]]))
     st = np.stack([a for a in st if a.any()])
     h, w = st.shape[1:3]
-    f = st.astype(np.float32)
+    f = st.astype(np.float16)
     ok = st.sum(3) > 0
     clear = ok & (st.min(3) < 120)
-    means = [f[i][clear[i]].mean(0) for i in range(len(f)) if clear[i].sum() > 5000]
+    means = [f[i][clear[i]].astype(np.float32).mean(0) for i in range(len(f)) if clear[i].sum() > 5000 and clear[i].sum() > 0.4 * ok[i].sum()]
     goal = np.median(means, 0)
-    goal = goal * max(1.0, 85 / goal.mean())
+    goal = goal * float(np.clip(85 / goal.mean(), 1.0, 1.35))
     for i in range(len(f)):
         if clear[i].sum() > 5000:
-            f[i] *= np.clip(goal / f[i][clear[i]].mean(0), 0.5, 2.2)
-    lum = f.sum(3)
+            f[i] *= np.clip(goal / f[i][clear[i]].astype(np.float32).mean(0), 0.75, 1.35)
+    lum = f.astype(np.float32).sum(3)
     lum[~ok] = 1e9
     idx = np.argsort(lum, 0)
     pick = np.take_along_axis(idx, np.maximum((ok.sum(0) - 1) * 2 // 5, 0)[None], 0)[0]
@@ -194,25 +194,37 @@ def mosaic(path, b, months):
 def place(path, b, when):
     """One real satellite picture: an exact day, or the clearest day of a month."""
     c = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]
-    found = [s for t in tiles(b, 3) for s in scenes(t, when)]
-    if when.count("-") == 2:
-        found = [s for s in found if when.replace("-", "") in s]
+    days = {}
+    for month in ([when] if isinstance(when, str) else when):
+        for t in tiles(b, 3):
+            for s in scenes(t, month):
+                day = re.search(r"_(20\d{6})_", s).group(1)
+                if month.count("-") < 2 or day == month.replace("-", ""):
+                    days.setdefault(day, []).append(s)
+    found = sorted(days)
     if not found:
         raise SystemExit(f"no satellite picture for {when}")
     q = (b[2] - b[0]) / 5
     core = [c[0] - q, c[1] - q, c[0] + q, c[1] + q]
 
-    def cloud(s):
-        small, mid = read(s, b, 160), read(s, core, 80)
+    def join(day, box, w):
+        o = None
+        for s in days[day]:  # tiles of one day overlap, so fill only what is still empty
+            a = read(s, box, w)
+            o = a if o is None else np.where(o.sum(2, keepdims=True) == 0, a, o)
+        return o
+
+    def cloud(day):
+        small, mid = join(day, b, 160), join(day, core, 80)
         empty = (small.sum(2) == 0).mean()
         bad = lambda a: ((a.min(2) > 150) | (a.sum(2) == 0)).mean()
-        return empty * 3 + bad(small) + 2 * bad(mid)
+        return empty * 6 + bad(small) + 2 * bad(mid)
     with ThreadPoolExecutor(8) as p:
         score = list(p.map(cloud, found))
     best = found[int(np.argmin(score))]
-    Image.fromarray(read(best, b, 1000)).save(path, quality=94)
-    print(f"  {path.name}: {best.split('/')[-2]} (cloud score {min(score):.2f})", flush=True)
-    return re.search(r"_(20\d{6})_", best).group(1)
+    Image.fromarray(join(best, b, 1000)).save(path, quality=94)
+    print(f"  {path.name}: {best} (cloud score {min(score):.2f})", flush=True)
+    return best
 
 
 def main(sdir):
@@ -236,7 +248,10 @@ def main(sdir):
     B = {"india": relief(out / "india.jpg", [mx(52), my(-14), mx(112), my(52)], 7),
          "state": relief(out / "state.jpg", around(big(cfg["state"]), 1.8, 3e5), 5)}
     B["district"] = around(max((p for _, p in dist), key=len), 1.25, 6e4)
-    mosaic(out / "district.jpg", B["district"], cfg.get("district_months", ["2020-03", "2020-04"]))
+    if cfg.get("district_relief") or B["district"][2] - B["district"][0] > 2.6e5:  # snow, open sea or a huge district
+        B["district"] = relief(out / "district.jpg", B["district"], 4)
+    else:
+        mosaic(out / "district.jpg", B["district"], cfg.get("district_months", ["2020-03", "2020-04"]))
     hw = cfg.get("place_width", 7000) * 0.74
     B["place"] = [pin[0] - hw, pin[1] - hw * 1.8, pin[0] + hw, pin[1] + hw * 1.8]
     dates = {n: place(out / f"{n}.jpg", B["place"], w) for n, w in cfg["scenes"].items()}

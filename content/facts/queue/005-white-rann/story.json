@@ -1,0 +1,206 @@
+{
+ "id": "005-white-rann",
+ "title": "Yeh safed registan har saal SAMUDRA ban jaata hai!",
+ "voice": "hi-IN-MadhurNeural",
+ "rate": "+12%",
+ "handle": "@desmon_alva",
+ "disclaimer": "Sources: NASA Earth Observatory. Satellite pictures are real (Copernicus Sentinel-2). Other visuals are AI.",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "यह बर्फ़ नहीं है! यह नमक है, और यह हर साल ग़ायब हो जाता है।",
+   "cap": "Yeh barf nahi hai Yeh namak hai aur yeh har saal gayab ho jaata hai",
+   "prompt": "an endless flat brilliant white salt desert with hexagonal salt crust patterns under a deep blue sky, one person in a bright red Gujarati shawl seen from behind walking far in the middle, very sharp",
+   "cam": "push",
+   "title": {
+    "kicker": "GUJARAT, INDIA",
+    "flap": [
+     "SNOW?",
+     [
+      "SALT",
+      "w",
+      5
+     ]
+    ],
+    "big": 1
+   }
+  },
+  {
+   "id": "map",
+   "vo": "यह है गुजरात के कच्छ ज़िले का, सफ़ेद रण।",
+   "cap": "Yeh hai Gujarat ke Kachchh zile ka Safed Rann",
+   "hold": 1.2
+  },
+  {
+   "id": "sea",
+   "vo": "हज़ारों साल पहले, यहाँ अरब सागर का उथला हिस्सा था।",
+   "cap": "Hazaron saal pehle yahan Arab Sagar ka uthla hissa tha",
+   "prompt": "a wide shallow turquoise sea bay thousands of years ago with low sandy shores and mangroves, seen from the air, warm sunlight, no people, no boats",
+   "cam": "left",
+   "title": {
+    "kicker": "THOUSANDS OF YEARS AGO",
+    "text": "THIS WAS THE SEA",
+    "at": 3
+   }
+  },
+  {
+   "id": "monsoon",
+   "vo": "आज भी हर मानसून में, समुद्र का पानी यहाँ लौट आता है।",
+   "cap": "Aaj bhi har monsoon mein samudra ka paani yahan laut aata hai",
+   "prompt": "a vast flat plain completely flooded with shallow mirror-like water under huge dark monsoon clouds, perfect reflections, a distant line of light on the horizon",
+   "cam": "right",
+   "fx": [
+    "rain"
+   ],
+   "title": {
+    "kicker": "MONSOON",
+    "flap": [
+     "DESERT",
+     [
+      "SEA",
+      "green",
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sat",
+   "vo": "सैटेलाइट में देखिए। अक्टूबर में पानी, और मार्च में नमक!",
+   "cap": "Satellite mein dekhiye October mein paani aur March mein namak",
+   "shots": [
+    [
+     "rann_wet",
+     0
+    ],
+    [
+     "place",
+     7
+    ]
+   ],
+   "width": 13000,
+   "hold": 0.8,
+   "title": {
+    "kicker": "REAL SATELLITE PICTURES",
+    "flap": [
+     "OCT 2020",
+     [
+      "MAR 2021",
+      "w",
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dry",
+   "vo": "पानी सूखता है, और पीछे रह जाती है, नमक की सफ़ेद चादर।",
+   "cap": "Paani sookhta hai aur peeche reh jaati hai namak ki safed chaadar",
+   "prompt": "macro photograph of sparkling white salt crystals forming on the edge of drying shallow water, cube shaped crystals, low golden sun, extremely sharp",
+   "cam": "push",
+   "bars": [
+    [
+     "WATER",
+     0.95,
+     0.08,
+     1
+    ],
+    [
+     "SALT",
+     0.05,
+     0.95,
+     8
+    ]
+   ],
+   "title": {
+    "kicker": "AFTER THE RAINS",
+    "text": "THE WATER DRIES"
+   }
+  },
+  {
+   "id": "size",
+   "vo": "यह इलाक़ा छब्बीस हज़ार वर्ग किलोमीटर का है, यानी त्रिपुरा से दोगुने से भी बड़ा!",
+   "cap": "Yeh ilaaka chhabbees hazaar varg kilometre ka hai yaani Tripura se dogune se bhi bada",
+   "prompt": "extremely high aerial view of an immense white salt flat stretching to the curved horizon, tiny line of camels far below casting long shadows, sunrise",
+   "cam": "pull",
+   "title": {
+    "kicker": "RANN OF KUTCH, SQUARE KM",
+    "flap": [
+     "26,000"
+    ],
+    "at": 2
+   }
+  },
+  {
+   "id": "life",
+   "vo": "और इस सूखे नमक के पास, रहते हैं जंगली गधे, और आते हैं फ़्लेमिंगो।",
+   "cap": "Aur is sookhe namak ke paas rehte hain jungli gadhe aur aate hain flamingo",
+   "prompt": "a small herd of Indian wild asses with sandy brown and white coats running across a dry cracked salt plain, dust in golden light, a flock of pink flamingos in shallow water far behind",
+   "cam": "left",
+   "title": {
+    "kicker": "WHO LIVES HERE",
+    "text": "WILD ASSES + FLAMINGOS",
+    "at": 6
+   }
+  },
+  {
+   "id": "end",
+   "vo": "क्या आपको यह पता था? कमेंट में बताइए, और रोज़ ऐसे अमेज़िंग फ़ैक्ट्स के लिए, फ़ॉलो कीजिए।",
+   "cap": "Kya aapko yeh pata tha Comment mein bataiye aur roz aise amazing facts ke liye follow kijiye",
+   "prompt": "two friends in colourful Kutchi shawls seen from behind sitting on the white salt desert at night under a huge full moon, the salt glowing blue white, large night sky in the upper half",
+   "cam": "pull",
+   "end": 1,
+   "title": {
+    "kicker": "WHITE RANN, GUJARAT",
+    "flap": [
+     "WOULD YOU GO?"
+    ],
+    "center": 1,
+    "sub": "COMMENT YOUR ANSWER"
+   }
+  }
+ ],
+ "map": {
+  "steps": [
+   [
+    "india",
+    "INDIA",
+    "COUNTRY",
+    0
+   ],
+   [
+    "state",
+    "GUJARAT",
+    "STATE",
+    2
+   ],
+   [
+    "district",
+    "KACHCHH",
+    "DISTRICT",
+    4
+   ],
+   [
+    "place",
+    "WHITE RANN",
+    "SALT DESERT",
+    7
+   ]
+  ],
+  "state": "Gujarat",
+  "district": "Kachchh",
+  "pin": [
+   69.52,
+   23.9
+  ],
+  "place_width": 15000,
+  "scenes": {
+   "place": "2021-03",
+   "rann_wet": "2020-10"
+  },
+  "district_months": [
+   "2021-03"
+  ]
+ },
+ "caption": "Yeh safed registan har saal SAMUDRA ban jaata hai!\n\nKachchh ka Safed Rann barf nahi, NAMAK hai! 🤍 Har monsoon mein samudra ka paani yahan aata hai, aur sookhne par namak ki safed chaadar reh jaati hai.\n\nHazaron saal pehle yeh Arab Sagar ka hissa tha.\n\nAise hi amazing facts ke liye follow kijiye @desmon_alva\n\n📚 Sources: NASA Earth Observatory\n🛰️ Satellite pictures real hain: contains modified Copernicus Sentinel data. Baaki visuals AI se bane hain.\n\n#RannOfKutch #WhiteRann #Gujarat #Kachchh #AmazingFacts #IncredibleIndia #FactsInHindi #Hinglish #DidYouKnow #Reels"
+}

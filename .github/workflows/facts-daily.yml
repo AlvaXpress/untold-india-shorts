@@ -14,10 +14,10 @@ on:
     inputs:
       story: {description: "Story folder in content/facts/queue (empty = next)", default: ""}
       post:
-        description: "Post to Instagram? (dry = only show what would post, no = make only)"
+        description: "Post to Instagram? (dry = only show what would post, no = make only, preview = test video in release facts-assets-<id>, story stays queued)"
         default: dry
         type: choice
-        options: [dry, "yes", "no"]
+        options: [dry, "yes", "no", preview]
   push:
     branches: [facts-reel]   # test runs: make the reel, never post
     paths: [".github/workflows/facts-daily.yml", "tools/facts_reel/**"]
@@ -74,7 +74,12 @@ jobs:
           ls out/facts/"$ID"/*.png >/dev/null 2>&1 || exit 0
           gh release view "facts-assets-$ID" >/dev/null 2>&1 || gh release create "facts-assets-$ID" --prerelease --title "Facts reel assets $ID" --notes "Working files, not posted"
           gh release upload "facts-assets-$ID" out/facts/"$ID"/*.png --clobber
-      - if: steps.pick.outputs.skip != '1'
+      - if: steps.pick.outputs.skip != '1' && github.event.inputs.post == 'preview'
+        env: {ID: "${{ steps.pick.outputs.id }}"}
+        run: |
+          python tools/facts_reel/render.py "content/facts/queue/$ID" "out/facts/$ID"
+          gh release upload "facts-assets-$ID" "out/facts/$ID/reel.mp4" "out/facts/$ID/cover.jpg" --clobber
+      - if: steps.pick.outputs.skip != '1' && github.event.inputs.post != 'preview'
         name: Render and publish the release
         env:
           ID: ${{ steps.pick.outputs.id }}
@@ -89,7 +94,7 @@ jobs:
           mkdir -p content/facts/done && git mv "content/facts/queue/$ID" content/facts/done/
           git commit -qm "Facts reel made: $ID" && git push -q
       - name: Post to Instagram desmon_alva
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.post != 'no')
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !contains(fromJSON('["no","preview"]'), github.event.inputs.post))
         env:
           KIND: facts
           MAX_POSTS: "1"

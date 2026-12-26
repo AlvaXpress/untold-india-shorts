@@ -1,0 +1,191 @@
+{
+ "id": "006-floating-park",
+ "title": "Duniya ka TAIRTA hua national park Bharat mein hai!",
+ "voice": "hi-IN-MadhurNeural",
+ "rate": "+12%",
+ "handle": "@desmon_alva",
+ "disclaimer": "Sources: Wikipedia (Keibul Lamjao National Park, Sangai). Satellite pictures are real (Copernicus Sentinel-2). Other visuals are AI.",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "दुनिया का इकलौता तैरता हुआ नेशनल पार्क, भारत में है!",
+   "cap": "Duniya ka iklauta tairta hua national park Bharat mein hai",
+   "prompt": "aerial view of a big blue lake covered with round ring shaped floating green islands of grass, a narrow wooden boat between them, green hills of Manipur behind, morning light, very sharp",
+   "cam": "push",
+   "title": {
+    "kicker": "ONLY ONE IN THE WORLD",
+    "flap": [
+     "PARK",
+     [
+      "FLOATS",
+      "green",
+      3
+     ]
+    ],
+    "big": 1
+   }
+  },
+  {
+   "id": "map",
+   "vo": "यह है मणिपुर के बिष्णुपुर ज़िले में, लोकटक झील पर।",
+   "cap": "Yeh hai Manipur ke Bishnupur zile mein Loktak jheel par",
+   "hold": 1.2
+  },
+  {
+   "id": "phumdi",
+   "vo": "यहाँ की ज़मीन असल में ज़मीन नहीं। यह घास, जड़ों और मिट्टी की, तैरती परत है।",
+   "cap": "Yahan ki zameen asal mein zameen nahi Yeh ghaas jadon aur mitti ki tairti parat hai",
+   "prompt": "cutaway view of a floating island on a lake, thick mat of green grass above the water line and a dense layer of brown roots and soil hanging below in clear water, fish swimming underneath, realistic",
+   "cam": "up",
+   "title": {
+    "kicker": "THE FLOATING LAND IS CALLED",
+    "flap": [
+     "PHUMDI"
+    ],
+    "at": 2
+   }
+  },
+  {
+   "id": "ice",
+   "vo": "बर्फ़ के पहाड़ की तरह, इसका सिर्फ़ बीस प्रतिशत हिस्सा, पानी के ऊपर दिखता है।",
+   "cap": "Barf ke pahaad ki tarah iska sirf bees pratishat hissa paani ke upar dikhta hai",
+   "prompt": "half underwater split photograph of a floating grass island, thin green top above the calm water surface, very thick tangled root mass below the surface, light rays under water",
+   "cam": "pull",
+   "bars": [
+    [
+     "ABOVE",
+     0.0,
+     0.2,
+     8
+    ],
+    [
+     "BELOW",
+     0.0,
+     0.8,
+     10
+    ]
+   ],
+   "title": {
+    "kicker": "LIKE AN ICEBERG",
+    "flap": [
+     "20%"
+    ],
+    "suffix": "ABOVE",
+    "at": 7
+   }
+  },
+  {
+   "id": "sat",
+   "vo": "सैटेलाइट की इस असली तस्वीर में, पानी पर तैरते टुकड़े साफ़ दिखते हैं।",
+   "cap": "Satellite ki is asli tasveer mein paani par tairte tukde saaf dikhte hain",
+   "shots": [
+    [
+     "place",
+     0
+    ]
+   ],
+   "width": 11000,
+   "title": {
+    "kicker": "REAL SATELLITE PICTURE",
+    "text": "FLOATING ISLANDS",
+    "at": 6
+   }
+  },
+  {
+   "id": "deer",
+   "vo": "और यहीं रहता है संगाई, यानी नाचने वाला हिरण।",
+   "cap": "Aur yahin rehta hai Sangai yaani naachne wala hiran",
+   "prompt": "a graceful brown antlered deer with long curved brow antlers standing in tall green marsh grass beside misty water at golden sunrise, sharp detail",
+   "cam": "left",
+   "title": {
+    "kicker": "THE DANCING DEER",
+    "flap": [
+     "SANGAI"
+    ],
+    "at": 4
+   }
+  },
+  {
+   "id": "gone",
+   "vo": "एक समय इसे विलुप्त मान लिया गया था। फिर यह यहीं, दोबारा मिला!",
+   "cap": "Ek samay ise vilupt maan liya gaya tha Phir yeh yahin dobara mila",
+   "prompt": "misty empty marsh with tall grass at dawn, the faint silhouette of a single antlered deer appearing in the fog, emotional cinematic light",
+   "cam": "push",
+   "title": {
+    "kicker": "THE COMEBACK",
+    "flap": [
+     "EXTINCT",
+     [
+      "FOUND",
+      "green",
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "id": "end",
+   "vo": "क्या आपको यह पता था? कमेंट में बताइए, और रोज़ ऐसे अमेज़िंग फ़ैक्ट्स के लिए, फ़ॉलो कीजिए।",
+   "cap": "Kya aapko yeh pata tha Comment mein bataiye aur roz aise amazing facts ke liye follow kijiye",
+   "prompt": "two people seen from behind sitting in a narrow wooden boat on a calm lake with floating grass islands at pink and blue dusk, hills on the horizon, large sky in the upper half",
+   "cam": "pull",
+   "end": 1,
+   "title": {
+    "kicker": "LOKTAK LAKE, MANIPUR",
+    "flap": [
+     "WOULD YOU GO?"
+    ],
+    "center": 1,
+    "sub": "COMMENT YOUR ANSWER"
+   }
+  }
+ ],
+ "map": {
+  "steps": [
+   [
+    "india",
+    "INDIA",
+    "COUNTRY",
+    0
+   ],
+   [
+    "state",
+    "MANIPUR",
+    "STATE",
+    2
+   ],
+   [
+    "district",
+    "BISHNUPUR",
+    "DISTRICT",
+    4
+   ],
+   [
+    "place",
+    "LOKTAK LAKE",
+    "FLOATING PARK",
+    7
+   ]
+  ],
+  "state": "Manipur",
+  "district": "Bishnupur",
+  "pin": [
+   93.82,
+   24.53
+  ],
+  "place_width": 16000,
+  "scenes": {
+   "place": [
+    "2020-12",
+    "2021-01",
+    "2021-02",
+    "2022-01"
+   ]
+  },
+  "district_months": [
+   "2020-12",
+   "2021-01"
+  ]
+ },
+ "caption": "Duniya ka TAIRTA hua national park Bharat mein hai!\n\nManipur ka Keibul Lamjao: duniya ka iklauta tairta hua national park! 🌿 Iski zameen ghaas, jadon aur mitti ki tairti parat (phumdi) hai, jiska sirf 20% hissa paani ke upar dikhta hai.\n\nYahin rehta hai Sangai, Manipur ka naachne wala hiran. 🦌\n\nAise hi amazing facts ke liye follow kijiye @desmon_alva\n\n📚 Sources: Wikipedia (Keibul Lamjao National Park, Sangai)\n🛰️ Satellite pictures real hain: contains modified Copernicus Sentinel data. Baaki visuals AI se bane hain.\n\n#Manipur #LoktakLake #Sangai #KeibulLamjao #AmazingFacts #IncredibleIndia #FactsInHindi #Hinglish #DidYouKnow #Reels"
+}

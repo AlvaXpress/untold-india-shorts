@@ -1,0 +1,188 @@
+{
+ "id": "002-roopkund",
+ "title": "Himalaya ki is jheel mein sainkdon KANKAAL kyun hain?",
+ "voice": "hi-IN-MadhurNeural",
+ "rate": "+12%",
+ "handle": "@desmon_alva",
+ "disclaimer": "Sources: Nature Communications (2019), Harney et al.. Satellite pictures are real (Copernicus Sentinel-2). Other visuals are AI.",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "हिमालय की इस जमी हुई झील में, सैकड़ों इंसानी कंकाल पड़े हैं!",
+   "cap": "Himalaya ki is jami hui jheel mein sainkdon insaani kankaal pade hain",
+   "prompt": "a tiny frozen turquoise mountain lake in a steep snowy rocky bowl high in the Himalayas, scattered old weathered bones and one old skull among grey stones on the shore in the foreground, cold blue morning light, respectful documentary mood",
+   "cam": "push",
+   "title": {
+    "kicker": "HIMALAYAS, INDIA",
+    "flap": [
+     "FROZEN",
+     [
+      "BONES",
+      "red",
+      9
+     ]
+    ],
+    "big": 1
+   }
+  },
+  {
+   "id": "map",
+   "vo": "यह है उत्तराखंड के चमोली ज़िले की, रूपकुंड झील।",
+   "cap": "Yeh hai Uttarakhand ke Chamoli zile ki Roopkund jheel",
+   "hold": 1.2
+  },
+  {
+   "id": "height",
+   "vo": "पाँच हज़ार मीटर की ऊँचाई पर, यह साल में ज़्यादातर बर्फ़ में दबी रहती है।",
+   "cap": "Paanch hazaar metre ki oonchai par yeh saal mein zyadatar barf mein dabi rehti hai",
+   "prompt": "two trekkers with backpacks seen from behind climbing a narrow snowy ridge towards a huge jagged Himalayan peak, deep snow, clouds below them, bright cold sunlight",
+   "cam": "up",
+   "title": {
+    "kicker": "ALTITUDE",
+    "flap": [
+     "5,029"
+    ],
+    "suffix": "M",
+    "at": 1
+   }
+  },
+  {
+   "id": "legend",
+   "vo": "लोग मानते थे, कि सब एक ही तूफ़ान में मारे गए।",
+   "cap": "Log maante the ki sab ek hi toofan mein maare gaye",
+   "prompt": "a line of ancient pilgrims in woollen shawls seen from behind struggling along a snowy Himalayan mountain path in a violent hailstorm, dark storm clouds, large hailstones flying, dramatic light",
+   "cam": "left",
+   "fx": [
+    "rain"
+   ],
+   "title": {
+    "kicker": "THE OLD STORY",
+    "text": "ONE STORM?"
+   }
+  },
+  {
+   "id": "dna",
+   "vo": "फिर दो हज़ार उन्नीस में, वैज्ञानिकों ने अड़तीस कंकालों का डीएनए जाँचा।",
+   "cap": "Phir do hazaar unnees mein vaigyanikon ne adtees kankaalon ka DNA jaancha",
+   "prompt": "close-up of gloved scientist hands in a clean ancient DNA laboratory holding a small sample tube above a tray with one small old bone fragment, bright white and blue light, high-tech equipment softly blurred behind",
+   "cam": "push",
+   "fx": [
+    "target"
+   ],
+   "box": [
+    280,
+    600,
+    800,
+    1240
+   ],
+   "title": {
+    "kicker": "DNA TEST, 2019",
+    "flap": [
+     "38"
+    ],
+    "suffix": "SKELETONS",
+    "at": 6
+   }
+  },
+  {
+   "id": "twist",
+   "vo": "नतीजा चौंकाने वाला था। इनकी मौत के बीच, क़रीब हज़ार साल का फ़र्क़ निकला!",
+   "cap": "Nateeja chaunkane wala tha Inki maut ke beech kareeb hazaar saal ka farq nikla",
+   "prompt": "split time concept, an old Indian pilgrim walking stick and brass bell half buried in snow beside a worn old leather travelling boot from a much later century, high Himalayan snowfield, low golden sun, long shadows",
+   "cam": "right",
+   "title": {
+    "kicker": "TIME BETWEEN THE DEATHS",
+    "flap": [
+     "1,000"
+    ],
+    "suffix": "YEARS",
+    "at": 9
+   }
+  },
+  {
+   "id": "med",
+   "vo": "और चौदह लोग तो, भूमध्य सागर के इलाक़े के वंशज थे।",
+   "cap": "Aur chaudah log to Bhoomadhya Sagar ke ilaake ke vanshaj the",
+   "prompt": "a sunlit Mediterranean island harbour a few hundred years ago, old wooden sailing ships, white stone houses on a hill, travellers in long coats seen from behind on the stone dock, deep blue sea",
+   "cam": "left",
+   "title": {
+    "kicker": "14 PEOPLE CAME FROM",
+    "text": "THE MEDITERRANEAN",
+    "at": 1
+   }
+  },
+  {
+   "id": "sat",
+   "vo": "इतनी दूर से, वे इस पहाड़ पर क्यों आए? आज तक कोई नहीं जानता।",
+   "cap": "Itni door se ve is pahaad par kyun aaye Aaj tak koi nahi jaanta",
+   "shots": [
+    [
+     "place",
+     0
+    ]
+   ],
+   "width": 6000,
+   "title": {
+    "kicker": "REAL SATELLITE PICTURE",
+    "text": "STILL A MYSTERY",
+    "at": 7
+   }
+  },
+  {
+   "id": "end",
+   "vo": "क्या आपको यह पता था? कमेंट में बताइए, और रोज़ ऐसे अमेज़िंग फ़ैक्ट्स के लिए, फ़ॉलो कीजिए।",
+   "cap": "Kya aapko yeh pata tha Comment mein bataiye aur roz aise amazing facts ke liye follow kijiye",
+   "prompt": "a lone trekker seen from behind sitting beside a small tent on a snowy Himalayan ridge at night looking at the Milky Way over huge snow peaks, large starry sky in the upper half",
+   "cam": "pull",
+   "end": 1,
+   "title": {
+    "kicker": "ROOPKUND, UTTARAKHAND",
+    "flap": [
+     "DID YOU KNOW?"
+    ],
+    "center": 1,
+    "sub": "COMMENT YOUR ANSWER"
+   }
+  }
+ ],
+ "map": {
+  "steps": [
+   [
+    "india",
+    "INDIA",
+    "COUNTRY",
+    0
+   ],
+   [
+    "state",
+    "UTTARAKHAND",
+    "STATE",
+    2
+   ],
+   [
+    "district",
+    "CHAMOLI",
+    "DISTRICT",
+    4
+   ],
+   [
+    "place",
+    "ROOPKUND",
+    "GLACIAL LAKE",
+    7
+   ]
+  ],
+  "state": "Uttarakhand",
+  "district": "Chamoli",
+  "pin": [
+   79.7316,
+   30.262
+  ],
+  "place_width": 7000,
+  "scenes": {
+   "place": "2020-10"
+  },
+  "district_relief": true
+ },
+ "caption": "Himalaya ki is jheel mein sainkdon KANKAAL kyun hain?\n\nRoopkund jheel mein sainkdon logon ke kankaal hain. 2019 ki DNA study mein pata chala ki yeh log ek saath nahi mare, inke beech kareeb 1000 saal ka farq hai! 😮\n\nAur 14 log Mediterranean ilaake ke vanshaj the. Woh yahan kyun aaye, yeh aaj bhi raaz hai.\n\nAise hi amazing facts ke liye follow kijiye @desmon_alva\n\n📚 Sources: Nature Communications (2019), Harney et al.\n🛰️ Satellite pictures real hain: contains modified Copernicus Sentinel data. Baaki visuals AI se bane hain.\n\n#Roopkund #Uttarakhand #Himalaya #Mystery #AmazingFacts #IncredibleIndia #FactsInHindi #Hinglish #DidYouKnow #Reels"
+}

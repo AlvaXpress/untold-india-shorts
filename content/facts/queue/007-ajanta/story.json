@@ -1,0 +1,179 @@
+{
+ "id": "007-ajanta",
+ "title": "Ek BAAGH ke shikaar mein mila hazaar saal purana khazana!",
+ "voice": "hi-IN-MadhurNeural",
+ "rate": "+12%",
+ "handle": "@desmon_alva",
+ "disclaimer": "Sources: Wikipedia (Ajanta Caves), UNESCO. Satellite pictures are real (Copernicus Sentinel-2). Other visuals are AI.",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "एक बाघ का पीछा करते हुए, एक अफ़सर को मिला, सदियों से छुपा हुआ ख़ज़ाना!",
+   "cap": "Ek baagh ka peechha karte hue ek afsar ko mila sadiyon se chhupa hua khazana",
+   "prompt": "a Bengal tiger walking on a rock ledge in dense green jungle, behind it the dark mysterious carved stone entrance of an ancient cave half covered with vines, sun rays, very sharp",
+   "cam": "push",
+   "title": {
+    "kicker": "MAHARASHTRA, INDIA",
+    "flap": [
+     "TIGER",
+     [
+      "TREASURE",
+      "red",
+      14
+     ]
+    ],
+    "big": 1
+   }
+  },
+  {
+   "id": "map",
+   "vo": "यह है महाराष्ट्र के औरंगाबाद ज़िले की, अजंता गुफाएँ।",
+   "cap": "Yeh hai Maharashtra ke Aurangabad zile ki Ajanta gufayein",
+   "hold": 1.2
+  },
+  {
+   "id": "smith",
+   "vo": "साल था अठारह सौ उन्नीस। शिकार पर निकले जॉन स्मिथ को, झाड़ियों में एक गुफा दिखी।",
+   "cap": "Saal tha atharah sau unnees Shikaar par nikle John Smith ko jhaadiyon mein ek gufa dikhi",
+   "prompt": "a British officer of the early 1800s in a red coat and hat seen from behind standing on a cliff edge pointing across a deep green horseshoe shaped river gorge at carved cave openings in the opposite cliff, dense jungle",
+   "cam": "right",
+   "title": {
+    "kicker": "28 APRIL",
+    "flap": [
+     "1819"
+    ],
+    "at": 2
+   }
+  },
+  {
+   "id": "inside",
+   "vo": "अंदर थीं दीवारों पर बनी, डेढ़ हज़ार साल पुरानी रंगीन तस्वीरें!",
+   "cap": "Andar thin deewaron par bani dedh hazaar saal purani rangeen tasveerein",
+   "prompt": "interior of a vast ancient Indian Buddhist rock-cut cave hall with rows of carved stone pillars and walls covered with faded colourful ancient murals of flowers and patterns, warm torch light, dust in the air",
+   "cam": "push",
+   "fx": [
+    "motes"
+   ],
+   "title": {
+    "kicker": "PAINTINGS",
+    "flap": [
+     "1,500"
+    ],
+    "suffix": "YEARS OLD",
+    "at": 5
+   }
+  },
+  {
+   "id": "carve",
+   "vo": "ये गुफाएँ बनाई नहीं गईं, एक ही पहाड़ को काटकर निकाली गईं।",
+   "cap": "Ye gufayein banayi nahi gayin ek hi pahaad ko kaatkar nikali gayin",
+   "prompt": "ancient Indian stone carvers seen from behind with hammers and chisels cutting a huge pillared hall into a solid cliff, stone dust, shafts of sunlight, oil lamps, epic scale",
+   "cam": "up",
+   "title": {
+    "kicker": "NOT BUILT, BUT",
+    "text": "CARVED FROM ONE CLIFF",
+    "at": 5
+   }
+  },
+  {
+   "id": "sat",
+   "vo": "ऊपर से देखिए, नदी ने यहाँ घोड़े की नाल जैसा मोड़ बनाया है।",
+   "cap": "Upar se dekhiye nadi ne yahan ghode ki naal jaisa mod banaya hai",
+   "shots": [
+    [
+     "place",
+     0
+    ]
+   ],
+   "width": 3600,
+   "title": {
+    "kicker": "REAL SATELLITE PICTURE",
+    "text": "HORSESHOE GORGE",
+    "at": 6
+   }
+  },
+  {
+   "id": "lost",
+   "vo": "चार सौ अस्सी के आसपास काम अचानक रुक गया, और जंगल ने सब ढक लिया।",
+   "cap": "Chaar sau assi ke aaspaas kaam achanak ruk gaya aur jungle ne sab dhak liya",
+   "prompt": "ancient carved cave temple entrance completely overgrown with jungle vines and tree roots, abandoned for centuries, green misty light, bats flying out",
+   "cam": "pull",
+   "title": {
+    "kicker": "AROUND 480 CE",
+    "flap": [
+     "ABANDONED"
+    ],
+    "at": 6
+   }
+  },
+  {
+   "id": "today",
+   "vo": "आज यह यूनेस्को विश्व धरोहर है। गाँव वाले तो इसे पहले से जानते थे!",
+   "cap": "Aaj yeh UNESCO Vishwa Dharohar hai Gaon wale to ise pehle se jaante the",
+   "prompt": "a wide view of a long curved cliff with many ancient rock-cut cave entrances and carved pillars above a green river gorge after the monsoon, waterfall, tiny visitors on the path, clear morning light",
+   "cam": "left",
+   "title": {
+    "kicker": "UNESCO WORLD HERITAGE",
+    "flap": [
+     "1983"
+    ],
+    "at": 2
+   }
+  },
+  {
+   "id": "end",
+   "vo": "क्या आपको यह पता था? कमेंट में बताइए, और रोज़ ऐसे अमेज़िंग फ़ैक्ट्स के लिए, फ़ॉलो कीजिए।",
+   "cap": "Kya aapko yeh pata tha Comment mein bataiye aur roz aise amazing facts ke liye follow kijiye",
+   "prompt": "two travellers seen from behind sitting on a viewpoint rock above a green horseshoe shaped gorge with a row of ancient cave openings in the cliff at dusk, big purple sky in the upper half",
+   "cam": "pull",
+   "end": 1,
+   "title": {
+    "kicker": "AJANTA CAVES, MAHARASHTRA",
+    "flap": [
+     "WOULD YOU GO?"
+    ],
+    "center": 1,
+    "sub": "COMMENT YOUR ANSWER"
+   }
+  }
+ ],
+ "map": {
+  "steps": [
+   [
+    "india",
+    "INDIA",
+    "COUNTRY",
+    0
+   ],
+   [
+    "state",
+    "MAHARASHTRA",
+    "STATE",
+    2
+   ],
+   [
+    "district",
+    "AURANGABAD",
+    "DISTRICT",
+    4
+   ],
+   [
+    "place",
+    "AJANTA",
+    "CAVES",
+    7
+   ]
+  ],
+  "state": "Maharashtra",
+  "district": "Aurangabad",
+  "pin": [
+   75.7033,
+   20.5519
+  ],
+  "place_width": 5000,
+  "scenes": {
+   "place": "2020-11"
+  }
+ },
+ "caption": "Ek BAAGH ke shikaar mein mila hazaar saal purana khazana!\n\n28 April 1819: baagh ke shikaar par nikle John Smith ko jungle mein Ajanta ki gufa dikhi. Andar thin kareeb 1500 saal purani tasveerein! 🐅\n\nGaon wale ise pehle se jaante the. Pehli gufayein to 2000 saal se bhi purani hain.\n\nAise hi amazing facts ke liye follow kijiye @desmon_alva\n\n📚 Sources: Wikipedia (Ajanta Caves), UNESCO\n🛰️ Satellite pictures real hain: contains modified Copernicus Sentinel data. Baaki visuals AI se bane hain.\n\n#Ajanta #Maharashtra #History #UNESCO #AmazingFacts #IncredibleIndia #FactsInHindi #Hinglish #DidYouKnow #Reels"
+}
