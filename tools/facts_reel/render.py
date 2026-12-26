@@ -161,7 +161,7 @@ class Reel:
             words = json.loads((self.out / f"{s['id']}.words.json").read_text(encoding="utf-8"))
             s["t0"] = t
             s["w"] = self.align(s, words)
-            s["len"] = s["w"][-1][1] + GAP + (1.5 if s.get("end") else 0)
+            s["len"] = s["w"][-1][1] + GAP + (1.5 if s.get("end") else s.get("hold", 0))
             t += s["len"]
             s["chunks"] = self.chunk(s)
         self.total = t
@@ -240,7 +240,7 @@ class Reel:
             dx += k * math.sin(t * 61)
             dy += k * math.cos(t * 53)
         im = self.pic(name)
-        d = self.dep(s["id"])
+        d = self.dep(s.get("img", s["id"]))
         ih, iw = im.shape[:2]
         gx, gy = np.meshgrid(np.linspace(-0.5, 0.5, 270, dtype=np.float32), np.linspace(-0.5, 0.5, 480, dtype=np.float32))
         zz = z * (1 + par * (d - 0.35))
@@ -541,11 +541,11 @@ class Reel:
                     else:
                         fr = nx
         else:
-            fr = self.shot(s, s["id"], p, t)
+            fr = self.shot(s, s.get("img", s["id"]), p, t)
             if "reveal" in s:
                 a = ease((t - self.wt(s, s["reveal"]) + 0.15) / 0.9)
                 if a > 0:
-                    pk = self.shot(s, s["id"] + "_edit", p, t)
+                    pk = self.shot(s, s.get("img", s["id"]) + "_edit", p, t)
                     if a >= 1:
                         fr = pk
                     else:

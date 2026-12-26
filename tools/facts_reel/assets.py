@@ -78,12 +78,13 @@ def main(story_dir, out):
     pics = []
     for i, s in enumerate(story["scenes"]):
         if "prompt" in s:
-            p = out / f"{s['id']}.png"
+            name = s.get("img", s["id"])  # change "img" to get a new picture
+            p = out / f"{name}.png"
             if not p.exists():
                 picture(f"{s['prompt']}. {STYLE}", p, s.get("seed", 4100 + i))
             pics.append(p)
-            if "edit" in s and not (out / f"{s['id']}_edit.png").exists():
-                picture(s["edit"], out / f"{s['id']}_edit.png", 4100 + i, source=p)
+            if "edit" in s and not (out / f"{name}_edit.png").exists():
+                picture(s["edit"], out / f"{name}_edit.png", 4100 + i, source=p)
         for k in range(6):
             try:
                 words = asyncio.run(speak(s["vo"], story["voice"], story["rate"], out / f"{s['id']}.mp3"))

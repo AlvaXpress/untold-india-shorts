@@ -25,7 +25,8 @@
     ],
     "big": 1
    },
-   "reveal": 8
+   "reveal": 8,
+   "img": "hook2"
   },
   {
    "id": "space",
@@ -40,8 +41,9 @@
   },
   {
    "id": "map",
-   "vo": "यह है महाराष्ट्र के बुलढाणा ज़िले की, लोणार झील।",
-   "cap": "Yeh hai Maharashtra ke Buldhana zile ki Lonar jheel"
+   "vo": "यह है भारत के महाराष्ट्र राज्य में, बुलढाणा ज़िले की, लोणार झील।",
+   "cap": "Yeh hai Bharat ke Maharashtra rajya mein Buldhana zile ki Lonar jheel",
+   "hold": 1.0
   },
   {
    "id": "meteor",
@@ -100,7 +102,8 @@
    "fx": [
     "measure"
    ],
-   "seed": 77
+   "seed": 77,
+   "img": "crater2"
   },
   {
    "id": "villagers",
@@ -281,19 +284,19 @@
     "state",
     "MAHARASHTRA",
     "STATE",
-    2
+    4
    ],
    [
     "district",
     "BULDHANA",
     "DISTRICT",
-    4
+    7
    ],
    [
     "lonar",
     "LONAR",
     "CRATER LAKE",
-    7
+    10
    ]
   ],
   "state": "Maharashtra",
