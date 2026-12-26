@@ -17,13 +17,11 @@
     "flap": [
      "STRANDED",
      [
-      "105",
+      "105 PEOPLE",
       "red",
       7
      ]
-    ],
-    "suffix": "PEOPLE",
-    "big": 1
+    ]
    }
   },
   {
@@ -75,8 +73,8 @@
   },
   {
    "id": "saved",
-   "vo": "अँधेरा होने को था, फिर भी सभी एक सौ पाँच तीर्थयात्री सुरक्षित निकाल लिए गए!",
-   "cap": "Andhera hone ko tha phir bhi sabhi ek sau paanch teerthyatri surakshit nikaal liye gaye",
+   "vo": "अँधेरा होने को था, फिर भी सभी एक सौ पाँच तीर्थयात्री निकाल लिए गए!",
+   "cap": "Andhera hone ko tha phir bhi sabhi ek sau paanch teerthyatri nikaal liye gaye",
    "prompt": "Indian pilgrims with cloth bags and shawls seen only from behind, walking in a calm line along the deck towards rescuers in orange life jackets who are also seen from behind, sea and warm dusk light, hopeful mood",
    "cam": "push",
    "title": {
@@ -119,9 +117,9 @@
    "cam": "pull",
    "end": 1,
    "title": {
-    "kicker": "SAGAR ISLAND, WEST BENGAL",
+    "kicker": "SAGAR ISLAND",
     "flap": [
-     "ALL SAFE"
+     "105 RESCUED"
     ],
     "center": 1,
     "sub": "REAL INCIDENT"
