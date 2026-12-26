@@ -26,6 +26,8 @@ W, H, FPS = 1080, 1920, 30
 FONTS = Path(os.environ.get("FONT_DIR", str(Path.home() / ".local/share/fonts")))
 ORANGE, WHITE, RED = (255, 150, 60), (255, 255, 255), (255, 74, 74)
 COLS = {"w": WHITE, "red": RED, "pink": (255, 110, 160), "green": (96, 226, 130)}
+MAP_CREDIT = ("Map: DataMeet India (CC BY 4.0), Natural Earth, USGS SRTM/GMTED2010, NOAA ETOPO1",
+              "Satellite: contains modified Copernicus Sentinel data")
 GAP, TR = 0.30, 5  # pause after each scene (s), transition half-length (frames)
 cv2.setNumThreads(1)
 
@@ -560,6 +562,10 @@ class Reel:
         fr[:] = (fr.astype(np.uint16) * shade() >> 8).astype(np.uint8)
         self.fx(fr, s, t)
         self.title(fr, s, t)
+        if s["id"] == "map" or "shots" in s:  # credits the map licences ask for
+            for k, ln in enumerate(MAP_CREDIT if s["id"] == "map" else MAP_CREDIT[-1:]):
+                im = cached_text(ln, KICK, 26, (235, 235, 235), 1)
+                blend(fr, im, (W - im.shape[1]) // 2, 1500 + k * 32, 0.85)
         if s.get("end"):
             a = ease((t - 0.5) / 0.4)
             for k, ln in enumerate(wrap(self.story["disclaimer"], 62)):
