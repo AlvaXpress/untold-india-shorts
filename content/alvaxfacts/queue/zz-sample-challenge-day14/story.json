@@ -1,0 +1,158 @@
+{
+ "id": "zz-sample-challenge-day14",
+ "title": "Challenge Day 14: Rayon Embroidered Kurta Palazzo Dupatta Set",
+ "voice": "en-IN-PrabhatNeural",
+ "rate": "+18%",
+ "handle": "@alvax.in",
+ "disclaimer": "Product photos: alvax.in.",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "Dosto, aaj hai Day 14! Ek saal mein apna clothing business khada karna, yeh mera challenge hai.",
+   "cap": "Dosto aaj hai Day 14 Ek saal mein apna clothing business khada karna yeh mera challenge hai",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/95c1756b-d138-4fb2-9b52-a37f62a0affe.webp",
+   "cam": "push",
+   "title": {
+    "kicker": "CLOTHING BUSINESS CHALLENGE",
+    "flap": [
+     "DAY 14",
+     [
+      "OF 365",
+      "red",
+      5
+     ]
+    ],
+    "big": 1
+   }
+  },
+  {
+   "id": "product",
+   "vo": "Aaj ka product hai yeh Rayon Embroidered Kurta Palazzo Dupatta Set.",
+   "cap": "Aaj ka product hai yeh Rayon Embroidered Kurta Palazzo Dupatta Set",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/dac1babb-03cd-4c08-8c76-6a43bca6bfdd.webp",
+   "cam": "pull",
+   "title": {
+    "kicker": "TODAY'S PRODUCT",
+    "text": "KURTA PALAZZO SET",
+    "at": 2
+   }
+  },
+  {
+   "id": "work",
+   "vo": "Dekho yeh embroidery! Yoke, placket, cuffs aur hem par multicolour thread work.",
+   "cap": "Dekho yeh embroidery Yoke placket cuffs aur hem par multicolour thread work",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/ca2ac2ea-0c05-41ce-adf3-f1828b8bd7f7.webp",
+   "cam": "push",
+   "title": {
+    "kicker": "DETAIL",
+    "flap": [
+     "THREAD",
+     [
+      "WORK",
+      "red",
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "length",
+   "vo": "Kurta 48 inch lamba, front slit ke saath. Andar soft micro cotton lining.",
+   "cap": "Kurta 48 inch lamba front slit ke saath Andar soft micro cotton lining",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/898a1329-f7bd-4c8b-91db-8ebc05cd5810.webp",
+   "cam": "up",
+   "title": {
+    "kicker": "KURTA LENGTH",
+    "flap": [
+     "48 INCH",
+     [
+      "FRONT SLIT",
+      "red",
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "id": "palazzo",
+   "vo": "Palazzo mein stretchable elastic waist, size 44 tak fully stitched.",
+   "cap": "Palazzo mein stretchable elastic waist size 44 tak fully stitched",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/38f5f8b5-8a21-4beb-917e-3279bf296abe.webp",
+   "cam": "left",
+   "title": {
+    "kicker": "PALAZZO",
+    "text": "UP TO SIZE 44",
+    "at": 5
+   }
+  },
+  {
+   "id": "dupatta",
+   "vo": "Aur cotton dupatta, thread work buttis aur chaaron taraf border.",
+   "cap": "Aur cotton dupatta thread work buttis aur chaaron taraf border",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/7d9e7472-03ca-4a4d-83bf-d0c139c6d495.webp",
+   "cam": "right",
+   "title": {
+    "kicker": "DUPATTA",
+    "text": "BORDER ON 4 SIDES",
+    "at": 7
+   }
+  },
+  {
+   "id": "lesson",
+   "vo": "Aaj ka lesson: customer ko har detail dikhao, tabhi trust banta hai.",
+   "cap": "Aaj ka lesson customer ko har detail dikhao tabhi trust banta hai",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/56cc4be1-4616-42fa-ae26-f32e13837933.webp",
+   "cam": "pull",
+   "title": {
+    "kicker": "DAY 14 LESSON",
+    "flap": [
+     "DETAIL",
+     [
+      "= TRUST",
+      "red",
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "id": "colour",
+   "vo": "Yeh off white mein hai. Festive ho ya casual, sab pe chalega. Aapko kaisa laga?",
+   "cap": "Yeh off white mein hai Festive ho ya casual sab pe chalega Aapko kaisa laga",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/c5499759-dcd7-4eb7-8324-d4c6354c92c5.webp",
+   "cam": "left",
+   "title": {
+    "kicker": "COLOUR",
+    "flap": [
+     "OFF WHITE"
+    ]
+   }
+  },
+  {
+   "id": "end",
+   "vo": "Comment karo! Instagram pe alvax dot in ko follow karo, aur visit karo alvax dot in. Kal milte hain, Day 15 mein!",
+   "cap": "Comment karo Instagram pe alvax dot in ko follow karo aur visit karo alvax dot in Kal milte hain Day 15 mein",
+   "prompt": "alvax.in shop photo (not AI)",
+   "photo": "https://cdn.shescale.in/products/de87749e-7c7a-4771-af76-7aa1d6fd98d9.webp",
+   "cam": "pull",
+   "title": {
+    "kicker": "SHOP AT",
+    "flap": [
+     "ALVAX.IN"
+    ],
+    "center": 1,
+    "sub": "FOLLOW @ALVAX.IN"
+   },
+   "end": 1
+  }
+ ],
+ "caption": "Clothing Business Challenge Day 14/365 🚀\n\nRayon Embroidered Kurta Palazzo Dupatta Set 👗\n• Multicolour thread embroidery on yoke, placket, cuffs and hem\n• Kurta about 48 inch with front slit, soft micro cotton lining\n• Palazzo with stretchable elastic waist, up to size 44\n• Cotton dupatta with thread work buttis and 4-side border\n• Colour: Off White\n\nAaj ka lesson: har detail dikhao, tabhi trust banta hai.\n\n👇 Comment karo, kaisa laga?\nFollow @alvax.in for Day 15 🔔\n🛍️ Shop: alvax.in/product/rayon-embroidered-kurta-palazzo-dupatta-set\n\n#kurtaset #ethnicwear #embroidery #alvax #clothingbusiness"
+}
