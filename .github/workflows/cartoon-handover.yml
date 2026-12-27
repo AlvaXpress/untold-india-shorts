@@ -1,0 +1,28 @@
+name: Hand a checked cartoon to the daily posting job
+# desmon approved this job on 27 Dec 2026 for every daily cartoon. Claude writes "YYYYMMDD <id>" (Dubai day, story folder) in
+# content/cartoon/handover.txt after checking the video. It only makes the release; facts-daily.yml on main does the posting.
+on:
+  push:
+    branches: [cartoon-reel]
+    paths: ["content/cartoon/handover.txt"]
+permissions: {contents: write}
+concurrency: {group: cartoon-handover}
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          set -euo pipefail
+          read -r DAY ID < content/cartoon/handover.txt
+          [[ "$DAY" =~ ^20[0-9]{6}$ && "$ID" =~ ^[a-z0-9-]+$ ]]
+          if gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" -q '.[].tag_name' | grep -E "^cartoon-$DAY-|^cartoon-[0-9]{8}-$ID$"; then
+            echo "::error::That day or that cartoon already has a release"; exit 1
+          fi
+          mkdir out && gh release download "cartoon-$ID" -p reel.mp4 -p cover.jpg -D out
+          cp "content/cartoon/$ID/caption.txt" out/
+          # a draft is invisible to the posting job, so it never sees half a reel
+          gh release create "cartoon-$DAY-$ID" out/reel.mp4 out/cover.jpg out/caption.txt --draft --prerelease --target "$GITHUB_SHA" --title "$(head -1 out/caption.txt)" --notes "3D cartoon for desmon_alva, due $DAY (Dubai)"
+          gh release edit "cartoon-$DAY-$ID" --draft=false
