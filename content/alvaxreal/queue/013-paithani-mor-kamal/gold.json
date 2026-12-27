@@ -1,0 +1,336 @@
+{
+ "slug": "muga-cotton-paithani-saree",
+ "song": "bgm.mp3",
+ "hd": true,
+ "bpm": 120,
+ "cover": 1.2,
+ "theme": {
+  "bg": [
+   26,
+   6,
+   40
+  ],
+  "glow": [
+   116,
+   18,
+   92
+  ],
+  "accent": [
+   255,
+   206,
+   110
+  ],
+  "ink": [
+   40,
+   8,
+   52
+  ],
+  "shape": "soft",
+  "border": "rays"
+ },
+ "models": [
+  {
+   "photo": 5,
+   "name": "Maroon",
+   "hex": "#9c1c22",
+   "x": 0.5,
+   "top": 0.2
+  },
+  {
+   "photo": 0,
+   "name": "Sea Green",
+   "hex": "#1f7a63",
+   "x": 0.5,
+   "top": 0.2
+  },
+  {
+   "photo": 15,
+   "name": "Royal Blue",
+   "hex": "#2b2a78",
+   "x": 0.5,
+   "top": 0.2
+  },
+  {
+   "photo": 10,
+   "name": "Mehndi",
+   "hex": "#3f5a2c",
+   "x": 0.5,
+   "top": 0.2
+  },
+  {
+   "photo": 2,
+   "name": "Onion Pink",
+   "hex": "#d88a94",
+   "x": 0.5,
+   "top": 0.2
+  },
+  {
+   "photo": 8,
+   "name": "Sky Blue",
+   "hex": "#5fa9b8",
+   "x": 0.5,
+   "top": 0.2
+  },
+  {
+   "photo": 3,
+   "name": "Beige",
+   "hex": "#c4a070",
+   "x": 0.5,
+   "top": 0.2
+  },
+  {
+   "photo": 17,
+   "name": "Parrot",
+   "hex": "#8db04a",
+   "x": 0.5,
+   "top": 0.2
+  }
+ ],
+ "scenes": [
+  {
+   "type": "versus",
+   "title": "Mor ya kamal?",
+   "tags": [
+    "MOR PALLU",
+    "KAMAL PALLU"
+   ],
+   "pairs": [
+    [
+     [
+      5,
+      0.08,
+      0.47,
+      0.82
+     ],
+     [
+      6,
+      0.08,
+      0.47,
+      0.82
+     ]
+    ],
+    [
+     [
+      0,
+      0.08,
+      0.47,
+      0.82
+     ],
+     [
+      1,
+      0.08,
+      0.47,
+      0.82
+     ]
+    ],
+    [
+     [
+      15,
+      0.08,
+      0.47,
+      0.82
+     ],
+     [
+      16,
+      0.08,
+      0.47,
+      0.82
+     ]
+    ],
+    [
+     [
+      10,
+      0.08,
+      0.47,
+      0.82
+     ],
+     [
+      11,
+      0.08,
+      0.47,
+      0.82
+     ]
+    ]
+   ]
+  },
+  {
+   "type": "moves",
+   "moves": [
+    {
+     "photo": 5,
+     "from": [
+      0.18,
+      0.5,
+      0.3
+     ],
+     "to": [
+      0.24,
+      0.5,
+      0.34
+     ],
+     "tag": [
+      "Zari ka",
+      "bada mor"
+     ]
+    },
+    {
+     "photo": 1,
+     "from": [
+      0.1,
+      0.52,
+      0.34
+     ],
+     "to": [
+      0.42,
+      0.52,
+      0.34
+     ],
+     "tag": [
+      "Kamal aur",
+      "tota bel"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "strip",
+   "label": "MUGA COTTON PAITHANI",
+   "title": [
+    "Dekho",
+    "saare rang"
+   ]
+  },
+  {
+   "type": "details",
+   "label": "PAAS SE DEKHO",
+   "title": [
+    "Bunai mein",
+    "kahani"
+   ],
+   "details": [
+    {
+     "photo": 5,
+     "crop": [
+      0.14,
+      0.58,
+      0.34
+     ],
+     "tag": "MOR"
+    },
+    {
+     "photo": 0,
+     "crop": [
+      0.44,
+      0.36,
+      0.24
+     ],
+     "tag": "BLOUSE"
+    },
+    {
+     "photo": 15,
+     "crop": [
+      0.3,
+      0.18,
+      0.34
+     ],
+     "tag": "BUTTI"
+    },
+    {
+     "photo": 8,
+     "crop": [
+      0.3,
+      0.785,
+      0.3
+     ],
+     "tag": "LATKAN"
+    }
+   ]
+  },
+  {
+   "type": "grid",
+   "title": [
+    "Chaudah",
+    "rang"
+   ],
+   "order": [
+    0,
+    1,
+    2,
+    4,
+    3,
+    5
+   ]
+  },
+  {
+   "type": "moves",
+   "moves": [
+    {
+     "photo": 2,
+     "from": [
+      0.42,
+      0.5,
+      0.34
+     ],
+     "to": [
+      0.24,
+      0.5,
+      0.34
+     ],
+     "tag": [
+      "Pallu hi",
+      "sab kuch hai"
+     ]
+    },
+    {
+     "photo": 10,
+     "from": [
+      0.22,
+      0.02,
+      0.42
+     ],
+     "to": [
+      0.26,
+      0.1,
+      0.42
+     ],
+     "tag": [
+      "Halka",
+      "cotton"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "where",
+   "label": "KAHAN PEHNOGI?",
+   "title": [
+    "Har tyohaar",
+    "aapka"
+   ],
+   "where": [
+    {
+     "model": 0,
+     "tag": "PUJA"
+    },
+    {
+     "model": 2,
+     "tag": "SHAADI"
+    },
+    {
+     "model": 1,
+     "tag": "TYOHAAR"
+    }
+   ]
+  },
+  {
+   "type": "comment",
+   "label": "COMMENT KARO",
+   "title": [
+    "Mor ya",
+    "kamal?"
+   ],
+   "typed": "Mor wali, maroon",
+   "hex": "#9c1c22"
+  }
+ ]
+}

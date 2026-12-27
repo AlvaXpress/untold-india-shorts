@@ -1,0 +1,289 @@
+{
+ "slug": "khaddi-georgette-saree",
+ "song": "bgm.mp3",
+ "hd": true,
+ "bpm": 110,
+ "cover": 0.8,
+ "theme": {
+  "bg": [
+   16,
+   13,
+   12
+  ],
+  "glow": [
+   104,
+   50,
+   16
+  ],
+  "accent": [
+   255,
+   184,
+   96
+  ],
+  "ink": [
+   30,
+   18,
+   10
+  ],
+  "shape": "card",
+  "border": "frame"
+ },
+ "models": [
+  {
+   "photo": 2,
+   "name": "Teal",
+   "hex": "#0f5a78",
+   "x": 0.55,
+   "top": 0.05,
+   "crop": [
+    0.26,
+    0,
+    0.64
+   ]
+  },
+  {
+   "photo": 5,
+   "name": "Orange",
+   "hex": "#f0541c",
+   "x": 0.55,
+   "top": 0.05,
+   "crop": [
+    0.26,
+    0,
+    0.64
+   ]
+  },
+  {
+   "photo": 7,
+   "name": "Kaala",
+   "hex": "#17181f",
+   "x": 0.55,
+   "top": 0.05,
+   "crop": [
+    0.26,
+    0,
+    0.64
+   ]
+  },
+  {
+   "photo": 11,
+   "name": "Purple",
+   "hex": "#4a2590",
+   "x": 0.55,
+   "top": 0.05,
+   "crop": [
+    0.26,
+    0,
+    0.64
+   ]
+  },
+  {
+   "photo": 13,
+   "name": "Maroon",
+   "hex": "#8a1f26",
+   "x": 0.55,
+   "top": 0.05,
+   "crop": [
+    0.26,
+    0,
+    0.64
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "type": "shutter",
+   "title": [
+    "Sona bhi,",
+    "chaandi bhi"
+   ],
+   "last": [
+    "Ek saree.",
+    "Paanch rang."
+   ]
+  },
+  {
+   "type": "moves",
+   "moves": [
+    {
+     "photo": 5,
+     "from": [
+      0.05,
+      0.1,
+      0.32
+     ],
+     "to": [
+      0.12,
+      0.3,
+      0.32
+     ],
+     "tag": [
+      "Gol buta,",
+      "zari bunai"
+     ]
+    },
+    {
+     "photo": 7,
+     "from": [
+      0.6,
+      0.15,
+      0.34
+     ],
+     "to": [
+      0.6,
+      0.42,
+      0.34
+     ],
+     "tag": [
+      "Bhaari",
+      "pallu"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pair",
+   "title": [
+    "Comment karo"
+   ],
+   "pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     4
+    ]
+   ]
+  },
+  {
+   "type": "views",
+   "label": "KHADDI GEORGETTE",
+   "title": [
+    "Tah mein bhi",
+    "shaandaar"
+   ],
+   "views": [
+    {
+     "photo": 0,
+     "crop": [
+      0.16,
+      0.08,
+      0.5
+     ],
+     "tag": "TEAL"
+    },
+    {
+     "photo": 3,
+     "crop": [
+      0.16,
+      0.08,
+      0.5
+     ],
+     "tag": "ORANGE"
+    },
+    {
+     "photo": 9,
+     "crop": [
+      0.16,
+      0.08,
+      0.5
+     ],
+     "tag": "PURPLE"
+    }
+   ]
+  },
+  {
+   "type": "details",
+   "label": "PAAS SE DEKHO",
+   "title": [
+    "Chamak",
+    "har dhaage mein"
+   ],
+   "details": [
+    {
+     "photo": 3,
+     "crop": [
+      0.18,
+      0.18,
+      0.36
+     ],
+     "tag": "BUTA"
+    },
+    {
+     "photo": 9,
+     "crop": [
+      0.44,
+      0.3,
+      0.36
+     ],
+     "tag": "BLOUSE"
+    },
+    {
+     "photo": 11,
+     "crop": [
+      0.62,
+      0.1,
+      0.36
+     ],
+     "tag": "PALLU"
+    },
+    {
+     "photo": 13,
+     "crop": [
+      0.05,
+      0.1,
+      0.36
+     ],
+     "tag": "ZARI"
+    }
+   ]
+  },
+  {
+   "type": "ready",
+   "label": "SAREE KI BAAT",
+   "title": [
+    "Lambi,",
+    "halki, chamakti"
+   ],
+   "photo": 12,
+   "crop": [
+    0.14,
+    0.06,
+    0.6
+   ],
+   "points": [
+    [
+     "6.30 m",
+     "saree cut"
+    ],
+    [
+     "Do zari",
+     "silver aur golden"
+    ],
+    [
+     "Blouse",
+     "running blouse"
+    ]
+   ]
+  },
+  {
+   "type": "comment",
+   "label": "COMMENT KARO",
+   "title": [
+    "Apna",
+    "rang"
+   ],
+   "typed": "Purple wali",
+   "hex": "#4a2590"
+  }
+ ],
+ "order": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ]
+}

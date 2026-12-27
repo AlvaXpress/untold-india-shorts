@@ -25,7 +25,7 @@ SERIF, ITALIC, SANS = "PlayfairDisplay-wght.ttf", "PlayfairDisplay-Italic-wght.t
 S, OUT, BEAT = {}, None, 0
 CREAM, GOLD = (255, 244, 226), (236, 200, 120)  # text and accent; "theme" in the story changes them
 LOOK = {"bg": [32, 2, 12], "glow": [120, 10, 38], "text": CREAM, "accent": GOLD, "ink": [58, 6, 20], "shape": "arch", "border": "zari"}
-OVER_PHOTO = ("hook", "wipe", "moves", "pair", "grid")  # scenes that fill the screen with photos, so words get a dark glow
+OVER_PHOTO = ("hook", "wipe", "moves", "pair", "grid", "versus", "slices", "shutter")  # scenes that fill the screen with photos, so words get a dark glow
 
 
 def ease(x):
@@ -351,6 +351,84 @@ def wipe(f, sc, t):
     put(f, text(a, SERIF, 108, None, 0, 940, True), W / 2, 1235, p)
     put(f, text(b, ITALIC, 142, GOLD, 0, 940, True), W / 2, 1385, p)
     if not last:
+        put(f, pill(m["name"].upper(), True, False, 36), W / 2, 1545, .8 + .2 * pop(u / .3))
+
+
+def words_low(f, sc, t, last):
+    a, b = sc["last"] if last else sc["title"]
+    p = pop((t / BEAT - 6) / .5 + .3) if last else 1
+    put(f, text(a, SERIF, 108, None, 0, 940, True), W / 2, 1235, p)
+    put(f, text(b, ITALIC, 142, GOLD, 0, 940, True), W / 2, 1385, p)
+
+
+def versus(f, sc, t):
+    """This or that: one photo above, one below, a new pair every 2 beats, the question between them."""
+    k = min(len(sc["pairs"]) - 1, int(t / BEAT / 2))
+    u = t - k * 2 * BEAT
+    for i, v in enumerate(sc["pairs"][k]):
+        im = half(v[0], tuple(v[1:]))
+        z = 1 + .035 * u
+        im = cv2.warpAffine(im, np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H / 4 * (1 - z)]]), (W, H // 2), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        off = int((1 - ease(u / .22)) * W * (1 if i else -1)) if t > .25 else 0
+        if off > 0:
+            f[H // 2:, off:] = im[:, :W - off]
+        else:
+            f[i * H // 2:(i + 1) * H // 2, :W + off] = im[:, -off:]
+        if off and k:
+            old = half(sc["pairs"][k - 1][i][0], tuple(sc["pairs"][k - 1][i][1:]))
+            if off > 0:
+                f[H // 2:, :off] = old[:, :off]
+            else:
+                f[:H // 2, W + off:] = old[:, W + off:]
+    y = np.abs(np.arange(H) - H / 2)
+    f[:] = cv2.multiply(f, np.repeat(np.repeat(np.interp(y, (90, 250), (.30, 1))[:, None, None], W, 1), 3, 2).astype(np.float32), dtype=cv2.CV_8U)
+    put(f, text(sc["title"], ITALIC, 150, GOLD, 0, 1000, True), W / 2, H / 2 - 10, 1 + .05 * max(0, 1 - u / .2))
+    for i, w in enumerate(sc["tags"]):
+        put(f, pill(w, True, False, 44), W / 2, 796 if i == 0 else 1108)
+
+
+@functools.lru_cache(16)
+def half(n, crop):
+    im = photo(n)
+    ph, pw = im.shape[:2]
+    x, y, w = round(crop[0] * pw), round(crop[1] * ph), round(crop[2] * pw)
+    return edit.sharpen(cv2.resize(im[y:y + round(w * H / 2 / W), x:x + w], (W, H // 2), interpolation=cv2.INTER_LANCZOS4 if w < W else cv2.INTER_AREA))
+
+
+def slices(f, sc, t):
+    """Same pose in every colour: upright slices, each in its own colour, change one after another; the last beats show one colour whole."""
+    c, k, z = len(S["models"]), int(t / BEAT * 2), 1.0 + .012 * t / BEAT
+    whole = t / BEAT >= 6
+    for i in range(4):
+        n = sc.get("end", 0) if whole else (i + (k + 3 - i) // 4 + k // 4) % c
+        m = S["models"][n]
+        f[:, i * W // 4:(i + 1) * W // 4] = full(m["photo"], frame_of(m), z)[:, i * W // 4:(i + 1) * W // 4]
+        if i and not whole:
+            f[:, i * W // 4 - 2:i * W // 4 + 2] = CREAM
+    u = t - 6 * BEAT
+    if 0 <= u < .16:
+        f[:] = cv2.addWeighted(f, .6 + .4 * u / .16, np.full_like(f, 255), .4 * (1 - u / .16), 0)
+    shaded(f)
+    words_low(f, sc, t, whole)
+
+
+def shutter(f, sc, t):
+    """Close fabric: the picture turns over in level bands, a new colour on every beat."""
+    k = min(7, int(t / BEAT))
+    c, u, z = len(S["models"]), t / BEAT - k, 1.0 + .012 * t / BEAT
+    m, o = S["models"][k % c], S["models"][(k - 1) % c]
+    f[:] = full(m["photo"], frame_of(m), z)
+    if k and u < .6:
+        old = full(o["photo"], frame_of(o), z)
+        for i in range(8):
+            y0, h = i * H // 8, H // 8
+            cut = round(h * ease((u - i * .035) / .3))
+            f[y0 + cut:y0 + h] = old[y0 + cut:y0 + h]
+            if 0 < cut < h:
+                f[max(0, y0 + cut - 3):y0 + cut + 3] = GOLD
+    shaded(f)
+    words_low(f, sc, t, k >= 6)
+    if k < 6:
         put(f, pill(m["name"].upper(), True, False, 36), W / 2, 1545, .8 + .2 * pop(u / .3))
 
 

@@ -1,0 +1,309 @@
+{
+ "slug": "cotton-embroidered-anarkali-kurti-set",
+ "song": "bgm.mp3",
+ "hd": true,
+ "bpm": 144,
+ "cover": 1.0,
+ "order": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "theme": {
+  "bg": [
+   5,
+   36,
+   38
+  ],
+  "glow": [
+   14,
+   112,
+   108
+  ],
+  "accent": [
+   255,
+   176,
+   200
+  ],
+  "ink": [
+   60,
+   8,
+   34
+  ],
+  "shape": "round",
+  "border": "none"
+ },
+ "models": [
+  {
+   "photo": 0,
+   "name": "Pink",
+   "hex": "#d6086c",
+   "x": 0.52,
+   "top": 0.03,
+   "crop": [
+    0.18,
+    0,
+    0.68
+   ]
+  },
+  {
+   "photo": 1,
+   "name": "Red",
+   "hex": "#c8102a",
+   "x": 0.52,
+   "top": 0.03,
+   "crop": [
+    0.18,
+    0,
+    0.68
+   ]
+  },
+  {
+   "photo": 4,
+   "name": "Teal",
+   "hex": "#0b8f8c",
+   "x": 0.52,
+   "top": 0.03,
+   "crop": [
+    0.18,
+    0,
+    0.68
+   ]
+  },
+  {
+   "photo": 7,
+   "name": "Brown",
+   "hex": "#4a2c22",
+   "x": 0.52,
+   "top": 0.03,
+   "crop": [
+    0.18,
+    0,
+    0.68
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "type": "slices",
+   "title": [
+    "Kaunsa rang",
+    "jachega?"
+   ],
+   "last": [
+    "Ek anarkali.",
+    "Chaar rang."
+   ],
+   "end": 0
+  },
+  {
+   "type": "moves",
+   "moves": [
+    {
+     "photo": 10,
+     "from": [
+      0.3,
+      0.26,
+      0.42
+     ],
+     "to": [
+      0.3,
+      0.32,
+      0.38
+     ],
+     "tag": [
+      "Haath ki",
+      "kadhai"
+     ]
+    },
+    {
+     "photo": 6,
+     "from": [
+      0.24,
+      0.4,
+      0.36
+     ],
+     "to": [
+      0.24,
+      0.34,
+      0.36
+     ],
+     "tag": [
+      "Phoolon",
+      "ka kaam"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "strip",
+   "label": "COTTON ANARKALI SET",
+   "title": [
+    "Ghoom ke",
+    "dekho"
+   ]
+  },
+  {
+   "type": "pair",
+   "title": [
+    "Comment karo"
+   ],
+   "pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "type": "moves",
+   "moves": [
+    {
+     "photo": 0,
+     "from": [
+      0.2,
+      0.4,
+      0.42
+     ],
+     "to": [
+      0.3,
+      0.4,
+      0.42
+     ],
+     "tag": [
+      "Ghera",
+      "dekho"
+     ]
+    },
+    {
+     "photo": 4,
+     "from": [
+      0.44,
+      0.14,
+      0.38
+     ],
+     "to": [
+      0.46,
+      0.36,
+      0.38
+     ],
+     "tag": [
+      "Dupatta ki",
+      "lehar"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "details",
+   "label": "PAAS SE DEKHO",
+   "title": [
+    "Chhoti chhoti",
+    "baatein"
+   ],
+   "details": [
+    {
+     "photo": 3,
+     "crop": [
+      0.36,
+      0.34,
+      0.34
+     ],
+     "tag": "KADHAI"
+    },
+    {
+     "photo": 10,
+     "crop": [
+      0.66,
+      0.28,
+      0.32
+     ],
+     "tag": "DUPATTA"
+    },
+    {
+     "photo": 6,
+     "crop": [
+      0.24,
+      0.4,
+      0.32
+     ],
+     "tag": "AASTEEN"
+    },
+    {
+     "photo": 8,
+     "crop": [
+      0.44,
+      0.3,
+      0.34
+     ],
+     "tag": "PHOOL"
+    }
+   ]
+  },
+  {
+   "type": "ready",
+   "label": "POORA SET",
+   "title": [
+    "Teen piece,",
+    "ek look"
+   ],
+   "photo": 4,
+   "crop": [
+    0.17,
+    0.03,
+    0.68
+   ],
+   "points": [
+    [
+     "Kurti",
+     "cotton astar"
+    ],
+    [
+     "Bottom",
+     "matching"
+    ],
+    [
+     "Dupatta",
+     "saath mein"
+    ]
+   ]
+  },
+  {
+   "type": "where",
+   "label": "KAHAN PEHNOGI?",
+   "title": [
+    "Har mauka",
+    "aapka"
+   ],
+   "where": [
+    {
+     "model": 1,
+     "tag": "TYOHAAR"
+    },
+    {
+     "model": 0,
+     "tag": "PARTY"
+    },
+    {
+     "model": 2,
+     "tag": "DAAWAT"
+    }
+   ]
+  },
+  {
+   "type": "comment",
+   "label": "COMMENT KARO",
+   "title": [
+    "Apna",
+    "rang"
+   ],
+   "typed": "Teal wala",
+   "hex": "#0b8f8c"
+  }
+ ]
+}
