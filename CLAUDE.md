@@ -49,6 +49,8 @@
    - desmon "change format every day": it posts at 5 PM India on **Wed + Sat** only (`alvax-facts.yml` crons, poster `alvax-facts-post.yml` in alvaxpress-autopost); other days the colour reel rotates formats. When the queue is empty, the scheduled run writes the next story itself with `tools/facts_reel/autostory.py` (no AI writer): Saturday = funny reel from its hand-written joke bank (each joke once, `content/alvaxfacts/used.json`), other days = product story with facts from the product page and a true craft-origin map from its ORIGINS table (map dropped if geo fails). Voice en-IN-NeerjaNeural reading Roman Hinglish.
    - The 8 PM Challenge reel (alvaxpress-autopost `challengereel.yml`) uses this maker on even Day numbers (`.github/challenge/story.py`), the classic look on odd days.
 
+8. **@alvax.in from 28 Dec 2026 (desmon: strictly the new realistic reels, no Challenge, "don't miss posting"):** two reels a day, prereleases `alvaxfacts-YYYYMMDD-am-<id>` (11 AM India) and `-pm-<id>` (5 PM), posted by alvaxpress-autopost `alvax-facts-post.yml`. The Challenge, morning, colour and Wed/Sat story reels are switched off (not deleted); no backup reel fills an empty slot. `alvax-timers.yml` starts the poster 3 times per slot.
+
 ## Rules
 - Free only. This repo is public, so GitHub minutes are free.
 - The owner types all tokens and secrets himself. Secrets here: CF_ACCOUNT_ID, CF_AI_TOKEN, YT_*, GEMINI_API_KEY, IG_TOKEN, IG_USER_ID.
