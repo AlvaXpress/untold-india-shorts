@@ -1,13 +1,53 @@
 {
-  "end": ["visit alvax.in", "follow @alvax.in"],
-  "title": ["Ready to wear saree", "alvax.in"],
-  "cover": 2,
-  "shots": [
-    {"photo": "blouse", "clip": "teal-saree-blouse.mp4", "dur": 1.6, "zoom": [1.0, 1.1], "at": [0.4, 0.25]},
-    {"photo": "detail", "clip": "teal-saree-detail.mp4", "dur": 1.4, "zoom": [1.12, 1.0], "at": [0.4, 0.2], "sway": [[0.55, 0.78, 0.3, 0.25, 4, 3.2]], "keep": []},
-    {"photo": "front", "clip": "teal-saree-front.mp4", "dur": 1.9, "zoom": [1.0, 1.05], "at": [0.5, 0.3], "sway": [[0.5, 0.84, 0.22, 0.2, 5, 3.4], [0.69, 0.68, 0.08, 0.16, 9, 2.6], [0.16, 0.4, 0.13, 0.13, 4, 3.0], [0.06, 0.93, 0.13, 0.1, 6, 2.4]], "keep": [[0.46, 0.11, 0.13, 0.11], [0.5, 0.44, 0.12, 0.07], [0.26, 0.54, 0.07, 0.09], [0.66, 0.98, 0.08, 0.04]]},
-    {"photo": "side", "clip": "teal-saree-side.mp4", "dur": 1.9, "zoom": [1.05, 1.0], "at": [0.5, 0.2], "sway": [[0.6, 0.84, 0.16, 0.2, 5, 3.4], [0.26, 0.34, 0.15, 0.15, 4, 3.0], [0.08, 0.92, 0.16, 0.1, 6, 2.4]], "keep": [[0.64, 0.1, 0.13, 0.11], [0.77, 0.43, 0.13, 0.06]]},
-    {"photo": "half", "clip": "teal-saree-half.mp4", "dur": 1.6, "zoom": [1.0, 1.04], "at": [0.5, 0.2], "sway": [[0.07, 0.58, 0.15, 0.17, 5, 3.0], [0.79, 0.68, 0.07, 0.3, 5, 2.6]], "keep": [[0.47, 0.17, 0.22, 0.17], [0.5, 0.67, 0.16, 0.08]]},
-    {"photo": "sit", "clip": "teal-saree-sit.mp4", "dur": 2.6, "zoom": [1.0, 1.05], "at": [0.4, 0.3], "sway": [[0.9, 0.82, 0.15, 0.22, 9, 2.8], [0.25, 0.38, 0.16, 0.14, 4, 3.0], [0.14, 0.61, 0.12, 0.08, 4, 2.4]], "keep": [[0.62, 0.21, 0.14, 0.11], [0.62, 0.56, 0.13, 0.06], [0.28, 0.61, 0.08, 0.06]]}
-  ]
+ "slug": "faux-georgette-ready-to-wear-saree",
+ "name": "Faux Georgette Ready To Wear Saree",
+ "voice": "hi-IN-SwaraNeural",
+ "rate": "+6%",
+ "title": [
+  "Ready to wear saree",
+  "alvax.in"
+ ],
+ "end": [
+  "visit alvax.in",
+  "follow @alvax.in"
+ ],
+ "cover": "front",
+ "caption": "Saree pehenne mein time lagta hai? 😅 Yeh toh pehle se draped hai! 💙\n\nFaux Georgette Ready To Wear Saree\n• Pre-draped, bas pehniye\n• Pallu par zari aur beads ki kadhai\n• Sila hua sleeveless blouse, 42 inch tak fit\n• Peeche dori aur latkan\n\n👇 Comment karo, kahan pehnogi: shaadi ya party?\n💌 Us dost ko bhejo jise saree baandhna mushkil lagta hai\n🛍️ Shop: alvax.in/product/faux-georgette-ready-to-wear-saree\nFollow @alvax.in 🔔\n\n#saree #readytowearsaree #sareelove #georgettesaree #partywearsaree #alvax #indianwear",
+ "photos": [
+  "https://cdn.shescale.in/products/b0e4ac4a-04c7-4030-b322-7bd1780c57bb.webp",
+  "https://cdn.shescale.in/products/0fa0e06c-290b-40d4-ae28-61014963e910.webp",
+  "https://cdn.shescale.in/products/aea9f8d6-f616-4089-88d9-ad5ba427e9be.webp",
+  "https://cdn.shescale.in/products/d7666053-70c2-4fcd-b8be-2b237bd3bd06.webp",
+  "https://cdn.shescale.in/products/1154eb80-0944-4029-9c64-62df69ff218f.webp",
+  "https://cdn.shescale.in/products/8e029883-88c3-4515-8622-5bedb1ad533d.webp",
+  "https://cdn.shescale.in/products/7b8a28da-2898-4574-a7e0-aa501c81d09c.webp",
+  "https://cdn.shescale.in/products/e3c4d5ca-93da-4cd7-b4fe-f17646b97da8.webp"
+ ],
+ "lines": [
+  {"vo": "साड़ी पहनने में टाइम लगता है? यह तो पहले से ड्रेप की हुई है!", "cap": "Saree pehenne mein time lagta hai?|Yeh pehle se draped hai!"},
+  {"vo": "बस पहनिए, और हो गए तैयार।", "cap": "Bas pehniye, aur ho gaye taiyaar"},
+  {"vo": "फॉ जॉर्जेट का कपड़ा, जो खूबसूरती से लहराता है।", "cap": "Faux georgette ka kapda|jo khoobsurti se lehraata hai"},
+  {"vo": "पल्लू पर, ज़री और बीड्स की कढ़ाई।", "cap": "Pallu par|zari aur beads ki kadhai"},
+  {"vo": "साथ में सिला हुआ ब्लाउज़, पूरी कढ़ाई के साथ।", "cap": "Saath mein sila hua blouse|poori kadhai ke saath"},
+  {"vo": "पीछे डोरी, और प्यारे से लटकन।", "cap": "Peeche dori aur latkan"},
+  {"vo": "ब्लाउज़, बयालीस इंच तक फिट होता है।", "cap": "Blouse 42 inch tak fit"},
+  {"vo": "शादी हो, पार्टी हो, या कोई फंक्शन। आप बस मुस्कुराइए!", "cap": "Shaadi ho ya party|aap bas muskuraiye!"},
+  {"vo": "देखिए, अल्वैक्स डॉट इन पर। और हमें फॉलो कीजिए!", "cap": ""}
+ ],
+ "shots": [
+  {"line": 1, "name": "front", "photo": 0, "crop": [0.156, 0, 0.727], "zoom": [1.0, 1.07], "at": [0.45, 0.2], "sway": [[0.5, 0.84, 0.22, 0.2, 5, 3.4], [0.69, 0.68, 0.08, 0.16, 9, 2.6], [0.16, 0.4, 0.13, 0.13, 4, 3.0], [0.06, 0.93, 0.13, 0.1, 6, 2.4]], "keep": [[0.46, 0.11, 0.13, 0.11], [0.5, 0.44, 0.12, 0.07], [0.26, 0.54, 0.07, 0.09], [0.66, 0.98, 0.08, 0.04]]},
+  {"line": 1, "name": "side", "photo": 6, "crop": [0.115, 0.1, 0.645], "zoom": [1.08, 1.0], "at": [0.6, 0.1], "sway": [[0.6, 0.84, 0.16, 0.2, 5, 3.4], [0.26, 0.34, 0.15, 0.15, 4, 3.0], [0.08, 0.92, 0.16, 0.1, 6, 2.4]], "keep": [[0.64, 0.1, 0.13, 0.11], [0.77, 0.43, 0.13, 0.06]]},
+  {"line": 2, "name": "sit", "photo": 2, "crop": [0.115, 0.047, 0.675], "zoom": [1.0, 1.07], "at": [0.55, 0.3], "sway": [[0.9, 0.82, 0.15, 0.22, 9, 2.8], [0.25, 0.38, 0.16, 0.14, 4, 3.0], [0.14, 0.61, 0.12, 0.08, 4, 2.4]], "keep": [[0.62, 0.21, 0.14, 0.11], [0.62, 0.56, 0.13, 0.06], [0.28, 0.61, 0.08, 0.06]]},
+  {"line": 3, "name": "hem", "photo": 0, "crop": [0.354, 0.4375, 0.375], "zoom": [1.12, 1.12], "at": [0.4, 0], "to": [0.4, 1], "hd": true, "sway": [[0.5, 0.6, 0.4, 0.4, 7, 3.2], [0.78, 0.45, 0.12, 0.3, 10, 2.6]], "keep": [[0.4, 0.02, 0.2, 0.06]]},
+  {"line": 3, "name": "pallu", "photo": 2, "crop": [0.583, 0.344, 0.354], "zoom": [1.0, 1.08], "at": [0.5, 0.8], "hd": true, "sway": [[0.5, 0.75, 0.3, 0.3, 12, 2.8], [0.85, 0.3, 0.15, 0.2, 6, 2.4]]},
+  {"line": 4, "name": "motif", "photo": 7, "crop": [0.48, 0.24, 0.3], "zoom": [1.0, 1.15], "at": [0.5, 0.35], "hd": true},
+  {"line": 4, "name": "half", "photo": 0, "crop": [0.271, 0.008, 0.458], "zoom": [1.06, 1.0], "at": [0.6, 0.2], "sway": [[0.07, 0.58, 0.15, 0.17, 5, 3.0], [0.79, 0.68, 0.07, 0.3, 5, 2.6]], "keep": [[0.47, 0.17, 0.22, 0.17], [0.5, 0.67, 0.16, 0.08]]},
+  {"line": 5, "name": "blouse", "photo": 3, "crop": [0.06, 0.2, 0.56], "zoom": [1.0, 1.1], "at": [0.4, 0.25], "hd": true},
+  {"line": 5, "name": "embroidery", "photo": 5, "crop": [0.28, 0.18, 0.45], "zoom": [1.15, 1.15], "at": [0.1, 0.3], "to": [0.9, 0.5], "hd": true},
+  {"line": 6, "name": "dori", "photo": 5, "crop": [0.44, 0.1, 0.34], "zoom": [1.12, 1.0], "at": [0.5, 0.3], "hd": true},
+  {"line": 7, "name": "waist", "photo": 7, "crop": [0.2, 0.3, 0.5], "zoom": [1.1, 1.1], "at": [0.2, 0], "to": [0.2, 0.9], "hd": true, "sway": [[0.55, 0.78, 0.3, 0.25, 4, 3.2]]},
+  {"line": 8, "name": "sideclose", "photo": 6, "crop": [0.33, 0.09, 0.4], "zoom": [1.0, 1.06], "at": [0.5, 0.2]},
+  {"line": 8, "name": "sitclose", "photo": 2, "crop": [0.33, 0.14, 0.43], "zoom": [1.06, 1.0], "at": [0.5, 0.2]},
+  {"line": 9, "name": "end", "photo": 0, "crop": [0.156, 0, 0.727], "zoom": [1.1, 1.0], "at": [0.45, 0.1], "sway": [[0.5, 0.84, 0.22, 0.2, 5, 3.4], [0.69, 0.68, 0.08, 0.16, 9, 2.6], [0.16, 0.4, 0.13, 0.13, 4, 3.0], [0.06, 0.93, 0.13, 0.1, 6, 2.4]], "keep": [[0.46, 0.11, 0.13, 0.11], [0.5, 0.44, 0.12, 0.07], [0.26, 0.54, 0.07, 0.09], [0.66, 0.98, 0.08, 0.04]]}
+ ]
 }

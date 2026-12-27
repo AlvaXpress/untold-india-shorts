@@ -1,0 +1,28 @@
+name: alvax.in realistic reel (make only, never posts)
+# Makes the reel of content/alvaxreal/<id> into prerelease alvaxreal-<id> (reel.mp4, cover.jpg, caption.txt).
+on:
+  push:
+    branches: [alvax-cartoon]
+    paths: [content/alvaxreal/make.txt]
+permissions: {contents: write}
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: |
+          which ffmpeg || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
+          pip install -q numpy pillow edge-tts "opencv-python-headless<5"
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+      - run: |
+          id=$(head -1 content/alvaxreal/make.txt)
+          python tools/real_reel/upscale.py "content/alvaxreal/$id/reel.json" out
+          python tools/real_reel/edit.py "content/alvaxreal/$id/reel.json" out
+          gh release view "alvaxreal-$id" >/dev/null 2>&1 || gh release create "alvaxreal-$id" --prerelease --title "alvax.in realistic reel $id (sample)" --notes "Not posted"
+          gh release upload "alvaxreal-$id" out/reel.mp4 out/cover.jpg out/caption.txt out/line*.mp3 --clobber
