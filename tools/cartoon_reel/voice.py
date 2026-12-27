@@ -5,6 +5,9 @@ import edge_tts
 
 d = Path(sys.argv[1]); S = runpy.run_path(str(d / "story.py"))
 out = d / "voice"; out.mkdir(exist_ok=True)
+src = "\n".join([S["VOICE"], S["RATE"]] + [v for _, v, _ in S["LINES"]])
+if (out / "src.txt").exists() and (out / "src.txt").read_text() == src:
+    raise SystemExit(0)                               # this voice is already made
 
 
 async def speak(text, path):
@@ -28,3 +31,4 @@ for i, vo, _ in S["LINES"]:
         raise SystemExit("voice failed")
     print(i, len(allw[i]), len(vo.split()))
 (out / "words.json").write_text(json.dumps(allw, ensure_ascii=False))
+(out / "src.txt").write_text(src)
