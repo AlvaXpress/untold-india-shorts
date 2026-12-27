@@ -5,7 +5,7 @@ on:
     branches: [cartoon-reel]
     paths: ["content/cartoon/*/render.txt"]   # change this file to start a render: story id, then samples
 permissions: {contents: write}
-concurrency: {group: cartoon-reel, cancel-in-progress: true}
+concurrency: {group: cartoon-reel, cancel-in-progress: false}
 jobs:
   frames:
     runs-on: ubuntu-latest

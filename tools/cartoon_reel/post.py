@@ -137,6 +137,15 @@ def sfx(name, d=None):
         t = tt(.8); f = 2300 - 900 * t / .8 + 60 * np.sin(2 * np.pi * 47 * t)
         x = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * .16 + lp(rng.normal(size=len(t)), 3) * .35
         return lp(x, 4) * np.clip(np.minimum(t / .03, (.8 - t) / .3), 0, 1)
+    if name == "drillfx":
+        t = tt(d); x = lp(rng.normal(size=len(t)), 6) * (.6 + .4 * np.sign(np.sin(2 * np.pi * 31 * t))) + .35 * np.sign(np.sin(2 * np.pi * 92 * t)) * (1 + .3 * np.sin(2 * np.pi * 7 * t))
+        return lp(x, 5) * np.clip(np.minimum(t / .08, (d - t) / .15), 0, 1) * .8
+    if name == "sizzle":
+        t = tt(d); x = rng.normal(size=len(t)); x = x - lp(x, 4)
+        return x * (.5 + .5 * lp(np.abs(rng.normal(size=len(t))), 900) * 1.6) * np.clip(np.minimum(t / .3, (d - t) / .3), 0, 1) * .28
+    if name == "splash":
+        t = tt(1.5); x = rng.normal(size=len(t)); a = lp(x, 5) - lp(x, 90)
+        return a * (np.exp(-t * 5) * 1.6 + .5 * np.exp(-t * 1.9) * np.clip(t / .2, 0, 1)) * 1.5 + np.sin(2 * np.pi * np.cumsum(60 + 130 * np.exp(-t * 14)) / SR) * np.exp(-t * 9)
     if name == "birds":
         t = tt(1.2); f = 1900 + 500 * np.sin(2 * np.pi * 5 * t); return np.sin(2 * np.pi * np.cumsum(f) / SR) * (np.sin(2 * np.pi * 5 * t) > 0) * np.clip((1.2 - t) * 3, 0, 1) * .3
     raise KeyError(name)
