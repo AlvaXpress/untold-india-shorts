@@ -772,7 +772,8 @@ def make_cover(r):
         d.rounded_rectangle((0, 0, tw + 79, 103), 52, fill=RED + (255,))
         d.text(((tw + 80) / 2, 52), sub, font=f, fill=WHITE + (255,), anchor="mm")
         blend(fr, np.array(pill), (W - tw - 80) // 2, 1520)
-    blend(fr, cached_text(r.story.get("handle", ""), KICK, 34, WHITE, 3), W - 250, 1640)
+    hd = cached_text(r.story.get("handle", ""), KICK, 34, WHITE, 3)
+    blend(fr, hd, min(W - 250, W - hd.shape[1] - 40), 1640)
     Image.fromarray(fr).save(r.out / "cover.jpg", quality=93)
 
 
