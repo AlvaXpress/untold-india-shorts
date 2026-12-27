@@ -30,23 +30,24 @@ def shop():
 
 
 @functools.lru_cache(None)
-def outfit(k):
-    """The cut-out outfit on its own layer, premultiplied, hem on the lowest row but 60."""
+def outfit(k, big=1):
+    """The cut-out outfit on its own layer, premultiplied, hem on the lowest row but 60. big=2 is the sharper copy for close-ups."""
     v = S["looks"][k]
-    im = np.array(Image.open(OUT / f"photo{v['photo']}.png").convert("RGB"))
+    f = OUT / f"photo{v['photo']}_x4.png"
+    im = np.array(Image.open(f if big > 1 and f.exists() else OUT / f"photo{v['photo']}.png").convert("RGB"))
     m = cv2.imread(str(SRC / f"mask{v['photo']}.png"), 0)
     m = cv2.resize(m, (im.shape[1], im.shape[0]))
     m = np.clip((m.astype(np.float32) - 40) * 255 / 190, 0, 255).astype(np.uint8)
     m = cv2.erode(m, np.ones((3, 3), np.uint8))  # leaves the old background outside
     ys, xs = np.where(m > 128)
-    q = TALL / (ys.max() - ys.min())
+    q = big * TALL / (ys.max() - ys.min())
     top = m[ys.min():ys.min() + (ys.max() - ys.min()) // 12]  # stands on the middle of the neck
     cx = np.where(top > 128)[1].mean()
     a = np.dstack([edit.sharpen(im), m]).astype(np.float32)
     a[..., :3] *= a[..., 3:] / 255
     small = cv2.resize(a, None, fx=q, fy=q, interpolation=cv2.INTER_AREA if q < 1 else cv2.INTER_CUBIC)
-    move = np.float32([[1, 0, BOX_W / 2 - cx * q], [0, 1, BOX_H - 60 - ys.max() * q]])
-    return np.clip(cv2.warpAffine(small, move, (BOX_W, BOX_H), flags=cv2.INTER_LINEAR), 0, 255).astype(np.uint8)
+    move = np.float32([[1, 0, big * BOX_W / 2 - cx * q], [0, 1, big * (BOX_H - 60) - ys.max() * q]])
+    return np.clip(cv2.warpAffine(small, move, (big * BOX_W, big * BOX_H), flags=cv2.INTER_LINEAR), 0, 255).astype(np.uint8)
 
 
 @functools.lru_cache(None)
@@ -95,6 +96,26 @@ def layer(t):
     body = cv2.GaussianBlur(np.maximum(new[..., 3], old[..., 3]), (0, 0), 7).astype(np.float32) / 255
     light = (np.exp(-(near / .006) ** 2) * 1.5 + np.exp(-(near / .035) ** 2) * .55) * body
     return mix, light
+
+
+@functools.lru_cache(None)
+def far(z):
+    """The shop out of focus behind a close-up."""
+    w, h = round(W / z), round(H / z)
+    im = cv2.resize(shop()[600:600 + h, (W - w) // 2:(W + w) // 2], (W // 4, H // 4), interpolation=cv2.INTER_AREA)
+    return cv2.resize(cv2.GaussianBlur(im, (0, 0), 7), (W, H), interpolation=cv2.INTER_CUBIC)
+
+
+def near(k, t):
+    """Close-up of the same outfit for the last beats of its turn, with a slow push in. t runs from 0 to 1."""
+    x, y, w = S["close"][k % len(S["close"])]  # middle and width of what is shown, as fractions of the outfit layer
+    w *= 1 - .10 * t
+    o = outfit(k, 2)
+    q = W / (w * o.shape[1])
+    m = np.float32([[q, 0, W / 2 - x * o.shape[1] * q], [0, q, H * .42 - y * o.shape[0] * q]])
+    lay = cv2.warpAffine(o, m, (W, H), flags=cv2.INTER_CUBIC if q > 1 else cv2.INTER_AREA)
+    f = cv2.convertScaleAbs(far(1.8), alpha=.86)
+    return cv2.add(cv2.multiply(f, cv2.merge([255 - lay[..., 3]] * 3), scale=1 / 255), lay[..., :3])
 
 
 def scene(t):
@@ -162,12 +183,19 @@ def label(words):
 def draw(i):
     cv2.setNumThreads(1)
     t, last = i / FPS, S["each"] * len(S["looks"])
-    f = scene(min(t, last + 60))
     k = look_at(t)
+    u, cut = t - k * S["each"], S["each"] - S.get("near", 0) * 60 / S["bpm"]
+    if S.get("near") and t < last and u >= cut:
+        f = near(k, (u - cut) / (S["each"] - cut))
+        if u - cut < .1:
+            f = cv2.addWeighted(f, .6 + 4 * (u - cut), np.full_like(f, 255), .4 - 4 * (u - cut), 0)
+    else:
+        f = scene(t)
     if t < last:
         word(f, k, t - k * S["each"])
         put(f, label(S["label"]), W / 2, 232, pop(t / .3 + .4))
-        put(f, gold.text(str(k + 1), SANS, 150, YELLOW, 0, 940, True), 150, 1330 - 560, .7 + .3 * pop((t - k * S["each"]) / .3))
+        if u < cut:
+            put(f, gold.text(str(k + 1), SANS, 150, YELLOW, 0, 940, True), 150, 770, .7 + .3 * pop((t - k * S["each"]) / .3))
     else:
         u = t - last
         f = cv2.convertScaleAbs(f, alpha=1 - .45 * ease(u / .4))
@@ -189,7 +217,7 @@ def main():
     S["each"] = 60 / S["bpm"] * S["beats"]
     for n in sorted({v["photo"] for v in S["looks"]}):
         edit.picture(story, {"photo": n, "crop": [0, 0, 1]}, OUT)
-    total = S["each"] * len(S["looks"]) + 3
+    total = S["each"] * len(S["looks"]) + 3.2
     if sys.argv[-1].startswith("stills="):
         for t in map(float, sys.argv[-1][7:].split(",")):
             Image.frombytes("RGB", (W, H), draw(round(t * FPS))).save(OUT / f"still_{t:05.1f}.jpg", quality=90)

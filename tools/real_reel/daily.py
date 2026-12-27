@@ -3,6 +3,8 @@
 Queue: content/alvaxreal/queue/<NNN-id>/ with reel.json + gold.json (design reel) or shop.json (boutique reel); a hold.txt keeps a folder waiting.
 1. ready: every queued reel that has no "alvaxready-<id>" release yet is made and checked, so spare reels wait ahead of time.
 2. load: today's am and pm slot each get the next ready reel as release alvaxfacts-<India date>-<slot>-<id>; the folder moves to done/.
+   Evening = the ALVAX boutique (shop.json: one product in all its colours, desmon 28 Dec 2026), morning = the changing formats (gold.json);
+   if one kind has run out, the other kind fills the slot. swap.txt ("<India date> <slot> <id>") changes a loaded reel before it is posted.
 3. start: near a slot, the poster in alvaxpress-autopost is started for it (it waits for the slot and never posts a reel twice).
 """
 import json
@@ -52,6 +54,40 @@ def make(d):
     gh("release", "create", f"alvaxready-{d.name}", *[str(out / a) for a in ASSETS], "--prerelease", "--title", f"@alvax.in reel ready: {d.name}", "--notes", "Checked and waiting for its slot.")
 
 
+def swap():
+    """Puts another queued reel into a slot that is already loaded; the reel that was there goes back to the queue."""
+    f = ROOT / "swap.txt"
+    if not f.exists():
+        return
+    day, slot, new = f.read_text().split()
+    for t in releases():
+        if t.startswith(f"alvaxfacts-{day}-{slot}-") and not t.endswith(new):
+            old = t.split("-", 3)[3]
+            gh("release", "delete", t, "--yes", "--cleanup-tag")
+            if (ROOT / "done" / old).exists():
+                sh("git", "mv", str(ROOT / "done" / old), str(ROOT / "queue"))
+    if day == time.strftime("%Y%m%d", time.gmtime(time.time() + 19800)):
+        load(day, slot, ROOT / "queue" / new)
+    sh("git", "rm", "-q", str(f))
+    save(f"@alvax.in {slot} reel {day} is now {new}")
+
+
+def save(words):
+    sh("git", "commit", "-qm", words)
+    sh("git", "pull", "--rebase", "-q")
+    sh("git", "push", "-q")
+
+
+def load(day, slot, d):
+    tag, tmp = f"alvaxfacts-{day}-{slot}-{d.name}", Path("load") / d.name
+    gh("release", "download", f"alvaxready-{d.name}", "-D", str(tmp))
+    gh("release", "create", tag, *[str(tmp / a) for a in ASSETS], "--prerelease", "--title", f"@alvax.in {slot} reel {day}: {d.name}", "--notes", "Posted by alvaxpress-autopost alvax-facts-post.yml")
+    (ROOT / "done").mkdir(exist_ok=True)
+    sh("git", "mv", str(d), str(ROOT / "done"))
+    print("loaded", tag, flush=True)
+    return tag
+
+
 def main():
     tags = releases()
     for d in waiting()[:8]:
@@ -60,6 +96,7 @@ def main():
             make(d)
     if os.environ.get("LIVE") != "1":
         return
+    swap()
     india = time.gmtime(time.time() + 19800)
     day, now, tags = time.strftime("%Y%m%d", india), india.tm_hour * 60 + india.tm_min, releases()
     empty = []
@@ -68,26 +105,21 @@ def main():
             continue
         tag = next((t for t in tags if t.startswith(f"alvaxfacts-{day}-{slot}-")), None)
         if not tag:
-            d = next(iter(waiting()), None)
+            kind = "shop.json" if slot == "pm" else "gold.json"
+            d = next(iter(sorted(waiting(), key=lambda d: (not (d / kind).exists(), d.name))), None)
             if not d:
                 empty.append(slot)
                 continue
-            tag, tmp = f"alvaxfacts-{day}-{slot}-{d.name}", Path("load") / d.name
-            gh("release", "download", f"alvaxready-{d.name}", "-D", str(tmp))
-            gh("release", "create", tag, *[str(tmp / a) for a in ASSETS], "--prerelease", "--title", f"@alvax.in {slot} reel {day}: {d.name}", "--notes", "Posted by alvaxpress-autopost alvax-facts-post.yml")
-            (ROOT / "done").mkdir(exist_ok=True)
-            sh("git", "mv", str(d), str(ROOT / "done"))
-            sh("git", "commit", "-qm", f"@alvax.in {slot} reel {day}: {d.name}")
-            sh("git", "pull", "--rebase", "-q")
-            sh("git", "push", "-q")
-            print("loaded", tag, flush=True)
+            tag = load(day, slot, d)
+            save(f"@alvax.in {slot} reel {day}: {d.name}")
         if start - now <= 180:
             gh("api", "-X", "POST", "repos/AlvaXpress/alvaxpress-autopost/actions/workflows/alvax-facts-post.yml/dispatches", "-f", "ref=main", "-f", f"inputs[tag]={tag}",
                env={**os.environ, "GH_TOKEN": os.environ["AUTOPOST_TOKEN"]})
             print("poster started for", tag, flush=True)
-    left = len(waiting())
-    if left < 4:
-        print(f"::warning::only {left} spare @alvax.in reels left in {ROOT}/queue")
+    for kind in ("shop.json", "gold.json"):
+        left = sum((d / kind).exists() for d in waiting())
+        if left < 3:
+            print(f"::warning::only {left} spare {kind} reels left in {ROOT}/queue")
     if empty:
         raise SystemExit(f"::error::no reel left for today's {' and '.join(empty)} slot")
 

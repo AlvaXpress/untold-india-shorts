@@ -5,7 +5,7 @@ name: alvax.in reels (morning + evening)
 on:
   push:
     branches: [main]
-    paths: ["content/alvaxreal/queue/**", "tools/real_reel/**"]
+    paths: ["content/alvaxreal/queue/**", "tools/real_reel/**", "content/alvaxreal/swap.txt"]
   schedule:
     - cron: "17 20 * * *"   # 1:47 AM India: makes spare reels, loads the day
     - cron: "23 3 * * *"    # 8:53 AM India: starts the morning poster
