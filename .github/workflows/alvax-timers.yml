@@ -14,6 +14,10 @@ on:
     - cron: "52 4 * * *"           # Morning reel backup (skips if posted)
     - cron: "27 4 * * *"           # Realistic reel poster, 11 am slot (alvaxreal-<date>-am-*)
     - cron: "27 10 * * *"          # Realistic / story reel poster, 5 pm slot
+    - cron: "7 5 * * *"            # 11 am poster backup (skips if posted)
+    - cron: "27 6 * * *"           # 11 am poster late backup, 11:57 India (reel published late)
+    - cron: "7 11 * * *"           # 5 pm poster backup
+    - cron: "27 12 * * *"          # 5 pm poster late backup, 5:57 pm India
     - cron: "22 10 * * *"          # 5 pm reel (colour types; skips Wed/Sat and story days)
     - cron: "52 10 * * *"          # 5 pm reel backup
     - cron: "12 16 * * 0,3"        # Shop guide, Wed + Sun
@@ -43,8 +47,8 @@ jobs:
           case "$S" in
             "12 14 * * *"|"12 15 * * *"|"42 16 * * *") W="" ;;  # Challenge reel stopped 28 Dec 2026 (desmon: "no more challenge video")
             "22 4 * * *"|"52 4 * * *") W="" ;;  # stopped 28 Dec 2026 (desmon: strictly the new realistic reels, no backup)
-            "27 4 * * *") W=alvax-facts-post.yml; ARGS=(-f "inputs[slot]=am") ;;
-            "27 10 * * *") W=alvax-facts-post.yml; ARGS=(-f "inputs[slot]=pm") ;;
+            "27 4 * * *"|"7 5 * * *"|"27 6 * * *") W=alvax-facts-post.yml; ARGS=(-f "inputs[slot]=am") ;;
+            "27 10 * * *"|"7 11 * * *"|"27 12 * * *") W=alvax-facts-post.yml; ARGS=(-f "inputs[slot]=pm") ;;
             "22 10 * * *"|"52 10 * * *") W="" ;;  # stopped 28 Dec 2026 (desmon: strictly the new realistic reels, no backup)
             "12 16 * * 0,3"|"37 16 * * 0,3") W="" ;;  # shop guide dropped 25 Dec 2026 (weakest format, 3 views)
             "45 3,6,9,12,15 * * *") W=ig-reply.yml ;;
