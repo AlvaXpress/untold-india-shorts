@@ -1,0 +1,67 @@
+{
+ "bpm": 120,
+ "beats": 8,
+ "near": 3,
+ "close": [
+  [
+   0.5,
+   0.45,
+   0.4
+  ],
+  [
+   0.58,
+   0.6,
+   0.46
+  ],
+  [
+   0.5,
+   0.55,
+   0.4
+  ]
+ ],
+ "song": "bgm.mp3",
+ "cover": 2.0,
+ "label": "Ek saree, 8 rang. Number likho",
+ "looks": [
+  {
+   "photo": 0,
+   "word": "Saree",
+   "colour": "Yellow"
+  },
+  {
+   "photo": 1,
+   "word": "Saree",
+   "colour": "Teal"
+  },
+  {
+   "photo": 2,
+   "word": "Saree",
+   "colour": "Peach"
+  },
+  {
+   "photo": 3,
+   "word": "Saree",
+   "colour": "Green"
+  },
+  {
+   "photo": 4,
+   "word": "Saree",
+   "colour": "Sky blue"
+  },
+  {
+   "photo": 5,
+   "word": "Saree",
+   "colour": "Mauve"
+  },
+  {
+   "photo": 6,
+   "word": "Saree",
+   "colour": "Off white"
+  },
+  {
+   "photo": 7,
+   "word": "Saree",
+   "colour": "Gray"
+  }
+ ]
+}

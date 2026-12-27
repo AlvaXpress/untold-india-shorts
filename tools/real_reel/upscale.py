@@ -49,7 +49,11 @@ def main():
         with torch.no_grad():
             y = net(x)[0].clamp(0, 1).permute(1, 2, 0).numpy()
         im = Image.fromarray((y * 255).round().astype(np.uint8))
-        im.resize((im.width // 2, im.height // 2), Image.LANCZOS).save(out / f"photo{n}_x4.png", compress_level=1)
+        im = im.resize((im.width // 2, im.height // 2), Image.LANCZOS)
+        if story.get("face"):  # the part of the photo with a face (from the top, as a fraction) is only enlarged, never sharpened by the network
+            plain, cut = Image.fromarray((x[0].permute(1, 2, 0).numpy() * 255).round().astype(np.uint8)).resize(im.size, Image.LANCZOS), round(im.height * story["face"])
+            im.paste(plain.crop((0, 0, im.width, cut)), (0, 0))
+        im.save(out / f"photo{n}_x4.png", compress_level=1)
         print("sharper photo", n, y.shape, flush=True)
 
 
