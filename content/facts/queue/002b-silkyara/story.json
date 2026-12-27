@@ -66,7 +66,7 @@
    "id": "machine",
    "vo": "सामने क़रीब साठ मीटर मलबा था। मशीन सैंतालीस मीटर पर जाकर टूट गई!",
    "cap": "Saamne kareeb saath metre malba tha Machine saintaalees metre par jaakar toot gayi",
-   "prompt": "a giant orange auger drilling machine with a huge steel spiral screw stopped inside a tunnel, broken twisted metal blade, sparks and dust, engineers in helmets seen from behind",
+   "prompt": "side view inside a road tunnel of a long orange horizontal drilling machine lying on the ground on rails, its long steel spiral screw pointing forward horizontally into a wall of broken rocks and rubble, the screw bent and stuck, dust, engineers in helmets seen from behind watching, bright work lights",
    "cam": "push",
    "fx": [
     "embers"
@@ -78,7 +78,8 @@
     ],
     "suffix": "M",
     "at": 7
-   }
+   },
+   "img": "machine2"
   },
   {
    "id": "rat",
