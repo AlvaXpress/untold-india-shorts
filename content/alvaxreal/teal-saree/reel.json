@@ -1,0 +1,12 @@
+{
+  "end": ["visit alvax.in", "follow @alvax.in"],
+  "cover": 2,
+  "shots": [
+    {"photo": "blouse", "clip": "teal-saree-blouse.mp4", "dur": 1.6, "zoom": [1.0, 1.10], "at": [0.4, 0.25]},
+    {"photo": "detail", "clip": "teal-saree-detail.mp4", "dur": 1.4, "zoom": [1.12, 1.0], "at": [0.4, 0.2]},
+    {"photo": "front", "clip": "teal-saree-front.mp4", "dur": 1.9, "zoom": [1.0, 1.05], "at": [0.5, 0.3]},
+    {"photo": "side", "clip": "teal-saree-side.mp4", "dur": 1.9, "zoom": [1.05, 1.0], "at": [0.5, 0.2]},
+    {"photo": "half", "clip": "teal-saree-half.mp4", "dur": 1.6, "zoom": [1.0, 1.04], "at": [0.5, 0.2]},
+    {"photo": "sit", "clip": "teal-saree-sit.mp4", "dur": 2.6, "zoom": [1.0, 1.05], "at": [0.4, 0.3]}
+  ]
+}
