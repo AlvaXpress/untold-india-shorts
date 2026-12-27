@@ -32,12 +32,13 @@
 5. **alvax.in backup timers** (`alvax-timers.yml`, desmon approved 14 Dec 2026): GitHub stopped firing scheduled runs in AlvaXpress/alvaxpress-autopost on 13 Dec, so this repo starts its jobs (challenge reel, shop guide, ig-reply, inventory, growth stats, keep-alive) at their usual times with secret AUTOPOST_TOKEN (fine-grained, autopost only, Actions read/write). Those jobs skip if already posted.
 
 6. **Daily amazing-facts reel to desmon_alva (owner approved 26 Dec 2026):**
-   - `facts-daily.yml` (8:23 am Dubai + backups) takes the first folder in `content/facts/queue/`, makes release `facts-YYYYMMDD-<id>`, posts it (`tools/ig_crosspost.py`, KIND=facts) and moves the folder to `content/facts/done/`.
+   - `facts-daily.yml` (every 15 minutes 8:04-11:49 am Dubai, then hourly until 8:23 pm; one reel a day) takes the first folder in `content/facts/queue/`, makes release `facts-YYYYMMDD-<id>`, posts it (`tools/ig_crosspost.py`, KIND=facts) and moves the folder to `content/facts/done/`.
    - Steps in `tools/facts_reel/`: `assets.py` (pictures, depth maps, voice with word times), `geo.py` (map zoom and real Sentinel-2 pictures), `render.py` (edit), `sound.py` (own music and effects).
    - Stories are written by hand (Claude) and every fact is checked against a source named in the caption. The queue does not refill itself; an empty queue fails the job. Real people are shown only from behind.
    - `cap` (Hinglish) must have exactly as many words as `vo` (Hindi); word numbers in `title`/`shots`/`bars` count from 0.
    - Manual run with post = preview makes a test video in release `facts-assets-<id>` without posting; its pictures are re-used on the day.
    - **Must never cost money:** at most 16 pictures a run (~210 of the 10,000 free Cloudflare neurons each), 7-12 per story, one story a day.
+   - Mix (desmon 27 Dec 2026): true stories that vary day by day between real incidents, thrillers, amazing rescues and surprises. Every story needs a `cover` dict (proper thumbnail). Posted directly, no previews.
    - Real incidents (desmon asked 26 Dec 2026, same format): only events confirmed by several news sources, nothing invented, no real person shown, `ai_label` in the story puts "AI VISUALS, NOT REAL FOOTAGE" on the pictures. `content/facts/next.txt` names a story that must go first.
    - `local-pictures.yml` makes a story's pictures with the same FLUX model on GitHub's own CPU (no Cloudflare use), 20-50 minutes; the daily job then re-uses them.
 

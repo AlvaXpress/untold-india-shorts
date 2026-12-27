@@ -1,0 +1,205 @@
+{
+ "id": "002a-fake-raid",
+ "title": "26 log CBI officer bankar aaye, aur sab NAKLI tha!",
+ "voice": "hi-IN-MadhurNeural",
+ "rate": "+12%",
+ "handle": "@desmon_alva",
+ "disclaimer": "Sources: Wikipedia (1987 Opera House heist), Now I Know. True story. The visuals are AI, not real footage. Satellite pictures are real (Copernicus Sentinel-2).",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "छब्बीस लोग सीबीआई अफ़सर बनकर दुकान में घुसे। पर यह रेड ही नक़ली थी!",
+   "cap": "Chhabbees log CBI afsar bankar dukaan mein ghuse Par yeh raid hi nakli thi",
+   "prompt": "a group of Indian men in 1980s formal shirts and safari suits seen from behind walking through the glass doors of a bright luxury gold jewellery shop in Bombay, carrying briefcases, tense cinematic thriller light",
+   "cam": "push",
+   "title": {
+    "kicker": "TRUE STORY, 1987",
+    "flap": [
+     "CBI RAID?",
+     [
+      "FAKE!",
+      "red",
+      12
+     ]
+    ]
+   }
+  },
+  {
+   "id": "map",
+   "vo": "यह हुआ बम्बई के मशहूर इलाक़े, ओपेरा हाउस में।",
+   "cap": "Yeh hua Bombay ke mashhoor ilaake Opera House mein",
+   "hold": 1.2
+  },
+  {
+   "id": "ad",
+   "vo": "एक आदमी ने अख़बार में इंटेलिजेंस अफ़सर की नौकरी का इश्तिहार दिया।",
+   "cap": "Ek aadmi ne akhbaar mein intelligence afsar ki naukri ka ishtihaar diya",
+   "prompt": "close-up of a hand with a red pen circling a small box on a folded old newspaper page with blurred unreadable print, a cup of Indian tea beside it, 1980s desk, warm lamp light, noir mood",
+   "cam": "push",
+   "title": {
+    "kicker": "17 MARCH 1987",
+    "text": "A FAKE JOB AD",
+    "at": 8
+   }
+  },
+  {
+   "id": "hire",
+   "vo": "छब्बीस लोग चुने गए। उन्हें बताया गया, कि यह बस एक मॉक रेड है।",
+   "cap": "Chhabbees log chune gaye Unhe bataya gaya ki yeh bas ek mock raid hai",
+   "prompt": "a man in a dark suit seen from behind standing in front of rows of seated young Indian men in 1980s shirts inside a grand old hotel meeting room, faces in shadow, thriller lighting",
+   "cam": "right",
+   "title": {
+    "kicker": "THEY DID NOT KNOW",
+    "flap": [
+     "26"
+    ],
+    "suffix": "RECRUITS",
+    "at": 1
+   }
+  },
+  {
+   "id": "raid",
+   "vo": "उन्नीस मार्च, दोपहर सवा दो बजे। कैमरे बंद, और फ़ोन करना मना!",
+   "cap": "Unnees March dopahar sava do baje Camere band aur phone karna mana",
+   "prompt": "interior of a 1980s Indian jewellery shop with gold necklaces glowing in glass counters, a hand placing an old black rotary telephone receiver down, metal shutter half closed, dramatic shadows",
+   "cam": "shake",
+   "fx": [
+    "flash"
+   ],
+   "title": {
+    "kicker": "19 MARCH 1987",
+    "flap": [
+     "2:15 PM"
+    ],
+    "at": 2
+   }
+  },
+  {
+   "id": "bags",
+   "vo": "गहने जाँच के नाम पर, थैलियों में सील होकर ब्रीफ़केस में भर गए।",
+   "cap": "Gehne jaanch ke naam par thailiyon mein seal hokar briefcase mein bhar gaye",
+   "prompt": "an open leather briefcase on a glass counter filled with clear sealed plastic bags of gold necklaces and bangles, gloved hands closing the lid, warm golden reflections, thriller mood",
+   "cam": "push",
+   "fx": [
+    "target"
+   ],
+   "box": [
+    200,
+    700,
+    880,
+    1260
+   ],
+   "title": {
+    "kicker": "TAKEN AS EVIDENCE",
+    "text": "GOLD AND CASH",
+    "at": 6
+   }
+  },
+  {
+   "id": "gone",
+   "vo": "फिर वह बोला, दूसरी रेड देखनी है। वह निकला, और कभी वापस नहीं आया!",
+   "cap": "Phir woh bola doosri raid dekhni hai Woh nikla aur kabhi wapas nahi aaya",
+   "prompt": "a man in a dark suit with two briefcases seen from behind getting into a black and yellow vintage Bombay taxi on a busy 1980s street, late afternoon haze, cinematic",
+   "cam": "left",
+   "title": {
+    "kicker": "THE BOSS",
+    "flap": [
+     "VANISHED"
+    ],
+    "at": 9
+   }
+  },
+  {
+   "id": "truth",
+   "vo": "पुलिस आई, तब पता चला। वे छब्बीस लोग तो ख़ुद ठगे गए थे!",
+   "cap": "Police aayi tab pata chala Ve chhabbees log to khud thage gaye the",
+   "prompt": "confused young Indian men in 1980s shirts seen from behind standing outside a closed jewellery shop shutter at dusk, a vintage police jeep with a blue light parked on the wet street",
+   "cam": "up",
+   "title": {
+    "kicker": "NO CBI RAID EXISTED",
+    "flap": [
+     "TRICKED"
+    ],
+    "at": 9
+   }
+  },
+  {
+   "id": "end",
+   "vo": "उसकी असली पहचान आज तक नहीं मिली। ऐसी ही सच्ची कहानियों के लिए, फ़ॉलो कीजिए।",
+   "cap": "Uski asli pehchaan aaj tak nahi mili Aisi hi sachchi kahaniyon ke liye follow kijiye",
+   "prompt": "an empty 1980s Bombay street at night with a single vintage black and yellow taxi driving away into fog, wet road reflections, street lamps, big dark sky in the upper half",
+   "cam": "pull",
+   "end": 1,
+   "title": {
+    "kicker": "MUMBAI, 1987",
+    "flap": [
+     "NEVER CAUGHT"
+    ],
+    "center": 1,
+    "sub": "WHO WAS HE?"
+   }
+  }
+ ],
+ "map": {
+  "steps": [
+   [
+    "india",
+    "INDIA",
+    "COUNTRY",
+    0
+   ],
+   [
+    "state",
+    "MAHARASHTRA",
+    "STATE",
+    2
+   ],
+   [
+    "district",
+    "MUMBAI",
+    "DISTRICT",
+    4
+   ],
+   [
+    "place",
+    "OPERA HOUSE",
+    "SOUTH MUMBAI",
+    6
+   ]
+  ],
+  "state": "Maharashtra",
+  "district": "Mumbai",
+  "pin": [
+   72.816,
+   18.9555
+  ],
+  "place_width": 6000,
+  "scenes": {
+   "place": [
+    "2020-12",
+    "2021-01"
+   ]
+  },
+  "district_months": [
+   "2020-12",
+   "2021-01"
+  ]
+ },
+ "caption": "26 log CBI officer bankar aaye, aur sab NAKLI tha!\n\n19 March 1987, Bombay: 'CBI officers' ki team ne ek mashhoor jewellery showroom par raid ki. Par team ko khud nahi pata tha ki raid nakli hai! 😮\n\nUnka boss gehne aur cash lekar gaayab ho gaya. Case aaj tak unsolved hai.\n\nAisi hi sachchi kahaniyon ke liye follow kijiye @desmon_alva\n\n📚 Sources: Wikipedia (1987 Opera House heist), Now I Know\n🛰️ Satellite pictures real hain: contains modified Copernicus Sentinel data 2020-2021. Baaki visuals AI se bane hain.\n🗺️ Map: DataMeet India (CC BY), Natural Earth, USGS, NOAA\n\n#Mumbai #Heist #Mystery #Thriller #Unsolved #TrueStory #RealIncident #India #Hinglish #Reels",
+ "cover": {
+  "photo": "hook",
+  "kicker": "TRUE CRIME, 1987",
+  "lines": [
+   [
+    "FAKE CBI",
+    "w"
+   ],
+   [
+    "RAID",
+    "red"
+   ]
+  ],
+  "sub": "26 LOG THAGE GAYE"
+ },
+ "ai_label": "AI VISUALS, NOT REAL FOOTAGE"
+}

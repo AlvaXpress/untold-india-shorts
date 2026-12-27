@@ -1,0 +1,208 @@
+{
+ "id": "002c-vaitarna",
+ "title": "Ek poora JAHAAZ gaayab ho gaya! 700 se zyada log...",
+ "voice": "hi-IN-MadhurNeural",
+ "rate": "+12%",
+ "handle": "@desmon_alva",
+ "disclaimer": "Sources: Wikipedia (SS Vaitarna), Live History India. True story. The visuals are AI, not real footage. Satellite pictures are real (Copernicus Sentinel-2).",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "सात सौ से ज़्यादा लोगों को लेकर, एक पूरा जहाज़ समुद्र में ग़ायब हो गया!",
+   "cap": "Saat sau se zyada logon ko lekar ek poora jahaaz samudra mein gaayab ho gaya",
+   "prompt": "an 1880s steamship with one tall funnel and two masts, glowing electric lights in its cabin windows, sailing into a gigantic dark storm on the Arabian Sea at night, huge waves, lightning",
+   "cam": "push",
+   "fx": [
+    "rain"
+   ],
+   "title": {
+    "kicker": "ARABIAN SEA, 1888",
+    "flap": [
+     "700+ LOST",
+     [
+      "VANISHED",
+      "red",
+      8
+     ]
+    ]
+   }
+  },
+  {
+   "id": "map",
+   "vo": "यह हुआ गुजरात के जूनागढ़ तट पर, मांगरोल के पास।",
+   "cap": "Yeh hua Gujarat ke Junagadh tat par Mangrol ke paas",
+   "hold": 1.2
+  },
+  {
+   "id": "vijli",
+   "vo": "जहाज़ का नाम था वैतरणा। बिजली के बल्बों की वजह से, लोग उसे विजली कहते थे।",
+   "cap": "Jahaaz ka naam tha Vaitarna Bijli ke bulbon ki wajah se log use Vijli kehte the",
+   "prompt": "a Victorian era passenger steamship at a harbour at dusk with rows of warm glowing electric bulbs along its deck, people in 1880s Indian clothes seen from behind on the dock admiring it, reflections in the water",
+   "cam": "right",
+   "fx": [
+    "embers"
+   ],
+   "title": {
+    "kicker": "SS VAITARNA",
+    "flap": [
+     "VIJLI"
+    ],
+    "at": 12
+   }
+  },
+  {
+   "id": "aboard",
+   "vo": "आठ नवंबर अठारह सौ अट्ठासी। सवार थीं तेरह बारातें, और परीक्षा देने जा रहे छात्र।",
+   "cap": "Aath November atharah sau atthasi Sawaar thin terah baaraatein aur pareeksha dene jaa rahe chhaatra",
+   "prompt": "the crowded wooden deck of an 1880s steamship, Indian wedding party in colourful turbans and saris seen from behind, young students with books and bundles seen from behind, sea and evening sky",
+   "cam": "left",
+   "title": {
+    "kicker": "ON BOARD",
+    "flap": [
+     "13"
+    ],
+    "suffix": "WEDDING PARTIES",
+    "at": 7
+   }
+  },
+  {
+   "id": "storm",
+   "vo": "मौसम बिगड़ा, तो जहाज़ पोरबंदर नहीं रुका, सीधे बम्बई की ओर बढ़ा।",
+   "cap": "Mausam bigda to jahaaz Porbandar nahi ruka seedhe Bombay ki or badha",
+   "prompt": "view from the shore of an old stone lighthouse on a stormy rocky coast at dusk, a distant 1880s steamship with lights passing by far out at sea under black clouds, heavy rain",
+   "cam": "left",
+   "fx": [
+    "rain"
+   ],
+   "title": {
+    "kicker": "IT DID NOT STOP AT",
+    "text": "PORBANDAR",
+    "at": 4
+   }
+  },
+  {
+   "id": "last",
+   "vo": "उस शाम वह मांगरोल के पास दिखा। फिर किसी ने उसे कभी नहीं देखा!",
+   "cap": "Us shaam woh Mangrol ke paas dikha Phir kisi ne use kabhi nahi dekha",
+   "prompt": "enormous black storm waves at night with one tiny faint light far away in the darkness, lightning behind, rain, terrifying and lonely, no ship visible clearly",
+   "cam": "push",
+   "fx": [
+    "rain"
+   ],
+   "title": {
+    "kicker": "LAST SEEN NEAR MANGROL",
+    "flap": [
+     "GONE"
+    ],
+    "at": 6
+   }
+  },
+  {
+   "id": "search",
+   "vo": "खोज हुई, पर न कोई शव मिला, न जहाज़ का एक भी टुकड़ा।",
+   "cap": "Khoj hui par na koi shav mila na jahaaz ka ek bhi tukda",
+   "prompt": "a small 1880s wooden search boat with two men holding lanterns seen from behind on a calm empty foggy sea at dawn, endless flat water, eerie silence",
+   "cam": "pull",
+   "fx": [
+    "motes"
+   ],
+   "title": {
+    "kicker": "WRECK FOUND",
+    "flap": [
+     "NOTHING"
+    ],
+    "at": 3
+   }
+  },
+  {
+   "id": "why",
+   "vo": "जाँच में पता चला, जहाज़ पर लाइफ़बोट और लाइफ़ जैकेट काफ़ी नहीं थे।",
+   "cap": "Jaanch mein pata chala jahaaz par lifeboat aur life jacket kaafi nahi the",
+   "prompt": "a single old wooden lifeboat hanging on ropes on the wet deck of an 1880s steamship, one old cork life jacket beside it, cold moonlight, storm clouds",
+   "cam": "up",
+   "title": {
+    "kicker": "THE INQUIRY SAID",
+    "text": "TOO FEW LIFEBOATS",
+    "at": 5
+   }
+  },
+  {
+   "id": "end",
+   "vo": "ऐसी ही सच्ची कहानियों के लिए, फ़ॉलो कीजिए।",
+   "cap": "Aisi hi sachchi kahaniyon ke liye follow kijiye",
+   "prompt": "a lone person seen from behind holding a lantern standing on a rocky Gujarat beach at blue hour looking at an endless calm sea, one star, big sky in the upper half",
+   "cam": "pull",
+   "end": 1,
+   "title": {
+    "kicker": "SS VAITARNA, 1888",
+    "flap": [
+     "NEVER FOUND"
+    ],
+    "center": 1,
+    "sub": "TITANIC OF GUJARAT"
+   }
+  }
+ ],
+ "map": {
+  "steps": [
+   [
+    "india",
+    "INDIA",
+    "COUNTRY",
+    0
+   ],
+   [
+    "state",
+    "GUJARAT",
+    "STATE",
+    2
+   ],
+   [
+    "district",
+    "JUNAGADH",
+    "DISTRICT",
+    4
+   ],
+   [
+    "place",
+    "OFF MANGROL",
+    "ARABIAN SEA",
+    7
+   ]
+  ],
+  "state": "Gujarat",
+  "district": "Junagadh",
+  "pin": [
+   70.09,
+   21.1
+  ],
+  "place_width": 24000,
+  "scenes": {
+   "place": [
+    "2020-12",
+    "2021-01"
+   ]
+  },
+  "district_months": [
+   "2020-12",
+   "2021-01"
+  ]
+ },
+ "caption": "Ek poora JAHAAZ gaayab ho gaya! 700 se zyada log...\n\n8 November 1888: SS Vaitarna, yaani 'Vijli', Gujarat se Bombay ke liye nikla aur toofan mein gaayab ho gaya. 🌊\n\n700 se zyada log sawaar the, jinme 13 baaraatein thin. Na jahaaz mila, na malba. Ginti alag alag sources mein alag hai.\n\nAisi hi sachchi kahaniyon ke liye follow kijiye @desmon_alva\n\n📚 Sources: Wikipedia (SS Vaitarna), Live History India\n🛰️ Satellite pictures real hain: contains modified Copernicus Sentinel data 2020-2021. Baaki visuals AI se bane hain.\n🗺️ Map: DataMeet India (CC BY), Natural Earth, USGS, NOAA\n\n#Vijli #SSVaitarna #Gujarat #Mystery #History #TrueStory #RealIncident #India #Hinglish #Reels",
+ "cover": {
+  "photo": "hook",
+  "kicker": "REAL MYSTERY, 1888",
+  "lines": [
+   [
+    "VANISHED",
+    "w"
+   ],
+   [
+    "SHIP",
+    "red"
+   ]
+  ],
+  "sub": "700+ LOG KAHAN GAYE?"
+ },
+ "ai_label": "AI VISUALS, NOT REAL FOOTAGE"
+}

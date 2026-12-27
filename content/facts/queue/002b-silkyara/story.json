@@ -1,0 +1,191 @@
+{
+ "id": "002b-silkyara",
+ "title": "17 din surang mein band 41 log! Kaise bache?",
+ "voice": "hi-IN-MadhurNeural",
+ "rate": "+12%",
+ "handle": "@desmon_alva",
+ "disclaimer": "Sources: PBS NewsHour (AP), Al Jazeera (Nov 2023). True story. The visuals are AI, not real footage. Satellite pictures are real (Copernicus Sentinel-2).",
+ "scenes": [
+  {
+   "id": "hook",
+   "vo": "इकतालीस मज़दूर, सत्रह दिन, और एक ढह चुकी सुरंग। क्या वे बचे?",
+   "cap": "Iktaalees mazdoor satrah din aur ek dheh chuki surang Kya ve bache",
+   "prompt": "inside a huge dark mountain road tunnel completely blocked by a wall of fallen rocks and concrete rubble, dust in the air, one bright work lamp, small workers in helmets seen from behind facing the rubble, dramatic",
+   "cam": "push",
+   "fx": [
+    "motes"
+   ],
+   "title": {
+    "kicker": "UTTARAKHAND, 2023",
+    "flap": [
+     "41 TRAPPED",
+     [
+      "17 DAYS",
+      "red",
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "map",
+   "vo": "यह हुआ उत्तराखंड के उत्तरकाशी ज़िले की, सिलक्यारा सुरंग में।",
+   "cap": "Yeh hua Uttarakhand ke Uttarkashi zile ki Silkyara surang mein",
+   "hold": 1.2
+  },
+  {
+   "id": "fall",
+   "vo": "बारह नवंबर की सुबह, बन रही सुरंग का एक हिस्सा ढह गया।",
+   "cap": "Baarah November ki subah ban rahi surang ka ek hissa dheh gaya",
+   "prompt": "rocks and dust collapsing from the ceiling of an under-construction mountain highway tunnel with steel ribs, yellow work lights, no people, motion and danger, cinematic",
+   "cam": "shake",
+   "fx": [
+    "flash"
+   ],
+   "title": {
+    "kicker": "12 NOVEMBER 2023",
+    "text": "THE TUNNEL FELL",
+    "at": 5
+   }
+  },
+  {
+   "id": "pipe",
+   "vo": "बाहर निकलने का रास्ता बंद था। पतले पाइप से हवा और खाना पहुँचाया गया।",
+   "cap": "Baahar nikalne ka raasta band tha Patle pipe se hawa aur khaana pahunchaya gaya",
+   "prompt": "close view of a narrow steel pipe coming out of a wall of rubble inside a dark tunnel, warm light shining from the pipe, a worker's gloved hand receiving a small packet of food, hopeful mood",
+   "cam": "right",
+   "title": {
+    "kicker": "THEIR LIFELINE",
+    "flap": [
+     "ONE PIPE"
+    ],
+    "at": 5
+   }
+  },
+  {
+   "id": "machine",
+   "vo": "सामने क़रीब साठ मीटर मलबा था। मशीन सैंतालीस मीटर पर जाकर टूट गई!",
+   "cap": "Saamne kareeb saath metre malba tha Machine saintaalees metre par jaakar toot gayi",
+   "prompt": "a giant orange auger drilling machine with a huge steel spiral screw stopped inside a tunnel, broken twisted metal blade, sparks and dust, engineers in helmets seen from behind",
+   "cam": "push",
+   "fx": [
+    "embers"
+   ],
+   "title": {
+    "kicker": "MACHINE BROKE AT",
+    "flap": [
+     "47/60"
+    ],
+    "suffix": "M",
+    "at": 7
+   }
+  },
+  {
+   "id": "rat",
+   "vo": "तब आए रैट होल माइनर्स। उन्होंने बाक़ी मलबा, हाथों से खोद डाला!",
+   "cap": "Tab aaye rat hole miners Unhone baaki malba haathon se khod daala",
+   "prompt": "a miner with a headlamp and helmet seen from behind crawling inside a narrow round steel pipe digging rocks at the end with a small hand tool, dust, tight claustrophobic thriller light",
+   "cam": "push",
+   "fx": [
+    "motes"
+   ],
+   "title": {
+    "kicker": "RAT-HOLE MINERS",
+    "flap": [
+     "BY HAND"
+    ],
+    "at": 8
+   }
+  },
+  {
+   "id": "out",
+   "vo": "अट्ठाईस नवंबर को, पहिए वाले स्ट्रेचर पर, एक एक करके सब बाहर आए!",
+   "cap": "Atthaees November ko pahiye wale stretcher par ek ek karke sab baahar aaye",
+   "prompt": "a rescued worker with a blanket seen from behind on a low wheeled stretcher coming out of a round steel pipe, rescuers in orange suits and helmets seen from behind around the pipe, bright lights, emotional moment",
+   "cam": "pull",
+   "title": {
+    "kicker": "28 NOVEMBER 2023",
+    "flap": [
+     "41/41"
+    ],
+    "suffix": "OUT",
+    "at": 9
+   }
+  },
+  {
+   "id": "end",
+   "vo": "ऐसी ही सच्ची कहानियों के लिए, फ़ॉलो कीजिए।",
+   "cap": "Aisi hi sachchi kahaniyon ke liye follow kijiye",
+   "prompt": "Himalayan mountains at sunrise with the lit entrance of a road tunnel below, a small crowd seen from behind with marigold garlands, golden light, large sky in the upper half",
+   "cam": "pull",
+   "end": 1,
+   "title": {
+    "kicker": "SILKYARA TUNNEL",
+    "flap": [
+     "41 RESCUED"
+    ],
+    "center": 1,
+    "sub": "TRUE STORY"
+   }
+  }
+ ],
+ "map": {
+  "steps": [
+   [
+    "india",
+    "INDIA",
+    "COUNTRY",
+    0
+   ],
+   [
+    "state",
+    "UTTARAKHAND",
+    "STATE",
+    2
+   ],
+   [
+    "district",
+    "UTTARKASHI",
+    "DISTRICT",
+    4
+   ],
+   [
+    "place",
+    "SILKYARA",
+    "TUNNEL",
+    7
+   ]
+  ],
+  "state": "Uttarakhand",
+  "district": "Uttarkashi",
+  "pin": [
+   78.27,
+   30.755
+  ],
+  "place_width": 7000,
+  "scenes": {
+   "place": [
+    "2020-10",
+    "2020-11"
+   ]
+  },
+  "district_relief": true
+ },
+ "caption": "17 din surang mein band 41 log! Kaise bache?\n\n12 November 2023: Uttarkashi ki Silkyara surang ka hissa dheh gaya aur 41 mazdoor andar phans gaye. ⛰️\n\nBadi machine toot gayi, tab rat-hole miners ne aakhri hissa haathon se khoda. 17 din baad, sabhi 41 bahar aaye. 🙏\n\nAisi hi sachchi kahaniyon ke liye follow kijiye @desmon_alva\n\n📚 Sources: PBS NewsHour (AP), Al Jazeera (Nov 2023)\n🛰️ Satellite pictures real hain: contains modified Copernicus Sentinel data 2020. Baaki visuals AI se bane hain.\n🗺️ Map: DataMeet India (CC BY), Natural Earth, USGS, NOAA\n\n#Silkyara #Uttarkashi #Rescue #TunnelRescue #Heroes #TrueStory #RealIncident #India #Hinglish #Reels",
+ "cover": {
+  "photo": "hook",
+  "kicker": "REAL RESCUE, 2023",
+  "lines": [
+   [
+    "17 DAYS",
+    "w"
+   ],
+   [
+    "TRAPPED",
+    "red"
+   ]
+  ],
+  "sub": "41 LOG KAISE BACHE?"
+ },
+ "ai_label": "AI VISUALS, NOT REAL FOOTAGE"
+}

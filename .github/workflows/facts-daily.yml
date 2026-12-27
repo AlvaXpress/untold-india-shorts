@@ -6,10 +6,10 @@ name: Amazing facts daily reel (make + post)
 # Every timer does whatever is still due, so a late or skipped GitHub timer is caught by the next one.
 on:
   schedule:
-    - cron: "23 4 * * *"    # 8:23 AM Dubai
-    - cron: "13 6 * * *"    # backups
-    - cron: "43 8 * * *"
-    - cron: "33 12 * * *"
+    # Many tries, because GitHub drops or delays timers (none fired on the morning of 27 Dec 2026). The first one after
+    # 8 AM Dubai makes and posts the reel; every later one sees it and stops within seconds.
+    - cron: "4,19,34,49 4-7 * * *"   # 8:04 AM to 11:49 AM Dubai
+    - cron: "23 8-16 * * *"          # hourly backups until 8:23 PM Dubai
   workflow_dispatch:
     inputs:
       story: {description: "Story folder in content/facts/queue (empty = next)", default: ""}
