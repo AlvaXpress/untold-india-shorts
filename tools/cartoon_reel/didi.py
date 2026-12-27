@@ -109,8 +109,10 @@ class Didi(Uncle):
                 yy = y + .05 * q ** 2
                 tube("hlock", np.stack([x, yy, z], 1), .0235 * (1 - .62 * q ** 3), m, h, 12, up=(0, 1, 0))
         ball("bun", (.105, .085, .100), (0, .225, .055), m, h)
-        for i in range(5):
-            torus("bunr", .055 + .008 * i, .017, (0, .285 - .022 * i, .055), m, h)
+        ros = mat("rose", "#D3122E", .5, sheen=.4)
+        for i in range(7):                                                 # red flower tucked beside the bun
+            t = i * 2 * math.pi / 6
+            ball("petal", (.024, .016, .024), (.085 + (.024 * math.cos(t) if i < 6 else 0), .262 if i < 6 else .272, .115 + (.024 * math.sin(t) if i < 6 else 0)), ros, h)
         jas, a = mat("jasmine", "#FFFDF3", .6, sss=.2), np.linspace(0, 2 * math.pi, 26, endpoint=False)
         for i, t in enumerate(a):                                          # jasmine garland round the bun
             ball("gajra", (.019, .017, .019), (.112 * math.cos(t), .200 + .008 * (i % 2), .055 + .108 * math.sin(t)), jas, h)

@@ -1,0 +1,59 @@
+name: alvax.in cartoon render (sample only, never posts)
+# parts.txt: "<story> <samples> <machines at once> <parts, comma separated, of 32>". Frames wait in release alvaxcartoon-<story>-frames; when all 32 are there the reel is joined.
+on:
+  push:
+    branches: [alvax-cartoon]
+    paths: ["content/alvaxcartoon/parts.txt"]
+permissions: {contents: write}
+env: {GH_TOKEN: "${{ github.token }}"}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {id: "${{ steps.p.outputs.id }}", samples: "${{ steps.p.outputs.samples }}", par: "${{ steps.p.outputs.par }}", parts: "${{ steps.p.outputs.parts }}"}
+    steps:
+      - uses: actions/checkout@v5
+      - id: p
+        run: |
+          read ID S P L < content/alvaxcartoon/parts.txt
+          echo "id=$ID" >> $GITHUB_OUTPUT; echo "samples=$S" >> $GITHUB_OUTPUT; echo "par=$P" >> $GITHUB_OUTPUT; echo "parts=[$L]" >> $GITHUB_OUTPUT
+          gh release view "alvaxcartoon-$ID-frames" >/dev/null 2>&1 || gh release create "alvaxcartoon-$ID-frames" --prerelease --title "Frames: $ID" --notes "Temporary"
+  frames:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.par) }}
+      matrix: {part: "${{ fromJSON(needs.plan.outputs.parts) }}"}
+    env: {ID: "${{ needs.plan.outputs.id }}", S: "${{ needs.plan.outputs.samples }}", PART: "${{ matrix.part }}"}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: |
+          set -o pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6
+          pip install -q bpy==5.3.1 numpy
+          python tools/cartoon_reel/render.py "content/alvaxcartoon/$ID" frames --samples "$S" --part "$PART/32" --scale 80 | grep -E "FRAME|Error"
+          [ "$PART" = 0 ] && python tools/cartoon_reel/render.py "content/alvaxcartoon/$ID" frames --samples 64 --cover | grep FRAME || true
+          tar cf "part-$PART.tar" -C frames .
+          gh release upload "alvaxcartoon-$ID-frames" "part-$PART.tar" --clobber
+  join:
+    needs: [plan, frames]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: {ID: "${{ needs.plan.outputs.id }}"}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: |
+          N=$(gh release view "alvaxcartoon-$ID-frames" --json assets -q '.assets|length')
+          echo "$N of 32 parts ready"; [ "$N" = 32 ] || exit 0
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6
+          pip install -q bpy==5.3.1 numpy pillow opencv-python-headless
+          mkdir -p dl frames; gh release download "alvaxcartoon-$ID-frames" -D dl
+          for f in dl/*.tar; do tar xf "$f" -C frames; done
+          python tools/cartoon_reel/post.py "content/alvaxcartoon/$ID" frames out
+          gh release view "alvaxcartoon-$ID" >/dev/null 2>&1 || gh release create "alvaxcartoon-$ID" --prerelease --title "alvax.in cartoon sample: $ID" --notes "Sample, not posted"
+          gh release upload "alvaxcartoon-$ID" out/reel.mp4 out/cover.jpg --clobber
