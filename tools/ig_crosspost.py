@@ -29,8 +29,9 @@ API_VERSION = "v23.0"
 SKIP_TAGS = ("alvax-reel-latest", "voice-samples", "video-test", "ai-image-test")
 # KIND=short: Untold India Shorts (tags short-*). KIND=jesus: daily Bible story reels (tags jesus-YYYYMMDD-*).
 KIND = os.environ.get("KIND", "short")
+# KIND=cartoon: 3D cartoon reels (tags cartoon-<id>), posted only when the owner says so.
 # KIND=facts: daily amazing-facts reels (tags facts-YYYYMMDD-*).
-TAG_RE = re.compile(rf"^{KIND}-\d{{8}}-" if KIND in ("jesus", "facts") else r"^short-")
+TAG_RE = re.compile(rf"^{KIND}-\d{{8}}-" if KIND in ("jesus", "facts") else r"^cartoon-" if KIND == "cartoon" else r"^short-")
 
 
 def http(method, url, data=None, headers=None, raw=None):
@@ -114,7 +115,7 @@ def use_page_token(ig):
 
 
 def make_caption(txt):
-    if KIND in ("jesus", "facts"):
+    if KIND in ("jesus", "facts", "cartoon"):
         return txt.strip()[:2200]
     lines = txt.strip().splitlines()
     lines = [l.replace("#Shorts", "#Reels") for l in lines]
@@ -232,6 +233,7 @@ def main():
         gh.add_marker(rel, f"{media_id}\n")
         posted += 1
         print(f"::notice::Posted {tag} to @{me.get('username')} as media {media_id}")
+        print("::notice::Link:", ig.get(media_id, fields="permalink").get("permalink"))
 
 
 if __name__ == "__main__":

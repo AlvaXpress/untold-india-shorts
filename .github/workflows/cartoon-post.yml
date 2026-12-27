@@ -1,0 +1,27 @@
+name: Post a cartoon reel to desmon_alva (only after the owner's OK)
+on:
+  push:
+    branches: [cartoon-reel]
+    paths: ["content/cartoon/post.txt"]   # holds the id of the reel the owner approved
+permissions: {contents: write}
+concurrency: {group: cartoon-post}
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          ID=$(head -1 content/cartoon/post.txt | tr -d '[:space:]')
+          cp "content/cartoon/$ID/caption.txt" caption.txt
+          gh release upload "cartoon-$ID" caption.txt --clobber
+      - env:
+          KIND: cartoon
+          MAX_POSTS: "1"
+          MAX_AGE_HOURS: "72"
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY: "no"
+        run: python3 tools/ig_crosspost.py
