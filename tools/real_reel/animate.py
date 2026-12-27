@@ -67,7 +67,7 @@ def local(engine, photo, prompt, out, frames):
     fit(photo, w, h, work / "first.png")
     t = time.time()
     subprocess.run([os.environ["SD_CLI"], "-M", "vid_gen", *model, "--t5xxl", t5, "-i", str(work / "first.png"), "-p", prompt, "-n", NEG,
-                    "--cfg-scale", "1.0", "--sampling-method", "euler", "--flow-shift", shift, "-W", str(w), "-H", str(h),
+                    "--cfg-scale", "1.0", "--sampling-method", os.environ.get("SAMPLER") or "euler", "--flow-shift", shift, "-W", str(w), "-H", str(h),
                     "--video-frames", str(frames), "--fps", str(fps), "--seed", os.environ.get("SEED", "7"), "--mmap",
                     "--attn-type", "off,diffusion=flash", "--vae-tiling", "--vae-tile-size", "256x256",
                     "-t", str(os.cpu_count() or 4), "-o", str(work / "f_%03d.png")], check=True)

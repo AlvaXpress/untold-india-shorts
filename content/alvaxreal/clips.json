@@ -1,3 +1,5 @@
 [
-  {"id": "teal-saree", "photo": "front", "engine": "turbo5b", "frames": 25, "size": "480x832", "tae": "yes"}
+  {"id": "teal-saree", "photo": "front", "engine": "turbo5b", "frames": 49, "size": "480x832", "tae": "yes", "sampler": "euler", "tag": "calm-euler"},
+  {"id": "teal-saree", "photo": "front", "engine": "turbo5b", "frames": 49, "size": "480x832", "tae": "yes", "sampler": "lcm", "tag": "calm-lcm"},
+  {"id": "teal-saree", "photo": "side", "engine": "turbo5b", "frames": 49, "size": "480x832", "tae": "yes", "sampler": "euler", "tag": "calm-euler"}
 ]

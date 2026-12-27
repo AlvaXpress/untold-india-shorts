@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 355
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 3
       matrix: {c: "${{ fromJSON(needs.list.outputs.clips) }}"}
     name: ${{ matrix.c.engine }} ${{ matrix.c.photo }}
     steps:
@@ -44,6 +44,7 @@ jobs:
           P="content/alvaxreal/${{ matrix.c.id }}/${{ matrix.c.photo }}"; O="${{ matrix.c.id }}-${{ matrix.c.photo }}-${{ matrix.c.engine }}.mp4"
           export SIZE="${{ matrix.c.size }}"; [ -n "$SIZE" ] && O="${O%.mp4}-$SIZE.mp4"
           export TAE="${{ matrix.c.tae }}"; [ "$TAE" = yes ] && O="${O%.mp4}-tae.mp4"
+          export SAMPLER="${{ matrix.c.sampler }}"; [ -n "${{ matrix.c.tag }}" ] && O="${O%.mp4}-${{ matrix.c.tag }}.mp4"
           L="${O%.mp4}.log"   # the log goes to the release every 4 minutes, to see how far a clip is
           (while sleep 240; do { date -u; free -m | sed -n 2,3p; tr '\r' '\n' < "$L" | grep -v '^$' | tail -60; } > "/tmp/$L"; gh release upload alvaxreal-clips "/tmp/$L" --clobber; done) >/dev/null 2>&1 &
           set -o pipefail
