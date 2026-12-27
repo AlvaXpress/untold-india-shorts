@@ -1,4 +1,5 @@
-"""Sharper x4 copies of the photos that shots marked "hd" use (fabric and embroidery close-ups, never a face).
+"""Sharper copies (x4 made, kept at x2) of the photos that shots marked "hd" use (fabric and embroidery close-ups, never a face).
+"hd": [photo numbers] in reel.json names photos without any face, sharpened as a whole.
 
   python tools/real_reel/upscale.py content/alvaxreal/<id>/reel.json <out folder>     (run before edit.py)
 Real-ESRGAN general v3 (BSD-3), on the machine's own CPU.
@@ -41,13 +42,14 @@ def main():
         urllib.request.urlretrieve(WEIGHTS, w)
     net = Net().eval()
     net.load_state_dict(torch.load(w, map_location="cpu", weights_only=True)["params"])
-    for n in sorted({s["photo"] for s in story["shots"] if s.get("hd")}):
+    for n in sorted({s["photo"] for s in story.get("shots", []) if s.get("hd")} | set(story.get("hd", []))):
         req = urllib.request.Request(story["photos"][n], headers={"User-Agent": "Mozilla/5.0", "Referer": "https://alvax.in/"})
         im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=60).read())).convert("RGB")
         x = torch.from_numpy(np.array(im)).permute(2, 0, 1)[None].float() / 255
         with torch.no_grad():
             y = net(x)[0].clamp(0, 1).permute(1, 2, 0).numpy()
-        Image.fromarray((y * 255).round().astype(np.uint8)).save(out / f"photo{n}_x4.png", compress_level=1)
+        im = Image.fromarray((y * 255).round().astype(np.uint8))
+        im.resize((im.width // 2, im.height // 2), Image.LANCZOS).save(out / f"photo{n}_x4.png", compress_level=1)
         print("sharper photo", n, y.shape, flush=True)
 
 

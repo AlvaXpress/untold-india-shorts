@@ -1,0 +1,202 @@
+"""Boutique reel: one fixed shop scene with the glowing ALVAX sign; a mannequin changes outfit on the beat behind a line of light.
+
+  python tools/real_reel/boutique.py content/alvaxreal/queue/<id>/shop.json <out folder>      (add stills=0.5,7 for pictures only)
+The outfits are the shop's own mannequin photos, cut out with the masks saved next to shop.json (mask<N>.png) and never redrawn: they only
+hang and swing a little. The shop itself is our own 3D scene (assets/boutique.jpg, made with shop_scene.py). Writes reel.mp4, cover.jpg, caption.txt.
+"""
+import functools
+import json
+import subprocess
+import sys
+from multiprocessing import Pool
+from pathlib import Path
+
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+import edit
+import gold
+from gold import FPS, H, SANS, W, ease, font, pop, pre, put
+
+FLOOR, TALL, BOX_W, BOX_H = 1590, 1060, 1080, 1180  # where the hem stands, height of an outfit, size of the outfit layer
+YELLOW = (255, 200, 60)
+S, SRC, OUT = {}, None, None
+
+
+@functools.lru_cache(None)
+def shop():
+    return np.array(Image.open(gold.A / "boutique.jpg").convert("RGB").resize((W, H), Image.LANCZOS))
+
+
+@functools.lru_cache(None)
+def outfit(k):
+    """The cut-out outfit on its own layer, premultiplied, hem on the lowest row but 60."""
+    v = S["looks"][k]
+    im = np.array(Image.open(OUT / f"photo{v['photo']}.png").convert("RGB"))
+    m = cv2.imread(str(SRC / f"mask{v['photo']}.png"), 0)
+    m = cv2.resize(m, (im.shape[1], im.shape[0]))
+    m = np.clip((m.astype(np.float32) - 40) * 255 / 190, 0, 255).astype(np.uint8)
+    m = cv2.erode(m, np.ones((3, 3), np.uint8))  # leaves the old background outside
+    ys, xs = np.where(m > 128)
+    q = TALL / (ys.max() - ys.min())
+    top = m[ys.min():ys.min() + (ys.max() - ys.min()) // 12]  # stands on the middle of the neck
+    cx = np.where(top > 128)[1].mean()
+    a = np.dstack([edit.sharpen(im), m]).astype(np.float32)
+    a[..., :3] *= a[..., 3:] / 255
+    small = cv2.resize(a, None, fx=q, fy=q, interpolation=cv2.INTER_AREA if q < 1 else cv2.INTER_CUBIC)
+    move = np.float32([[1, 0, BOX_W / 2 - cx * q], [0, 1, BOX_H - 60 - ys.max() * q]])
+    return np.clip(cv2.warpAffine(small, move, (BOX_W, BOX_H), flags=cv2.INTER_LINEAR), 0, 255).astype(np.uint8)
+
+
+@functools.lru_cache(None)
+def field():
+    y, x = np.mgrid[0:BOX_H, 0:BOX_W].astype(np.float32)
+    return x, y, np.clip((y - 330) / (BOX_H - 330), 0, 1) ** 1.6
+
+
+def hung(k, t):
+    """The outfit swings from the shoulders like cloth on a stand: nothing at the top, a few pixels at the hem."""
+    x, y, low = field()
+    turn = .012 * np.sin(t * 1.5)
+    dx = low * (13 * np.sin(t * 2.6) + 5 * np.sin(t * 4.1 - x / 90)) + (x - BOX_W / 2) * turn
+    return cv2.remap(outfit(k), x + dx.astype(np.float32), y + low * 3 * np.sin(t * 5.2 - x / 120).astype(np.float32), cv2.INTER_LINEAR)
+
+
+@functools.lru_cache(None)
+def order_of(kind):
+    """When each point of the layer changes, 0 to 1: a slanted line from the top, or a glowing patch that grows from the middle."""
+    x, y, _ = field()
+    if kind == "burn":
+        rng = np.random.default_rng(2)
+        rough = sum(cv2.resize(rng.random((n * 2, n * 2)).astype(np.float32), (BOX_W, BOX_H), interpolation=cv2.INTER_CUBIC) * a for n, a in ((5, .5), (12, .3), (30, .2)))
+        d = np.hypot((x - BOX_W / 2) / 560, (y - 560) / 640) + .38 * (rough - .5)
+    else:
+        d = y + (.62 if kind == "down" else -.62) * (x - BOX_W / 2)
+    return ((d - d.min()) / (d.max() - d.min())).astype(np.float32)
+
+
+def look_at(t):
+    return min(len(S["looks"]) - 1, int(t / S["each"] + 1e-6))
+
+
+def layer(t):
+    """Current outfit, and while it changes the old one behind the line of light. Returns the layer and the light."""
+    k = look_at(t)
+    u = (t - k * S["each"]) / .62
+    new = hung(k, t)
+    if k == 0 or u >= 1:
+        return new, None
+    old, p = hung(k - 1, t), order_of(("down", "burn", "up")[k % 3])
+    edge = -.06 + 1.12 * (u * u * (3 - 2 * u))
+    done = np.clip((edge - p) / .004 + .5, 0, 1)[..., None]
+    mix = (new * done + old * (1 - done)).astype(np.uint8)
+    near = np.abs(p - edge)
+    body = cv2.GaussianBlur(np.maximum(new[..., 3], old[..., 3]), (0, 0), 7).astype(np.float32) / 255
+    light = (np.exp(-(near / .006) ** 2) * 1.5 + np.exp(-(near / .035) ** 2) * .55) * body
+    return mix, light
+
+
+def scene(t):
+    f = shop().copy()
+    lay, light = layer(t)
+    x0, y0 = (W - BOX_W) // 2, FLOOR - (BOX_H - 60)
+    a = lay[..., 3]
+    # soft shadow on the wall, a dark spot under the hem and a faint mirror image on the polished floor
+    tiny = cv2.GaussianBlur(cv2.resize(a, (BOX_W // 6, BOX_H // 6), interpolation=cv2.INTER_AREA), (0, 0), 7)
+    wall = cv2.resize(tiny, (BOX_W, BOX_H))
+    part = f[y0:y0 + BOX_H, x0:x0 + BOX_W]
+    dark = np.roll(wall, (14, 34), (0, 1)).astype(np.float32) / 255 * .34
+    dark[BOX_H - 170:] *= np.linspace(1, 0, 170)[:, None]
+    part[:] = (part * (1 - dark[..., None])).astype(np.uint8)
+    foot = np.zeros((H // 4, W // 4), np.uint8)
+    xs = np.where(a[BOX_H - 160:BOX_H - 62].max(0) > 60)[0]
+    cv2.ellipse(foot, ((xs.min() + xs.max()) // 8, (FLOOR - 8) // 4), (int((xs.max() - xs.min()) / 8 * 1.04), 9), 0, 0, 360, 190, -1)
+    foot = cv2.resize(cv2.GaussianBlur(foot, (0, 0), 5), (W, H))[FLOOR - 120:FLOOR + 120].astype(np.float32) / 255 * .75
+    f[FLOOR - 120:FLOOR + 120] = (f[FLOOR - 120:FLOOR + 120] * (1 - foot[..., None])).astype(np.uint8)
+    deep = 300
+    mirror = cv2.GaussianBlur(lay[BOX_H - 60 - deep:BOX_H - 62][::-1], (0, 0), 6).astype(np.float32) * np.linspace(.30, 0, deep - 2)[:, None, None]
+    here = f[FLOOR - 4:FLOOR - 6 + deep]
+    here[:] = np.clip(here * (1 - mirror[..., 3:] / 255) + mirror[..., :3], 0, 255).astype(np.uint8)
+    keep = cv2.merge([255 - a] * 3)
+    part[:] = cv2.add(cv2.multiply(part, keep, scale=1 / 255), lay[..., :3])
+    if light is not None:
+        part[:] = np.clip(part + light[..., None] * np.float32([255, 226, 150]), 0, 255).astype(np.uint8)
+    return f
+
+
+@functools.lru_cache(None)
+def letter(ch, size, fill):
+    return gold.text(ch, SANS, size, fill, 0, 940, True)
+
+
+def word(f, k, u):
+    """The letters tumble in from all sides, some in yellow, and settle into the outfit's name."""
+    w, size = S["looks"][k]["word"], 128
+    fnt = font(SANS, size)
+    x, rng = (W - fnt.getlength(w)) / 2, np.random.default_rng(k + 11)
+    out = 1 - ease((u - S["each"] + .16) / .16)
+    for i, ch in enumerate(w):
+        adv = fnt.getlength(ch)
+        a, r, spin, big = rng.random() * 6.28, 520 + 420 * rng.random(), rng.uniform(-260, 260), rng.uniform(.8, 1.35)
+        e = ease((u - .10 - .045 * i) / .62)
+        go = 1 - e
+        gx, gy = x + adv / 2 + np.cos(a) * r * go, 1330 + np.sin(a) * r * .75 * go
+        fly = letter(ch, size, YELLOW if rng.random() < .4 else (255, 255, 255))
+        put(f, fly, gx, gy, 1 + (big - 1) * go, spin * go, min(1, go * 3) * out * ease((u - .04) / .12))
+        put(f, letter(ch, size, (255, 255, 255)), gx, gy, 1 + (big - 1) * go, spin * go, (1 - min(1, go * 3)) * out)
+        x += adv
+    put(f, gold.pill(S["looks"][k]["colour"].upper(), True, False, 36), W / 2, 1455, pop((u - .7) / .3), 0, ease((u - .7) / .12) * out)
+
+
+@functools.lru_cache(None)
+def label(words):
+    f = font(SANS, 46)
+    im = Image.new("RGBA", (int(f.getlength(words)) + 72, 92))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, im.width - 1, 91], 18, fill=(12, 8, 6, 235))
+    d.text((36, 46), words, font=f, fill="white", anchor="lm")
+    return pre(im)
+
+
+def draw(i):
+    cv2.setNumThreads(1)
+    t, last = i / FPS, S["each"] * len(S["looks"])
+    f = scene(min(t, last + 60))
+    k = look_at(t)
+    if t < last:
+        word(f, k, t - k * S["each"])
+        put(f, label(S["label"]), W / 2, 232, pop(t / .3 + .4))
+        put(f, gold.text(str(k + 1), SANS, 150, YELLOW, 0, 940, True), 150, 1330 - 560, .7 + .3 * pop((t - k * S["each"]) / .3))
+    else:
+        u = t - last
+        f = cv2.convertScaleAbs(f, alpha=1 - .45 * ease(u / .4))
+        logo = Image.open(gold.A / "alvax-logo-badge.png").convert("RGBA").resize((280, 280), Image.LANCZOS)
+        put(f, pre(logo), W / 2, 760, pop(u / .4))
+        put(f, gold.text("visit alvax.in", SANS, 104, (255, 255, 255), 0, 940, True), W / 2, 1010, 1, 0, ease((u - .15) / .3))
+        put(f, gold.text("follow @alvax.in", SANS, 66, YELLOW, 0, 940, True), W / 2, 1130, 1, 0, ease((u - .3) / .3))
+    return f.tobytes()
+
+
+def main():
+    global S, SRC, OUT
+    src, OUT = Path(sys.argv[1]), Path(sys.argv[2])
+    SRC, S = src.parent, json.loads(src.read_text(encoding="utf-8"))
+    story = json.loads((SRC / "reel.json").read_text(encoding="utf-8"))
+    OUT.mkdir(parents=True, exist_ok=True)
+    gold.LOOK.update(text=[255, 255, 255], accent=list(YELLOW), ink=[40, 22, 6])
+    gold.GOLD = YELLOW
+    S["each"] = 60 / S["bpm"] * S["beats"]
+    for n in sorted({v["photo"] for v in S["looks"]}):
+        edit.picture(story, {"photo": n, "crop": [0, 0, 1]}, OUT)
+    total = S["each"] * len(S["looks"]) + 3
+    if sys.argv[-1].startswith("stills="):
+        for t in map(float, sys.argv[-1][7:].split(",")):
+            Image.frombytes("RGB", (W, H), draw(round(t * FPS))).save(OUT / f"still_{t:05.1f}.jpg", quality=90)
+        return
+    gold.write(OUT, draw, total, gold.song(SRC / S["song"], total), S["cover"])
+    (OUT / "caption.txt").write_text(story["caption"], encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

@@ -22,8 +22,10 @@ import track
 W, H, FPS = 1080, 1920, 30
 A = Path(__file__).parent / "assets"
 SERIF, ITALIC, SANS = "PlayfairDisplay-wght.ttf", "PlayfairDisplay-Italic-wght.ttf", "Poppins-SemiBold.ttf"
-CREAM, GOLD = (255, 244, 226), (236, 200, 120)
 S, OUT, BEAT = {}, None, 0
+CREAM, GOLD = (255, 244, 226), (236, 200, 120)  # text and accent; "theme" in the story changes them
+LOOK = {"bg": [32, 2, 12], "glow": [120, 10, 38], "text": CREAM, "accent": GOLD, "ink": [58, 6, 20], "shape": "arch", "border": "zari"}
+OVER_PHOTO = ("hook", "wipe", "moves", "pair", "grid")  # scenes that fill the screen with photos, so words get a dark glow
 
 
 def ease(x):
@@ -73,8 +75,9 @@ def font(name, size, weight=700):
 
 
 @functools.lru_cache(None)
-def text(words, name, size, fill=CREAM, space=0, limit=940, shade=False):
-    """One line as a sprite; gold text gets a soft metal gradient. shade adds a dark glow for text over photos."""
+def text(words, name, size, fill=None, space=0, limit=940, shade=False):
+    """One line as a sprite; accent text gets a soft metal gradient. shade adds a dark glow for text over photos."""
+    fill = fill or CREAM
     f = font(name, size)
     while f.getlength(words) + space * len(words) > limit:
         size -= 2
@@ -90,7 +93,7 @@ def text(words, name, size, fill=CREAM, space=0, limit=940, shade=False):
         d.text((pad, m.height / 2), words, font=f, fill=255, anchor="lm")
     if fill == GOLD:
         y = np.clip((np.linspace(0, m.height, m.height) - m.height / 2) / size + .5, 0, 1)
-        ramp = np.stack([np.interp(y, (.1, .5, .62, .95), v) for v in ((255, 240, 214, 236), (238, 204, 164, 200), (190, 124, 84, 120))], 1)
+        ramp = np.stack([np.interp(y, (.1, .5, .62, .95), (c + (255 - c) * .62, c + 4, c * .88, c)) for c in GOLD], 1).clip(0, 255)
         im = Image.fromarray(np.repeat(ramp[:, None], m.width, 1).astype(np.uint8))
     else:
         im = Image.new("RGB", m.size, fill)
@@ -104,18 +107,28 @@ def text(words, name, size, fill=CREAM, space=0, limit=940, shade=False):
 
 @functools.lru_cache(None)
 def photo(n, sharp=False):
+    sharp = sharp or S.get("hd")  # "hd": true = no faces in any photo, so the sharper copies are used everywhere
     big = OUT / f"photo{n}_x4.png"
     return cv2.cvtColor(cv2.imread(str(big if sharp and big.exists() else OUT / f"photo{n}.png")), cv2.COLOR_BGR2RGB)
 
 
 @functools.lru_cache(None)
 def frame_mask(w, h, k=2):
-    """Pointed arch window; returns the photo mask and the gold edge."""
+    """Photo window in the theme's shape (pointed arch, round arch, soft card, plain card); returns the photo mask and the accent edge."""
     m = Image.new("L", (w * k, h * k))
     u = np.linspace(-1, 1, w * k)
-    top = min(.34 * w, .3 * h) * k * (.3 * np.abs(u) + .7 * np.abs(u) ** 3.2)
-    r = 26 * k
-    ImageDraw.Draw(m).polygon([*zip(np.arange(w * k), top)] + [(w * k, h * k - r), (w * k - r, h * k), (r, h * k), (0, h * k - r)], fill=255)
+    r, shape = 26 * k, LOOK["shape"]
+    if shape == "arch":
+        top = min(.34 * w, .3 * h) * k * (.3 * np.abs(u) + .7 * np.abs(u) ** 3.2)
+    elif shape == "round":
+        top = min(.5 * w, .34 * h) * k * (1 - np.sqrt(1 - np.abs(u) ** 2.2))
+    else:
+        c = {"soft": 60, "card": 8}[shape] * k
+        over = np.clip(np.abs(u) * w * k / 2 - (w * k / 2 - c), 0, c)
+        top, r = c - np.sqrt(c * c - over * over), c if shape == "soft" else 4
+    ImageDraw.Draw(m).polygon([*zip(np.arange(w * k), top)] + [
+        (w * k - r + r * np.cos(a), h * k - r + r * np.sin(a)) for a in np.linspace(0, np.pi / 2, 12)] + [
+        (r - r * np.sin(a), h * k - r + r * np.cos(a)) for a in np.linspace(0, np.pi / 2, 12)], fill=255)
     small = m.resize((w, h), Image.LANCZOS)
     inner = m.filter(ImageFilter.MinFilter(9)).resize((w, h), Image.LANCZOS)
     return small, Image.fromarray(np.clip(np.array(small).astype(int) - np.array(inner), 0, 255).astype(np.uint8))
@@ -147,7 +160,8 @@ def arch(n, crop, w, h, sharp=False, zoom=1.0):
 
 
 def model(k, w, h, wide=.68):
-    m = S["models"][k]
+    m = S["models"][k % len(S["models"])]
+    wide = m.get("wide", wide)
     return arch(m["photo"], (max(0, m["x"] - wide / 2), max(0, m["top"] - .05), wide), w, h)
 
 
@@ -157,8 +171,8 @@ def pill(words, on=True, tick=False, size=30):
     w, h, pad = int(f.getlength(t)) + 56 + (34 if tick else 0), int(size * 1.95), 12
     im = Image.new("RGBA", ((w + 2 * pad) * 2, (h + 2 * pad) * 2))
     d, box = ImageDraw.Draw(im), [pad * 2, pad * 2, (w + pad) * 2, (h + pad) * 2]
-    d.rounded_rectangle(box, h, fill=(*GOLD, 255) if on else (40, 4, 14, 235), outline=(*GOLD, 255), width=3)
-    ink, x = (58, 6, 20) if on else GOLD, (pad + 28) * 2
+    d.rounded_rectangle(box, h, fill=(*GOLD, 255) if on else (*[int(c * 1.2) for c in LOOK["bg"]], 235), outline=(*GOLD, 255), width=3)
+    ink, x = tuple(LOOK["ink"]) if on else GOLD, (pad + 28) * 2
     if tick:
         c = (pad + h / 2) * 2
         d.line([(x, c), (x + 14, c + 14), (x + 38, c - 16)], fill=ink, width=8, joint="curve")
@@ -182,12 +196,22 @@ def backdrop():
     y, x = np.mgrid[0:H // 4, 0:W // 4].astype(np.float32)
     x, y = x / (W / 4), y / (H / 4)
     glow = np.exp(-(((x - .5) / .62) ** 2 + ((y - .36) / .36) ** 2))[..., None]
-    im = np.array((32, 2, 12)) + glow * np.array((88, 8, 26))
+    im = np.array(LOOK["bg"]) + glow * (np.array(LOOK["glow"]) - np.array(LOOK["bg"]))
     im = cv2.resize(im.astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)
     im += np.random.default_rng(1).normal(0, 1.1, (H, W, 1))  # hides colour bands
     im = Image.fromarray(np.clip(im, 0, 255).astype(np.uint8))
-    d = ImageDraw.Draw(im, "RGBA")  # a thin zari border top and bottom
-    for y0, s in ((70, 1), (H - 70, -1)):
+    d = ImageDraw.Draw(im, "RGBA")
+    if LOOK["border"] == "rings":  # large thin circles behind the photos
+        for q in range(4):
+            d.ellipse([W / 2 - 420 - q * 95, 930 - 420 - q * 95, W / 2 + 420 + q * 95, 930 + 420 + q * 95], outline=(*GOLD, 60 - q * 12), width=2)
+    elif LOOK["border"] == "frame":  # a double thin frame
+        for q, a in ((46, 110), (60, 60)):
+            d.rectangle([q, q, W - q, H - q], outline=(*GOLD, a), width=2)
+    elif LOOK["border"] == "rays":
+        for q in range(40):
+            a = np.pi * 2 * q / 40
+            d.line([(W / 2 + 380 * np.cos(a), 900 + 380 * np.sin(a)), (W / 2 + 1500 * np.cos(a), 900 + 1500 * np.sin(a))], fill=(*GOLD, 26), width=5)
+    for y0, s in ((70, 1), (H - 70, -1)) if LOOK["border"] == "zari" else ():  # a thin zari border top and bottom
         d.line([(60, y0), (W - 60, y0)], fill=(*GOLD, 80), width=2)
         for i in range(17):
             cx = 60 + (W - 120) * (i + .5) / 17
@@ -220,7 +244,7 @@ def head(f, sc, t):
         put(f, text(sc["title"][1], ITALIC, 108, GOLD), W / 2, 408 + 26 * (1 - b), 1, 0, b)
 
 
-def lyric(f, words, times, t):
+def lyric(f, words, times, t, shade=False):
     """The whole line is on screen, the word on the beat is gold."""
     rows, n, fnt = [x.split() for x in words.split(",")], 0, font(SANS, 62)
     now = sum(t >= x for x in times) - 1
@@ -229,14 +253,14 @@ def lyric(f, words, times, t):
         for w in row:
             size = fnt.getlength(w)
             g = n == now
-            put(f, text(w, SANS, 62, GOLD if g else CREAM), x + size / 2, 1452 + k * 84, 1 + .10 * max(0, 1 - (t - times[n]) / .18) if g else 1, 0, 1 if n <= now else .45)
+            put(f, text(w, SANS, 62, GOLD if g else CREAM, 0, 940, shade), x + size / 2, 1452 + k * 84, 1 + .10 * max(0, 1 - (t - times[n]) / .18) if g else 1, 0, 1 if n <= now else 0 if shade else .45)
             x += size + fnt.getlength(" ")
             n += 1
 
 
 def hook(f, sc, t):
     k = min(7, int(t / BEAT))
-    m = S["models"][k % 6]
+    m = S["models"][k % len(S["models"])]
     im, u = photo(m["photo"]), t / BEAT - k
     z = 1.5 * (1.06 - .05 * ease(u)) if k < 6 else 1.5 * (1 + .02 * (t / BEAT - 6))
     ph, pw = im.shape[:2]
@@ -254,10 +278,11 @@ def hook(f, sc, t):
         f[:] = cv2.addWeighted(f, 1 - .35 * (1 - u / .22), np.full_like(f, (255, 236, 205)), .35 * (1 - u / .22), 0)
 
 
-def cards(f, t, cy, size=1.0, alpha=1.0, order=(0, 1, 5, 4, 3, 2)):
+def cards(f, t, cy, size=1.0, alpha=1.0, order=None):
+    order = order or S.get("order") or (0, 1, 5, 4, 3, 2)
     for i, k in enumerate(order):
         a = pop((t - i * .09) / .5)
-        ang = (2.5 - i) * 11 * min(1, max(0, a)) + 1.2 * np.sin(t * 1.3 + i)
+        ang = ((len(order) - 1) / 2 - i) * 66 / len(order) * min(1, max(0, a)) + 1.2 * np.sin(t * 1.3 + i)
         r = np.radians(ang)
         R = 1150 * size
         put(f, model(k, 330, 580), W / 2 - np.sin(r) * R, cy + R - np.cos(r) * R + 500 * (1 - ease((t - i * .09) / .4)), size, ang, alpha * ease((t - i * .09) / .2))
@@ -266,6 +291,161 @@ def cards(f, t, cy, size=1.0, alpha=1.0, order=(0, 1, 5, 4, 3, 2)):
 def fan(f, sc, t):
     head(f, sc, t)
     cards(f, t, 900, .84)
+
+
+@functools.lru_cache(48)
+def wide(n, crop):
+    """Photo part that fills the screen, kept a little larger than the screen for smooth zooms."""
+    im = photo(n)
+    ph, pw = im.shape[:2]
+    x, y, w = round(crop[0] * pw), round(crop[1] * ph), round(crop[2] * pw)
+    h = min(ph - y, round(w * H / W))
+    im = im[y:y + h, x:x + w]
+    k = max(W * 1.12 / w, H * 1.12 / h)
+    return edit.sharpen(cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_LANCZOS4))
+
+
+def full(n, crop, z=1.0, at=(.5, .4)):
+    im = wide(n, tuple(crop))
+    h, w = im.shape[:2]
+    k = max(W / w, H / h) * z
+    return cv2.warpAffine(im, np.float32([[k, 0, (W - w * k) * at[0]], [0, k, (H - h * k) * at[1]]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+
+
+@functools.lru_cache(None)
+def gloom(top=False):
+    """Darkens the bottom (and top) of a photo so the words are easy to read."""
+    y = np.arange(H)
+    g = np.interp(y, (980, 1300, H), (1, .45, .28))
+    if top:
+        g = np.minimum(g, np.interp(y, (0, 420, 620), (.45, .6, 1)))
+    return np.repeat(np.repeat(g[:, None, None], W, 1), 3, 2).astype(np.float32)
+
+
+def shaded(f, top=False):
+    f[:] = cv2.multiply(f, gloom(top), dtype=cv2.CV_8U)
+
+
+def frame_of(m):
+    return m.get("crop") or (max(0, min(.25, m["x"] - .375)), 0, .75)
+
+
+def wipe(f, sc, t):
+    """Same pose in every colour: a bright line sweeps across on each beat and the colour changes behind it."""
+    k = min(7, int(t / BEAT))
+    m, u, z = S["models"][k % len(S["models"])], t / BEAT - k, 1.0 + .012 * t / BEAT
+    f[:] = full(m["photo"], frame_of(m), z)
+    if k and u < .5:
+        old = full(S["models"][(k - 1) % len(S["models"])]["photo"], frame_of(S["models"][(k - 1) % len(S["models"])]), z)
+        slant, way = 220, 1 if k % 2 else -1
+        x = ease(u / .5) * (W + slant)
+        x = x if way > 0 else W + slant - x
+        poly = np.array([[x, 0], [W + slant, 0], [W + slant, H], [x - slant, H]] if way > 0 else [[-slant, 0], [x, 0], [x - slant, H], [-slant, H]], np.int32)
+        mask = cv2.fillPoly(np.zeros((H, W), np.uint8), [poly], 255)
+        f[mask > 0] = old[mask > 0]
+        cv2.line(f, (int(x), 0), (int(x - slant), H), GOLD, 10, cv2.LINE_AA)
+    shaded(f)
+    last = k >= 6 and "last" in sc
+    a, b = sc["last"] if last else sc["title"]
+    p = pop((t / BEAT - 6) / .5 + .3) if last else 1
+    put(f, text(a, SERIF, 108, None, 0, 940, True), W / 2, 1235, p)
+    put(f, text(b, ITALIC, 142, GOLD, 0, 940, True), W / 2, 1385, p)
+    if not last:
+        put(f, pill(m["name"].upper(), True, False, 36), W / 2, 1545, .8 + .2 * pop(u / .3))
+
+
+def moves(f, sc, t):
+    """Full-screen close-ups with a slow camera move, one tag each."""
+    n = len(sc["moves"])
+    each = 8 / n
+    k = min(n - 1, int(t / BEAT / each))
+    v, u = sc["moves"][k], t - k * each * BEAT
+    e = min(1, u / (each * BEAT))
+    a, b = v["from"], v.get("to", v["from"])
+    w = max(a[2], b[2])
+    im = photo(v["photo"], True)
+    ph, pw = im.shape[:2]
+    c = [a[i] + (b[i] - a[i]) * (e * .6 + ease(e) * .4) for i in range(3)]
+    q = W / (c[2] * pw)
+    if q < 1:  # shrinks once with good filtering, then moves
+        im = small(v["photo"], round(W * 1.02 / w))
+        q = W / (c[2] * im.shape[1])
+        ph, pw = im.shape[:2]
+    f[:] = edit.sharpen(cv2.warpAffine(im, np.float32([[q, 0, -c[0] * pw * q], [0, q, -c[1] * ph * q]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE))
+    if u < .13 and t > .2:
+        f[:] = cv2.addWeighted(f, .55 + .45 * u / .13, np.full_like(f, 255), .45 * (1 - u / .13), 0)
+    shaded(f)
+    put(f, text(v["tag"][0], SERIF, 84, None, 0, 940, True), W / 2, 1240 + 30 * (1 - ease(u / .25)), 1, 0, ease(u / .15))
+    put(f, text(v["tag"][1], ITALIC, 112, GOLD, 0, 940, True), W / 2, 1355 + 30 * (1 - ease((u - .1) / .25)), 1, 0, ease((u - .1) / .15))
+
+
+@functools.lru_cache(8)
+def small(n, width):
+    im = photo(n, True)
+    return cv2.resize(im, (width, round(im.shape[0] * width / im.shape[1])), interpolation=cv2.INTER_AREA)
+
+
+def pair(f, sc, t):
+    """This or that: two colours side by side, a new pair every 4 beats."""
+    k = min(len(sc["pairs"]) - 1, int(t / BEAT / (8 / len(sc["pairs"]))))
+    u = t - k * 8 / len(sc["pairs"]) * BEAT
+    for i, n in enumerate(sc["pairs"][k]):
+        m = S["models"][n]
+        c = frame_of(m)
+        im = full(m["photo"], (c[0], c[1], c[2]), 1.0 + .03 * u, (.5, .3))
+        off = int((1 - ease(u / .3)) * H * (1 if i else -1))
+        part = im[:, W // 4:W // 4 * 3] if not sc.get("shift") else im[:, sc["shift"]:sc["shift"] + W // 2]
+        f[:, i * W // 2:(i + 1) * W // 2] = np.roll(part, off, 0)
+    cv2.line(f, (W // 2, 0), (W // 2, H), GOLD, 8)
+    shaded(f, True)
+    put(f, text(sc["title"][0], SERIF, 92, None, 0, 940, True), W / 2, 260)
+    put(f, text(f"{2 * k + 1} ya {2 * k + 2}?", ITALIC, 150, GOLD, 0, 940, True), W / 2, 395, .8 + .2 * pop(u / .3))
+    for i, n in enumerate(sc["pairs"][k]):
+        x, g = W * (1 + 2 * i) / 4, pop((u - .15 - i * .2) / .35)
+        put(f, text(str(2 * k + i + 1), SERIF, 230, GOLD, 0, 940, True), x, 1190, g)
+        put(f, pill(S["models"][n]["name"].upper(), True, False, 34), x, 1350, g)
+
+
+def grid(f, sc, t):
+    """Six tiles land on the beat and fill the screen, then the title comes over them."""
+    order, w, h = sc.get("order", range(6)), W // 2, H // 3
+    f[:] = np.array(LOOK["bg"], np.uint8)
+    for i, n in enumerate(order):
+        a = pop((t / BEAT - i * .75) / .5)
+        if t / BEAT < i * .75:
+            continue
+        put(f, tile(n, w - 12, h - 12), (i % 2 + .5) * w, (i // 2 + .5) * h, min(1.02, a) * (1 + .01 * np.sin(t * 2 + i)))
+    d = ease((t / BEAT - 5) / .5)
+    if d > 0:
+        f[:] = cv2.convertScaleAbs(f, alpha=1 - .5 * d)
+        put(f, text(sc["title"][0], SERIF, 120, None, 0, 940, True), W / 2, 860, .8 + .2 * pop(d), 0, d)
+        put(f, text(sc["title"][1], ITALIC, 150, GOLD, 0, 940, True), W / 2, 1010, .8 + .2 * pop(d), 0, d)
+
+
+@functools.lru_cache(None)
+def tile(n, w, h):
+    m = S["models"][n % len(S["models"])]
+    c = m.get("tile") or (max(0, m["x"] - .3), m["top"], .6)
+    im = photo(m["photo"])
+    ph, pw = im.shape[:2]
+    x, y, cw = round(c[0] * pw), round(c[1] * ph), round(c[2] * pw)
+    im = im[y:y + round(cw * h / w), x:x + cw]
+    im = edit.sharpen(cv2.resize(im, (w, h), interpolation=cv2.INTER_AREA if cw > w else cv2.INTER_LANCZOS4))
+    return np.dstack([im, np.full((h, w), 255, np.uint8)])
+
+
+def strip(f, sc, t):
+    """Every colour glides past in one line; the one in the middle grows and shows its name."""
+    head(f, sc, t)
+    c = len(S["models"])
+    pos = (t / BEAT) * (c - 1) / 7
+    pos = min(c - 1, int(pos) + ease((pos % 1) / .7))
+    for k in sorted(range(c), key=lambda k: -abs(k - pos)):
+        d = k - pos
+        if abs(d) < 2.2:
+            put(f, model(k, 560, 860), W / 2 + d * 500, 960, 1 - .22 * min(1, abs(d)), d * 3, ease(t / .2))
+    k = round(pos)
+    put(f, pill(S["models"][k]["name"].upper(), True, False, 42), W / 2, 1330, 1 - abs(pos - k) * .8)
 
 
 def views(f, sc, t):
@@ -310,16 +490,18 @@ def ready(f, sc, t):
 
 def colours(f, sc, t):
     head(f, {"label": sc["label"]}, t)
-    times = [0, 1, 2, 3, 4, 5.5]
+    c = len(S["models"])
+    times = [0, 1, 2, 3, 4, 5.5] if c == 6 else [i * 7 / c for i in range(c)]
     k = sum(t / BEAT >= x for x in times) - 1
     u, m = t - times[k] * BEAT, S["models"][k]
     if k and u < .2:
         put(f, model(k - 1, 560, 900), W / 2, 890, 1, 0, 1)
     put(f, model(k, 560, 900), W / 2, 890, .94 + .06 * pop(u / .3), 0, ease(u / .16))
     put(f, text(m["name"], ITALIC, 120, GOLD), W / 2, 325, .85 + .15 * pop(u / .3), 0, ease(u / .15))
-    for i, c in enumerate(S["models"]):
-        left = i < 3
-        put(f, dot(c["hex"], 46), 130 if left else W - 130, 690 + (i % 3) * 190, (1.0 + .35 * pop(u / .3)) if i == k else .85, 0, ease((t - i * .05) / .2))
+    for i, v in enumerate(S["models"]):
+        left = i < (c + 1) // 2
+        row, rows = (i, (c + 1) // 2) if left else (i - (c + 1) // 2, c // 2)
+        put(f, dot(v["hex"], 46), 130 if left else W - 130, 880 + (row - (rows - 1) / 2) * (190 if c < 7 else 160), (1.0 + .35 * pop(u / .3)) if i == k else .85, 0, ease((t - i * .05) / .2))
 
 
 def where(f, sc, t):
@@ -338,9 +520,9 @@ def comment(f, sc, t):
         head(f, sc, t)
         a = ease(t / .3)
         box = Image.new("RGBA", (820, 130))
-        ImageDraw.Draw(box).rounded_rectangle([4, 4, 815, 125], 60, fill=(30, 3, 12, 255), outline=(*GOLD, 255), width=3)
+        ImageDraw.Draw(box).rounded_rectangle([4, 4, 815, 125], 60, fill=(*[int(c * .9) for c in LOOK["bg"]], 255), outline=(*GOLD, 255), width=3)
         put(f, pre(box), W / 2, 585, 1, 0, a)
-        put(f, dot("#b8124a", 28), 205, 585, 1, 0, a)
+        put(f, dot(sc.get("hex", "#b8124a"), 28), 205, 585, 1, 0, a)
         n = int(max(0, t - BEAT) / .11)
         s = sc["typed"][:n] + ("|" if int(t * 3) % 2 == 0 else "")
         if s.strip():
@@ -372,11 +554,11 @@ def draw(i):
     t = i / FPS
     n = min(len(S["scenes"]) - 1, int(t / (8 * BEAT) + 1e-6))
     sc, u = S["scenes"][n], t - n * 8 * BEAT
-    f = np.zeros((H, W, 3), np.uint8) if sc["type"] == "hook" else base(t)
+    f = np.zeros((H, W, 3), np.uint8) if sc["type"] in OVER_PHOTO else base(t)
     globals()[sc["type"]](f, sc, u)
     mine = [x for x in lines() if x[0] == n and t >= x[2][0] - .02]
     if mine and u < 8 * BEAT:
-        lyric(f, mine[-1][1], mine[-1][2], t + .02)
+        lyric(f, mine[-1][1], mine[-1][2], t + .02, sc["type"] in OVER_PHOTO)
     left = 8 * BEAT - u
     if n < len(S["scenes"]) - 1 and left < .14:  # the page slides up and dims before the next one
         k = 1 - left / .14
@@ -385,11 +567,48 @@ def draw(i):
     return f.tobytes()
 
 
+def song(path, total):
+    """A real song (free licence), already cut to start on the first beat, with a short fade at both ends."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-t", str(total), "-f", "f32le", "-ac", "2", "-ar", str(track.SR), "-"], check=True, capture_output=True).stdout
+    sound = np.frombuffer(raw, "<f4").reshape(-1, 2).copy()
+    fade = int(track.SR * .9)
+    sound[-fade:] *= np.linspace(1, 0, fade)[:, None]
+    sound[:882] *= np.linspace(0, 1, 882)[:, None]
+    return np.clip(sound, -.98, .98)
+
+
+def write(out, draw, total, sound, cover):
+    """Renders every frame and writes cover.jpg and reel.mp4."""
+    with wave.open(str(out / "sound.wav"), "wb") as w:
+        w.setnchannels(2), w.setsampwidth(2), w.setframerate(track.SR), w.writeframes((sound * 32767).astype("<i2").tobytes())
+    Image.frombytes("RGB", (W, H), draw(round(cover * FPS))).save(out / "cover.jpg", quality=95)
+    colour = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
+    enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "8", *colour, str(out / "master.mkv")], stdin=subprocess.PIPE)
+    with Pool() as pool:
+        for n, f in enumerate(pool.imap(draw, range(round(total * FPS)), chunksize=6)):
+            enc.stdin.write(f)
+            if n % 150 == 0:
+                print(n, "frames", flush=True)
+    enc.stdin.close()
+    if enc.wait():
+        raise SystemExit("video could not be written")
+    # two slow passes to just under the size the poster sends on untouched (14.5 MB), so nothing squeezes the picture a second time before Instagram
+    rate = int(min(9e6, 13.7e6 * 8 / total - 200e3))
+    for n in (1, 2):
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out / "master.mkv"), *(["-an"] if n == 1 else ["-i", str(out / "sound.wav"), "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-shortest"]),
+                        "-c:v", "libx264", "-preset", "slow", "-profile:v", "high", "-b:v", str(rate), "-maxrate", str(rate * 3), "-bufsize", str(rate * 4), "-g", "60", "-pix_fmt", "yuv420p", *colour,
+                        "-pass", str(n), "-passlogfile", str(out / "x264"), *(["-f", "null", "-"] if n == 1 else ["-movflags", "+faststart", str(out / "reel.mp4")])], check=True)
+    (out / "master.mkv").unlink()
+
+
 def main():
-    global S, OUT, BEAT
+    global S, OUT, BEAT, CREAM, GOLD
     src, OUT = Path(sys.argv[1]), Path(sys.argv[2])
     S, story = json.loads(src.read_text(encoding="utf-8")), json.loads((src.parent / "reel.json").read_text(encoding="utf-8"))
     BEAT = 60 / S["bpm"]
+    LOOK.update(S.get("theme", {}))
+    CREAM, GOLD = tuple(LOOK["text"]), tuple(LOOK["accent"])
     OUT.mkdir(parents=True, exist_ok=True)
     for n in range(len(story["photos"])):  # downloads each photo once
         edit.picture(story, {"photo": n, "crop": [0, 0, 1]}, OUT)
@@ -399,29 +618,8 @@ def main():
         for t in map(float, sys.argv[-1][7:].split(",")):
             show(t).save(OUT / f"still_{t:05.1f}.jpg", quality=90)
         return
-    if "song" in S:  # a real song (free licence) next to gold.json, already cut to start on the first beat
-        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(src.parent / S["song"]), "-t", str(total), "-f", "f32le", "-ac", "2", "-ar", str(track.SR), "-"], check=True, capture_output=True).stdout
-        sound = np.frombuffer(raw, "<f4").reshape(-1, 2).copy()
-        fade = int(track.SR * .9)
-        sound[-fade:] *= np.linspace(1, 0, fade)[:, None]
-        sound[:882] *= np.linspace(0, 1, 882)[:, None]
-        sound = np.clip(sound, -.98, .98)
-    else:
-        sound = track.make(S["bpm"], len(S["scenes"]), [x for y in lines() for x in y[2]], total - ready_at, S.get("shift", 0))
-    with wave.open(str(OUT / "sound.wav"), "wb") as w:
-        w.setnchannels(2), w.setsampwidth(2), w.setframerate(track.SR), w.writeframes((sound * 32767).astype("<i2").tobytes())
-    show(1.5 * BEAT).save(OUT / "cover.jpg", quality=95)
-    enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(OUT / "sound.wav"),
-                            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", "9M", "-bufsize", "18M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
-                            "-ar", "44100", "-movflags", "+faststart", "-shortest", str(OUT / "reel.mp4")], stdin=subprocess.PIPE)
-    with Pool() as pool:
-        for n, f in enumerate(pool.imap(draw, range(round(total * FPS)), chunksize=6)):
-            enc.stdin.write(f)
-            if n % 150 == 0:
-                print(n, "frames", flush=True)
-    enc.stdin.close()
-    if enc.wait():
-        raise SystemExit("video could not be written")
+    sound = song(src.parent / S["song"], total) if "song" in S else track.make(S["bpm"], len(S["scenes"]), [x for y in lines() for x in y[2]], total - ready_at, S.get("shift", 0))
+    write(OUT, draw, total, sound, S.get("cover", 1.5) * BEAT)
     (OUT / "caption.txt").write_text(story["caption"], encoding="utf-8")
 
 
