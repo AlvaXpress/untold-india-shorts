@@ -1,7 +1,8 @@
 """Joins the moving clips (or, where a clip is missing, the product photo itself) into one reel.
 
   python tools/real_reel/edit.py content/alvaxreal/<id>/reel.json <folder with clips> <out folder>
-reel.json: {"fps": 30, "end": [line, line], "shots": [{"photo", "clip" (optional), "from", "dur", "zoom": [a, b], "at": [x, y],
+reel.json: {"fps": 30, "end": [line, line], "title": [line, line] on the cover, "cover": shot number,
+            "shots": [{"photo", "clip" (optional), "from", "dur", "zoom": [a, b], "at": [x, y],
             "sway" and "keep": see sway_field}]}
 Writes reel.mp4 (1080x1920, stereo 44.1 kHz) and cover.jpg. The music is synthesised here, so there is no copyright.
 """
@@ -149,6 +150,7 @@ def main():
     logo = Image.new("RGBA", (W, H))
     logo.paste(badge, (56, 230))
     logo = cv2.cvtColor(np.array(logo), cv2.COLOR_RGBA2BGRA)
+    title = cv2.cvtColor(np.array(text_layer(story["title"])), cv2.COLOR_RGBA2BGRA)
     words = cv2.cvtColor(np.array(text_layer(story["end"])), cv2.COLOR_RGBA2BGRA)
     for k, s in enumerate(story["shots"]):
         n = round(s["dur"] * fps)
@@ -162,7 +164,7 @@ def main():
             still = swayed(src, field, i / fps) if field else src
             f = zoomed(src[min(i, len(src) - 1)] if moving else still, z0 + (z1 - z0) * e, s.get("at", [.5, .5]))
             if k == story.get("cover", 2) and i == n // 2:
-                cv2.imwrite(str(out / "cover.jpg"), lay(f, logo), [cv2.IMWRITE_JPEG_QUALITY, 95])
+                cv2.imwrite(str(out / "cover.jpg"), lay(lay(f, logo), title), [cv2.IMWRITE_JPEG_QUALITY, 95])
             f = lay(f, logo)
             if k == len(story["shots"]) - 1:
                 f = lay(f, words, min(1, i / 10))
