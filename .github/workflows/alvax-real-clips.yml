@@ -42,5 +42,6 @@ jobs:
       - run: |
           export SD_CLI=$(find /tmp/sd -type f \( -name sd-cli -o -name sd \) 2>/dev/null | head -1); [ -n "$SD_CLI" ] && chmod +x "$SD_CLI" && export LD_LIBRARY_PATH=$(dirname "$SD_CLI")
           P="content/alvaxreal/${{ matrix.c.id }}/${{ matrix.c.photo }}"; O="${{ matrix.c.id }}-${{ matrix.c.photo }}-${{ matrix.c.engine }}.mp4"
+          export SIZE="${{ matrix.c.size }}"; [ -n "$SIZE" ] && O="${O%.mp4}-$SIZE.mp4"
           python tools/real_reel/animate.py "${{ matrix.c.engine }}" "$P.jpg" "$P.txt" "$O" "${{ matrix.c.frames }}"
           gh release upload alvaxreal-clips "$O" --clobber

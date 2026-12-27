@@ -55,8 +55,10 @@ def local(engine, photo, prompt, out, frames):
         w, h, fps, shift = 480, 832, 16, "5"
         repos = ["jayn7/WAN2.2-I2V_A14B-DISTILL-LIGHTX2V-4STEP-GGUF"]
         model = ["--diffusion-model", get(repos, r"low", r"Q4_K_M.*\.gguf$"), "--high-noise-diffusion-model", get(repos, r"high", r"Q4_K_M.*\.gguf$"),
-                 "--steps", "2", "--high-noise-steps", "2", "--high-noise-cfg-scale", "1.0", "--high-noise-sampling-method", "euler",
+                 "--steps", "2", "--high-noise-steps", "2",
                  "--vae", get(["Comfy-Org/Wan_2.1_ComfyUI_repackaged"], r"wan_2\.1_vae\.safetensors$")]
+    if os.environ.get("SIZE"):  # e.g. 480x832, quicker
+        w, h = map(int, os.environ["SIZE"].split("x"))
     work = Path(tempfile.mkdtemp())
     fit(photo, w, h, work / "first.png")
     t = time.time()

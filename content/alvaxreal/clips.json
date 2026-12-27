@@ -1,6 +1,4 @@
 [
-  {"id": "floral-saree", "photo": "blue", "engine": "space", "frames": 81},
-  {"id": "floral-saree", "photo": "blue", "engine": "turbo5b", "frames": 49},
-  {"id": "floral-saree", "photo": "olive", "engine": "turbo5b", "frames": 49},
-  {"id": "floral-saree", "photo": "olive", "engine": "a14b", "frames": 33}
+  {"id": "teal-saree", "photo": "front", "engine": "turbo5b", "frames": 49, "size": "480x832"},
+  {"id": "teal-saree", "photo": "front", "engine": "a14b", "frames": 33}
 ]
