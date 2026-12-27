@@ -29,8 +29,10 @@ API_VERSION = "v23.0"
 SKIP_TAGS = ("alvax-reel-latest", "voice-samples", "video-test", "ai-image-test")
 # KIND=short: Untold India Shorts (tags short-*). KIND=jesus: daily Bible story reels (tags jesus-YYYYMMDD-*).
 KIND = os.environ.get("KIND", "short")
-# KIND=facts: daily amazing-facts reels (tags facts-YYYYMMDD-*).
-TAG_RE = re.compile(rf"^{KIND}-\d{{8}}-" if KIND in ("jesus", "facts") else r"^short-")
+# KIND=facts: daily true-story reels (tags facts-YYYYMMDD-*). KIND=cartoon: 3D cartoon reels (tags cartoon-YYYYMMDD-*).
+# ONLY_TAG: look at this one release only, whatever its age.
+ONLY_TAG = os.environ.get("ONLY_TAG", "").strip()
+TAG_RE = re.compile(rf"^{KIND}-\d{{8}}-" if KIND in ("jesus", "facts", "cartoon") else r"^short-")
 
 
 def http(method, url, data=None, headers=None, raw=None):
@@ -75,6 +77,9 @@ class GitHub:
         }
 
     def releases(self):
+        if ONLY_TAG:
+            url = f"https://api.github.com/repos/{self.repo}/releases/tags/{urllib.parse.quote(ONLY_TAG)}"
+            return [json.loads(http("GET", url, headers=self.headers))]
         url = f"https://api.github.com/repos/{self.repo}/releases?per_page=15"
         return json.loads(http("GET", url, headers=self.headers))
 
@@ -114,7 +119,7 @@ def use_page_token(ig):
 
 
 def make_caption(txt):
-    if KIND in ("jesus", "facts"):
+    if KIND in ("jesus", "facts", "cartoon"):
         return txt.strip()[:2200]
     lines = txt.strip().splitlines()
     lines = [l.replace("#Shorts", "#Reels") for l in lines]
@@ -171,7 +176,7 @@ def main():
         if not TAG_RE.match(tag) or tag in SKIP_TAGS or rel.get("draft"):
             continue
         published = datetime.fromisoformat(rel["published_at"].replace("Z", "+00:00"))
-        if now - published > timedelta(hours=max_age):
+        if not ONLY_TAG and now - published > timedelta(hours=max_age):
             continue
         names = {a["name"]: a for a in rel["assets"]}
         if MARKER in names:

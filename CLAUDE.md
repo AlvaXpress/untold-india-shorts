@@ -31,7 +31,8 @@
 
 5. **alvax.in backup timers** (`alvax-timers.yml`, desmon approved 14 Dec 2026): GitHub stopped firing scheduled runs in AlvaXpress/alvaxpress-autopost on 13 Dec, so this repo starts its jobs (challenge reel, shop guide, ig-reply, inventory, growth stats, keep-alive) at their usual times with secret AUTOPOST_TOKEN (fine-grained, autopost only, Actions read/write). Those jobs skip if already posted.
 
-6. **Daily amazing-facts reel to desmon_alva (owner approved 26 Dec 2026):**
+6. **Daily reel to desmon_alva: 3D cartoon first, true story as the backup (desmon 27 Dec 2026):**
+   - One reel a day, never two. `tools/facts_reel/pick.py` chooses: a finished cartoon (release `cartoon-YYYYMMDD-<id>` with reel.mp4, cover.jpg, caption.txt; YYYYMMDD = the Dubai day it should go out) is posted by `facts-daily.yml` as it is; on a day without one, the next true story is made and posted. An unposted cartoon stays due on later days; a future-dated one waits.
    - `facts-daily.yml` (every 15 minutes 8:04-11:49 am Dubai, then hourly until 8:23 pm; one reel a day) takes the first folder in `content/facts/queue/`, makes release `facts-YYYYMMDD-<id>`, posts it (`tools/ig_crosspost.py`, KIND=facts) and moves the folder to `content/facts/done/`.
    - Steps in `tools/facts_reel/`: `assets.py` (pictures, depth maps, voice with word times), `geo.py` (map zoom and real Sentinel-2 pictures), `render.py` (edit), `sound.py` (own music and effects).
    - Stories are written by hand (Claude) and every fact is checked against a source named in the caption. The queue does not refill itself; an empty queue fails the job. Real people are shown only from behind.
