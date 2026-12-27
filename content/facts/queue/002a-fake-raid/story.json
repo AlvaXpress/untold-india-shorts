@@ -34,13 +34,14 @@
    "id": "ad",
    "vo": "एक आदमी ने अख़बार में इंटेलिजेंस अफ़सर की नौकरी का इश्तिहार दिया।",
    "cap": "Ek aadmi ne akhbaar mein intelligence afsar ki naukri ka ishtihaar diya",
-   "prompt": "close-up of a hand with a red pen circling a small box on a folded old newspaper page with blurred unreadable print, a cup of Indian tea beside it, 1980s desk, warm lamp light, noir mood",
+   "prompt": "top-down close-up of an old folded Indian newspaper lying flat on a wooden desk, a hand holding a red pen that has just drawn a red ink circle around a small job advertisement, blurred unreadable print, a steel cup of tea beside it, 1980s, warm lamp light, noir mood",
    "cam": "push",
    "title": {
     "kicker": "17 MARCH 1987",
     "text": "A FAKE JOB AD",
     "at": 8
-   }
+   },
+   "img": "ad2"
   },
   {
    "id": "hire",

@@ -34,7 +34,8 @@ def fetch():
 def main():
     if sys.argv[1] == "--list":
         story = json.loads((Path(sys.argv[2]) / "story.json").read_text(encoding="utf-8"))
-        print(json.dumps([s["id"] for s in story["scenes"] if "prompt" in s]))
+        have = os.environ.get("HAVE", "").split()  # picture files made earlier
+        print(json.dumps([s["id"] for s in story["scenes"] if "prompt" in s and f"{s.get('img', s['id'])}.png" not in have]))
         return
     sdir, out, want = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
     story = json.loads((sdir / "story.json").read_text(encoding="utf-8"))

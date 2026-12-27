@@ -20,10 +20,12 @@ jobs:
       - run: pip install -q requests pillow
       - id: l
         run: |
-          echo "scenes=$(python tools/facts_reel/local_pictures.py --list "content/facts/queue/$ID")" >> $GITHUB_OUTPUT
           gh release view "facts-assets-$ID" >/dev/null 2>&1 || gh release create "facts-assets-$ID" --prerelease --title "Facts reel assets $ID" --notes "Working files, not posted"
+          export HAVE=$(gh release view "facts-assets-$ID" --json assets -q '[.assets[].name]|join(" ")')
+          echo "scenes=$(python tools/facts_reel/local_pictures.py --list "content/facts/queue/$ID")" | tee -a $GITHUB_OUTPUT
   picture:
     needs: list
+    if: needs.list.outputs.scenes != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
