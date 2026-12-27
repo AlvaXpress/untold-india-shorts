@@ -1,8 +1,8 @@
-"""Maroon and gold design reel: arch-framed shop photos, serif titles, our own lyrics word by word, our own music. Photos are only cropped and moved, never changed.
+"""Maroon and gold design reel: arch-framed shop photos, serif titles, our own lyrics word by word, our own music or a freely licensed song. Photos are only cropped and moved, never changed.
 
   python tools/real_reel/gold.py content/alvaxreal/queue/<id>/gold.json <out folder>      (run upscale.py first: photoN_x4.png is used for close-ups)
   add stills=0.5,7,12 to write only those seconds as pictures
-Every scene lasts 2 bars; photo links and the caption come from reel.json next to gold.json. Writes reel.mp4 (1080x1920), cover.jpg, caption.txt.
+Every scene lasts 2 bars; "song" + "lyric_at"/"lyric2_at" (beats from the scene's start) time the words to a singer; photo links and the caption come from reel.json next to gold.json. Writes reel.mp4 (1080x1920), cover.jpg, caption.txt.
 """
 import functools
 import json
@@ -285,7 +285,7 @@ def details(f, sc, t):
     d, k = sc["details"], min(3, int(t / BEAT / 2))
     u = t - k * 2 * BEAT
     zoom = round(1 + .10 * u / (2 * BEAT), 3)
-    put(f, arch(d[k]["photo"], tuple(d[k]["crop"]), 800, 740, True, zoom), W / 2, 985, .92 + .08 * pop(u / .3), 0, ease(u / .15 + (0 if k else .2)))
+    put(f, arch(d[k]["photo"], tuple(d[k]["crop"]), 800, 740, True, zoom), W / 2, 985, .92 + .08 * pop(u / .3), 0, 1 if k else ease(u / .15 + .2))
     w = [pill(x["tag"], True, True).shape[1] * 1.12 for x in d]
     x = (W - sum(w)) / 2
     for i, v in enumerate(d):
@@ -362,7 +362,8 @@ def lines():
         for key, start, span in (("lyric", 0, 4 if "lyric2" in sc else 6), ("lyric2", 4, 3.5)):
             if key in sc:
                 c = len(sc[key].replace(",", " ").split())
-                out.append((n, sc[key], [(n * 8 + start + round(i * span * 2 / c) / 2) * BEAT for i in range(c)]))
+                at = sc.get(key + "_at") or [start + round(i * span * 2 / c) / 2 for i in range(c)]
+                out.append((n, sc[key], [(n * 8 + b) * BEAT for b in at]))
     return out
 
 
@@ -398,7 +399,15 @@ def main():
         for t in map(float, sys.argv[-1][7:].split(",")):
             show(t).save(OUT / f"still_{t:05.1f}.jpg", quality=90)
         return
-    sound = track.make(S["bpm"], len(S["scenes"]), [x for y in lines() for x in y[2]], total - ready_at, S.get("shift", 0))
+    if "song" in S:  # a real song (free licence) next to gold.json, already cut to start on the first beat
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(src.parent / S["song"]), "-t", str(total), "-f", "f32le", "-ac", "2", "-ar", str(track.SR), "-"], check=True, capture_output=True).stdout
+        sound = np.frombuffer(raw, "<f4").reshape(-1, 2).copy()
+        fade = int(track.SR * .9)
+        sound[-fade:] *= np.linspace(1, 0, fade)[:, None]
+        sound[:882] *= np.linspace(0, 1, 882)[:, None]
+        sound = np.clip(sound, -.98, .98)
+    else:
+        sound = track.make(S["bpm"], len(S["scenes"]), [x for y in lines() for x in y[2]], total - ready_at, S.get("shift", 0))
     with wave.open(str(OUT / "sound.wav"), "wb") as w:
         w.setnchannels(2), w.setsampwidth(2), w.setframerate(track.SR), w.writeframes((sound * 32767).astype("<i2").tobytes())
     show(1.5 * BEAT).save(OUT / "cover.jpg", quality=95)

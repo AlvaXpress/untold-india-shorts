@@ -1,6 +1,6 @@
 {
  "slug": "faux-georgette-embroidered-saree",
- "bpm": 108, "shift": -2,
+ "bpm": 110, "song": "song.mp3",
  "models": [
   {"photo": 0, "name": "Laal", "hex": "#d81f1f", "x": 0.50, "top": 0.14},
   {"photo": 3, "name": "Kaala", "hex": "#17171b", "x": 0.50, "top": 0.08},
@@ -11,16 +11,16 @@
  ],
  "scenes": [
   {"type": "hook", "title": ["Kaunsa rang", "aapka hai?"], "last": ["Ek saree.", "Chhe rang."]},
-  {"type": "fan", "label": "READY TO WEAR", "title": ["Faux georgette", "embroidered saree"], "lyric": "Chhe rangon ka, hai yeh mela"},
-  {"type": "views", "label": "HAR TARAF SE", "title": ["Ek look,", "teen nazar"], "lyric": "Yeh look lage, sabse albela",
+  {"type": "fan", "label": "READY TO WEAR", "title": ["Faux georgette", "embroidered saree"], "lyric": "Baby, just be mine", "lyric_at": [0, 2.5, 3, 3.5]},
+  {"type": "views", "label": "HAR TARAF SE", "title": ["Ek look,", "teen nazar"], "lyric": "You glow you glow, you shine you shine", "lyric_at": [0, 0.5, 1.5, 2, 3.5, 4, 5, 5.5],
    "views": [{"photo": 6, "crop": [0.20, 0.13, 0.64], "tag": "PEHEN KAR"}, {"photo": 7, "crop": [0.25, 0.08, 0.50], "tag": "SAAMNE SE"}, {"photo": 8, "crop": [0.16, 0.10, 0.62], "tag": "POORA SET"}]},
-  {"type": "details", "label": "PAAS SE DEKHO", "title": ["Har tukda", "khaas"], "lyric": "Zari chamke, jaise taare",
+  {"type": "details", "label": "PAAS SE DEKHO", "title": ["Har tukda", "khaas"], "lyric": "Let me show you, a good time", "lyric_at": [1, 1.5, 2, 2.5, 4, 5, 5.5],
    "details": [{"photo": 7, "crop": [0.34, 0.27, 0.30], "tag": "ZARI"}, {"photo": 7, "crop": [0.42, 0.17, 0.24], "tag": "PALLU"}, {"photo": 8, "crop": [0.22, 0.13, 0.40], "tag": "BLOUSE"}, {"photo": 7, "crop": [0.33, 0.20, 0.20], "tag": "AASTEEN"}]},
-  {"type": "ready", "label": "PEHNA KITNA AASAN", "title": ["Pehle se", "draped"], "lyric": "Bas pehno aur, jeeto dil saare",
+  {"type": "ready", "label": "PEHNA KITNA AASAN", "title": ["Pehle se", "draped"], "lyric": "Don't stop, the party", "lyric_at": [0, 0.5, 1, 1.5], "lyric2": "It's going on, and on and on", "lyric2_at": [3.8, 4.2, 5, 5.5, 6, 6.5, 7],
    "photo": 3, "crop": [0.16, 0.04, 0.68], "points": [["Pleats", "pehle se bani"], ["Blouse", "sila hua"], ["Fit", "42 inch tak"]]},
-  {"type": "colours", "label": "APNA RANG CHUNO", "lyric": "Laal kaala, neela beige", "lyric2": "Rani pink aur, wine ka craze"},
-  {"type": "where", "label": "KAHAN PEHNOGI?", "title": ["Har mauka", "aapka"], "lyric": "Shaadi sangeet, ya ho party",
+  {"type": "colours", "label": "APNA RANG CHUNO", "lyric": "On and on, forever", "lyric_at": [0, 0.5, 1, 2]},
+  {"type": "where", "label": "KAHAN PEHNOGI?", "title": ["Har mauka", "aapka"], "lyric": "Forget about, your worries", "lyric_at": [0, 0.4, 1, 1.5], "lyric2": "And baby let me, do the talking", "lyric2_at": [3.5, 4, 5.8, 6.1, 6.4, 6.6, 6.9],
    "where": [{"model": 0, "tag": "SHAADI"}, {"model": 4, "tag": "SANGEET"}, {"model": 1, "tag": "PARTY"}]},
-  {"type": "comment", "label": "COMMENT KARO", "title": ["Apna", "rang"], "lyric": "Sabki nazar, bas aap par hi", "typed": "Rani Pink"}
+  {"type": "comment", "label": "COMMENT KARO", "title": ["Apna", "rang"], "typed": "Rani Pink"}
  ]
 }
