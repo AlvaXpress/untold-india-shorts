@@ -1,5 +1,5 @@
 name: alvax.in realistic reel (make only, never posts)
-# Makes the reel of content/alvaxreal/<id> into prerelease alvaxreal-<id> (reel.mp4, cover.jpg, caption.txt).
+# Makes the reel of content/alvaxreal/queue/<id> into prerelease alvaxreal-<id> (reel.mp4, cover.jpg, caption.txt).
 on:
   push:
     branches: [alvax-cartoon]
@@ -22,7 +22,7 @@ jobs:
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
       - run: |
           id=$(head -1 content/alvaxreal/make.txt)
-          python tools/real_reel/upscale.py "content/alvaxreal/$id/reel.json" out
-          python tools/real_reel/edit.py "content/alvaxreal/$id/reel.json" out
+          python tools/real_reel/upscale.py "content/alvaxreal/queue/$id/reel.json" out
+          python tools/real_reel/edit.py "content/alvaxreal/queue/$id/reel.json" out
           gh release view "alvaxreal-$id" >/dev/null 2>&1 || gh release create "alvaxreal-$id" --prerelease --title "alvax.in realistic reel $id (sample)" --notes "Not posted"
           gh release upload "alvaxreal-$id" out/reel.mp4 out/cover.jpg out/caption.txt out/line*.mp3 --clobber

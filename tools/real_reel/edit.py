@@ -70,7 +70,11 @@ def text_layer(lines, size=0, y=1330):
     d = ImageDraw.Draw(im)
     font = str(next((HERE / "assets").glob("*.ttf")))
     for n, line in enumerate(lines):
-        f = ImageFont.truetype(font, size or (92 if n == 0 else 58))
+        px = size or (92 if n == 0 else 58)
+        f = ImageFont.truetype(font, px)
+        while f.getlength(line) > 900:  # keeps clear of the screen edges
+            px -= 2
+            f = ImageFont.truetype(font, px)
         d.text((W / 2, y), line, font=f, anchor="mm", fill="white")
         y += 105
     shade = Image.new("RGBA", (W, H))
@@ -183,6 +187,7 @@ def main():
         for k, s in enumerate(mine):
             starts.append(t - .15 if starts else 0)
             s["words"] = caps[min(k, len(caps) - 1)]
+            s["fresh"] = k == 0 or len(caps) > k  # new words fade in, repeated words just stay
             t += dur / len(mine)
     total = t
     print(f"{total:.1f} s, {len(shots)} shots", flush=True)
@@ -215,8 +220,9 @@ def main():
             f = zoomed(swayed(src, field, i / fps) if field else src, z0 + (z1 - z0) * e, [at[0] + (to[0] - at[0]) * e, at[1] + (to[1] - at[1]) * e])
             f = lay(f, logo)
             if words is not None:
-                f = lay(f, words, min(1, i / 8))
-            edge = min(i if k else 99, n - 1 - i if not last else 99)
+                f = lay(f, words, min(1, i / 8) if last or s["fresh"] else 1)
+            # white flash where a new line starts, a plain cut between shots of the same line
+            edge = min(i if k and shots[k - 1]["line"] != s["line"] else 99, n - 1 - i if not last and shots[k + 1]["line"] != s["line"] else 99)
             if edge < FLASH:
                 f = cv2.addWeighted(f, 1 - .6 * (1 - edge / FLASH), np.full_like(f, 255), .6 * (1 - edge / FLASH), 0)
             enc.stdin.write(f.tobytes())

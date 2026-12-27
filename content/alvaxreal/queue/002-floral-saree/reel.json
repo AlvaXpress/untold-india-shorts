@@ -1,0 +1,60 @@
+{
+ "slug": "floral-printed-saree",
+ "name": "Floral Printed Saree",
+ "voice": "hi-IN-SwaraNeural",
+ "rate": "+6%",
+ "title": [
+  "Kaunsa rang?",
+  "floral saree, alvax.in"
+ ],
+ "end": [
+  "visit alvax.in",
+  "follow @alvax.in"
+ ],
+ "cover": "blue",
+ "caption": "Ek saree, itne saare rang! Aap kaunsa chunengi? 🌸\n\nFloral Printed Saree\n• Beige rang par phoolon ka print\n• Temple border, sunehri bunai\n• Pallu par boote aur latkan\n• Lambai 6.2 metre, saath mein blouse piece\n\n👇 Comment karo apna rang: neela, hara, laal, baingani ya kaala?\n💌 Us dost ko bhejo jise phoolon wala print pasand hai\n🛍️ Shop: alvax.in/product/floral-printed-saree\nFollow @alvax.in 🔔\n\n#saree #floralsaree #printedsaree #sareelove #dailywearsaree #alvax #indianwear",
+ "photos": [
+  "https://cdn.shescale.in/products/7227e842-0da4-47e8-bcc0-3fc414568ba3.webp",
+  "https://cdn.shescale.in/products/b9799d4f-16d0-4979-8c39-00665e4e412c.webp",
+  "https://cdn.shescale.in/products/b2f5eeb7-cc05-4096-a805-bcd76e3bb1a2.webp",
+  "https://cdn.shescale.in/products/ec567363-d8f3-4d62-88fe-3186b1a2b11a.webp",
+  "https://cdn.shescale.in/products/b3c56b16-54d3-4d05-8905-a6f50bc53cdb.webp",
+  "https://cdn.shescale.in/products/5bb709e4-b65d-4ec5-9172-8cde68d2d8e5.webp",
+  "https://cdn.shescale.in/products/a882b3fa-82ef-4ed0-aa4e-ef6d040c4f9b.webp",
+  "https://cdn.shescale.in/products/94c4850b-e243-4a69-8165-0cf1649a8992.webp",
+  "https://cdn.shescale.in/products/b528dfe7-df3d-44ab-9955-a23cb5bc64c2.webp",
+  "https://cdn.shescale.in/products/99c36338-c3fe-493c-ad2b-3efb83f7c988.webp",
+  "https://cdn.shescale.in/products/682c8aa5-3416-4ed9-bd3b-65214dd2de11.webp"
+ ],
+ "lines": [
+  {"vo": "एक साड़ी, और इतने सारे रंग! आप कौनसा चुनेंगी?", "cap": "Ek saree, itne saare rang!|Aap kaunsa chunengi?"},
+  {"vo": "बेज रंग पर, छोटे छोटे फूलों का प्रिंट।", "cap": "Beige rang par|phoolon ka print"},
+  {"vo": "बॉर्डर पर टेंपल डिज़ाइन, और सुनहरी बुनाई।", "cap": "Temple border|sunehri bunai ke saath"},
+  {"vo": "पल्लू पर फूलों के बूटे, और किनारे पर लटकन।", "cap": "Pallu par phoolon ke boote|aur kinare par latkan"},
+  {"vo": "नीला, हरा, लाल, बैंगनी, या काला। बॉर्डर का रंग आप चुनिए।", "cap": "Neela|Hara|Laal|Baingani|Kaala"},
+  {"vo": "लंबाई छह दशमलव दो मीटर, और साथ में ब्लाउज़ का कपड़ा।", "cap": "Lambai 6.2 metre|saath mein blouse piece"},
+  {"vo": "रोज़ पहनो, या किसी खास दिन।", "cap": "Roz pehno, ya kisi khaas din"},
+  {"vo": "कमेंट में अपना रंग बताइए। और देखिए, अल्वैक्स डॉट इन पर!", "cap": "Comment mein apna rang batao|"}
+ ],
+ "shots": [
+  {"line": 1, "name": "purple", "photo": 4, "crop": [0.098, 0, 0.75], "zoom": [1, 1.07], "at": [0.45, 0.2], "sway": [[0.72, 0.75, 0.2, 0.2, 6, 2.9], [0.05, 0.6, 0.1, 0.12, 4, 2.6]], "keep": [[0.44, 0.15, 0.14, 0.12], [0.38, 0.43, 0.14, 0.06], [0.38, 0.54, 0.08, 0.06]]},
+  {"line": 1, "name": "blue", "photo": 8, "crop": [0.083, 0, 0.75], "zoom": [1.07, 1], "at": [0.45, 0.2], "sway": [[0.82, 0.62, 0.12, 0.22, 8, 2.7], [0.5, 0.85, 0.2, 0.15, 4, 3.3], [0.9, 0.4, 0.1, 0.1, 4, 2.9]], "keep": [[0.45, 0.17, 0.14, 0.12], [0.47, 0.42, 0.12, 0.06], [0.24, 0.59, 0.07, 0.08]]},
+  {"line": 2, "name": "print", "photo": 8, "crop": [0.33, 0.23, 0.38], "zoom": [1.0, 1.1], "at": [0.5, 0.4], "hd": false},
+  {"line": 2, "name": "olive", "photo": 6, "crop": [0.069, 0, 0.75], "zoom": [1.05, 1], "at": [0.5, 0.2], "keep": [[0.55, 0.2, 0.2, 0.2]], "sway": [[0.08, 0.4, 0.08, 0.4, 5, 3.2]]},
+  {"line": 3, "name": "border", "photo": 8, "crop": [0.52, 0.44, 0.3], "zoom": [1.1, 1.1], "at": [0.5, 0], "to": [0.5, 1], "hd": true},
+  {"line": 3, "name": "border2", "photo": 6, "crop": [0.42, 0.52, 0.36], "zoom": [1, 1.1], "at": [0.4, 0.4], "hd": true},
+  {"line": 4, "name": "pallu", "photo": 4, "crop": [0.46, 0.52, 0.4], "zoom": [1.0, 1.08], "at": [0.5, 0.5], "hd": true},
+  {"line": 4, "name": "tassel", "photo": 8, "crop": [0.56, 0.6, 0.32], "zoom": [1.1, 1.0], "at": [0.5, 0.9], "hd": true},
+  {"line": 5, "name": "c1", "photo": 7, "crop": [0.04, 0.17, 0.44], "zoom": [1.0, 1.06], "at": [0.3, 0.6], "hd": true},
+  {"line": 5, "name": "c2", "photo": 1, "crop": [0.04, 0.17, 0.44], "zoom": [1.0, 1.06], "at": [0.4, 0.6], "hd": true},
+  {"line": 5, "name": "c3", "photo": 2, "crop": [0.04, 0.17, 0.44], "zoom": [1.0, 1.06], "at": [0.5, 0.6], "hd": true},
+  {"line": 5, "name": "c4", "photo": 3, "crop": [0.04, 0.17, 0.44], "zoom": [1.0, 1.06], "at": [0.6000000000000001, 0.6], "hd": true},
+  {"line": 5, "name": "c5", "photo": 0, "crop": [0.04, 0.17, 0.44], "zoom": [1.0, 1.06], "at": [0.7, 0.6], "hd": true},
+  {"line": 6, "name": "fold", "photo": 5, "crop": [0.545, 0.16, 0.36], "zoom": [1.0, 1.08], "at": [0.5, 0.2], "hd": true},
+  {"line": 6, "name": "purpleclose", "photo": 4, "crop": [0.25, 0.03, 0.45], "zoom": [1.06, 1], "at": [0.5, 0.2]},
+  {"line": 7, "name": "oliveclose", "photo": 6, "crop": [0.25, 0.05, 0.52], "zoom": [1, 1.06], "at": [0.5, 0.25]},
+  {"line": 7, "name": "blueclose", "photo": 8, "crop": [0.27, 0.04, 0.42], "zoom": [1.06, 1], "at": [0.5, 0.2]},
+  {"line": 8, "name": "purple2", "photo": 4, "crop": [0.098, 0, 0.75], "zoom": [1.08, 1.02], "at": [0.45, 0.2], "sway": [[0.72, 0.75, 0.2, 0.2, 6, 2.9], [0.05, 0.6, 0.1, 0.12, 4, 2.6]], "keep": [[0.44, 0.15, 0.14, 0.12], [0.38, 0.43, 0.14, 0.06], [0.38, 0.54, 0.08, 0.06]]},
+  {"line": 8, "name": "end", "photo": 8, "crop": [0.083, 0, 0.75], "zoom": [1.0, 1.07], "at": [0.45, 0.2], "sway": [[0.82, 0.62, 0.12, 0.22, 8, 2.7], [0.5, 0.85, 0.2, 0.15, 4, 3.3], [0.9, 0.4, 0.1, 0.1, 4, 2.9]], "keep": [[0.45, 0.17, 0.14, 0.12], [0.47, 0.42, 0.12, 0.06], [0.24, 0.59, 0.07, 0.08]]}
+ ]
+}
