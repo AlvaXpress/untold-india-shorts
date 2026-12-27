@@ -3,6 +3,8 @@
   python tools/real_reel/edit.py content/alvaxreal/<id>/reel.json <out folder>
 reel.json: photos (links from the product page), lines (vo = spoken Hindi, cap = Hinglish words on screen, "|" between shots),
 shots (line, photo number, crop [x, y, width] as fractions of the photo, zoom from/to, at/to = where the camera looks, hd, sway, keep).
+A story with "lyrics" has no voice: our own lyric lines appear word by word on the beat of our own music (track.py), 2 bars a line;
+each lyric is {"text": words with "," where the second row starts, "shots": names}, "bpm" sets the speed and the last shot is the end card.
 Writes reel.mp4 (1080x1920, stereo 44.1 kHz), cover.jpg and caption.txt. Voice: free edge-tts. Music: synthesised here, no copyright.
 """
 import io
@@ -16,6 +18,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+import track
 
 W, H, SR = 1080, 1920, 44100
 HERE = Path(__file__).parent
@@ -80,6 +84,44 @@ def text_layer(lines, size=0, y=1330):
     shade = Image.new("RGBA", (W, H))
     shade.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(14)).point(lambda a: min(255, a * 2)))
     return Image.alpha_composite(shade, im)
+
+
+def lyric_layers(text, size=88, y=1375):
+    """One layer per sung word: words so far in white, the word being sung in yellow. Rows are centred for the whole line, so nothing jumps."""
+    font = str(next((HERE / "assets").glob("*.ttf")))
+    rows = [x.split() for x in text.split(",")]
+    while max(ImageFont.truetype(font, size).getlength(" ".join(x)) for x in rows) > 900:
+        size -= 2
+    f, layers = ImageFont.truetype(font, size), []
+    for now in range(sum(map(len, rows))):
+        im, n = Image.new("RGBA", (W, H)), 0
+        d = ImageDraw.Draw(im)
+        for k, row in enumerate(rows):
+            x = (W - f.getlength(" ".join(row))) / 2
+            for w in row:
+                if n <= now:
+                    d.text((x, y + k * 112), w, font=f, anchor="lm", fill="#FFD84A" if n == now else "white")
+                x += f.getlength(w + " ")
+                n += 1
+        shade = Image.new("RGBA", (W, H))
+        shade.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(14)).point(lambda a: min(255, a * 2)))
+        layers.append(np.array(Image.alpha_composite(shade, im)))
+    return layers
+
+
+def lyric_plan(story):
+    """Shots, their start times, word times per line and the whole length, all on the beat."""
+    beat, named = 60 / story["bpm"], {s["name"]: s for s in story["shots"]}
+    shots, starts, hits = [], [], []
+    for n, line in enumerate(story["lyrics"]):
+        count = len(line["text"].replace(",", " ").split())
+        hits.append([(n * 8 + round(k * 12 / count) / 2) * beat for k in range(count)])  # words spread over 6 beats, on half beats
+        for k, name in enumerate(line["shots"]):
+            shots.append({**named[name], "line": n + 1})
+            starts.append((n * 8 + k * 8 / len(line["shots"])) * beat)
+    shots.append({**story["shots"][-1], "line": len(story["lyrics"]) + 1})
+    starts.append(len(story["lyrics"]) * 8 * beat)
+    return shots, starts, hits, starts[-1] + 2.8
 
 
 def lay(frame, layer, a=1.0):
@@ -172,10 +214,9 @@ def picture(story, shot, work):
     return sharpen(fill(im[y:min(h, y + round(cw * H / W)), x:x + cw]))
 
 
-def main():
-    story, out = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")), Path(sys.argv[2])
-    out.mkdir(parents=True, exist_ok=True)
-    fps, shots, lines = 30, story["shots"], story["lines"]
+def spoken_plan(story, out):
+    """Shots, start times, length and sound of a reel with voice-over."""
+    shots, lines = story["shots"], story["lines"]
     voice(story, out)
     said = [spoken(out / f"line{n + 1}.mp3") for n in range(len(lines))]
     talk, starts, t = np.zeros(SR * 180), [], .15
@@ -190,12 +231,25 @@ def main():
             s["fresh"] = k == 0 or len(caps) > k  # new words fade in, repeated words just stay
             t += dur / len(mine)
     total = t
-    print(f"{total:.1f} s, {len(shots)} shots", flush=True)
     talk = talk[:int(total * SR)]
     talk *= 10 ** (-16 / 20) / np.sqrt(np.mean(talk[np.abs(talk) > .01] ** 2))
     near = np.convolve(np.abs(talk) > .02, np.ones(SR // 4) / (SR // 4), "same")  # music steps back under the voice
     bed = music(total, starts[1:])[:len(talk)]
     mix = np.tanh((bed * (.62 - .40 * np.clip(near * 3, 0, 1))[:len(bed), None] + talk[:len(bed), None]) * 1.05)
+    return shots, starts, total, mix
+
+
+def main():
+    story, out = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")), Path(sys.argv[2])
+    out.mkdir(parents=True, exist_ok=True)
+    fps, hits, lyrics = 30, [], []
+    if story.get("lyrics"):
+        shots, starts, hits, total = lyric_plan(story)
+        lyrics = [lyric_layers(x["text"]) for x in story["lyrics"]]
+        mix = track.make(story["bpm"], len(hits), [h for x in hits for h in x], total - starts[-1])
+    else:
+        shots, starts, total, mix = spoken_plan(story, out)
+    print(f"{total:.1f} s, {len(shots)} shots", flush=True)
     with wave.open(str(out / "sound.wav"), "wb") as w:
         w.setnchannels(2), w.setsampwidth(2), w.setframerate(SR), w.writeframes((mix * .92 * 32767).astype("<i2").tobytes())
     enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
@@ -212,15 +266,18 @@ def main():
         if s["name"] == story["cover"]:
             Image.fromarray(lay(lay(src, logo), np.array(text_layer(story["title"])))).save(out / "cover.jpg", quality=95)
         field = sway_field(s["sway"], s.get("keep", [])) if s.get("sway") else None
-        words = np.array(text_layer(story["end"])) if last else np.array(text_layer([s["words"]], 62, 1440)) if s["words"] else None
+        words = np.array(text_layer(story["end"])) if last else np.array(text_layer([s["words"]], 62, 1440)) if s.get("words") else None
         (z0, z1), at, to = s["zoom"], s["at"], s.get("to", s["at"])
         for i in range(n):
             e = i / max(1, n - 1)
             e = e * e * (3 - 2 * e) * .5 + e * .5  # eases in and out a little, like a hand-held move
             f = zoomed(swayed(src, field, i / fps) if field else src, z0 + (z1 - z0) * e, [at[0] + (to[0] - at[0]) * e, at[1] + (to[1] - at[1]) * e])
             f = lay(f, logo)
+            sung = [h for h in hits[s["line"] - 1] if h <= (frames[k] + i) / fps + .02] if hits and not last else []
+            if sung:
+                f = lay(f, lyrics[s["line"] - 1][len(sung) - 1])
             if words is not None:
-                f = lay(f, words, min(1, i / 8) if last or s["fresh"] else 1)
+                f = lay(f, words, min(1, i / 8) if last or s.get("fresh") else 1)
             # white flash where a new line starts, a plain cut between shots of the same line
             edge = min(i if k and shots[k - 1]["line"] != s["line"] else 99, n - 1 - i if not last and shots[k + 1]["line"] != s["line"] else 99)
             if edge < FLASH:

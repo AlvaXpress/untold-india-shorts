@@ -23,6 +23,17 @@
   "https://cdn.shescale.in/products/7b8a28da-2898-4574-a7e0-aa501c81d09c.webp",
   "https://cdn.shescale.in/products/e3c4d5ca-93da-4cd7-b4fe-f17646b97da8.webp"
  ],
+ "bpm": 112,
+ "lyrics": [
+  {"text": "Dhoop suhaani, teal saree", "shots": ["front", "side"]},
+  {"text": "Dekhe mujhko, duniya saari", "shots": ["sit", "half"]},
+  {"text": "Zari ke phool, chamke aise", "shots": ["motif", "embroidery"]},
+  {"text": "Taare utre, hon yeh jaise", "shots": ["blouse", "pallu"]},
+  {"text": "Jhat se pehnu, ho gayi taiyaar", "shots": ["waist", "sideclose"]},
+  {"text": "Pallu lehraaye, dil jaaye haar", "shots": ["hem", "sit2"]},
+  {"text": "Peeche dori, latkan ka singaar", "shots": ["dori", "side"]},
+  {"text": "AlvaX ki saree, mera pyaar", "shots": ["sitclose", "front"]}
+ ],
  "lines": [
   {"vo": "साड़ी पहनने में टाइम लगता है? यह तो पहले से ड्रेप की हुई है!", "cap": "Saree pehenne mein time lagta hai?|Yeh pehle se draped hai!"},
   {"vo": "बस पहनिए, और हो गए तैयार।", "cap": "Bas pehniye, aur ho gaye taiyaar"},
