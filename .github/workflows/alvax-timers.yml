@@ -42,10 +42,10 @@ jobs:
           R=AlvaXpress/alvaxpress-autopost; ARGS=()
           case "$S" in
             "12 14 * * *"|"12 15 * * *"|"42 16 * * *") W="" ;;  # Challenge reel stopped 28 Dec 2026 (desmon: "no more challenge video")
-            "22 4 * * *"|"52 4 * * *") W=morningreel.yml; ARGS=(-f "inputs[dry]=no") ;;
+            "22 4 * * *"|"52 4 * * *") W="" ;;  # stopped 28 Dec 2026 (desmon: strictly the new realistic reels, no backup)
             "27 4 * * *") W=alvax-facts-post.yml; ARGS=(-f "inputs[slot]=am") ;;
             "27 10 * * *") W=alvax-facts-post.yml; ARGS=(-f "inputs[slot]=pm") ;;
-            "22 10 * * *"|"52 10 * * *") W=colourreel.yml; ARGS=(-f "inputs[dry]=no") ;;
+            "22 10 * * *"|"52 10 * * *") W="" ;;  # stopped 28 Dec 2026 (desmon: strictly the new realistic reels, no backup)
             "12 16 * * 0,3"|"37 16 * * 0,3") W="" ;;  # shop guide dropped 25 Dec 2026 (weakest format, 3 views)
             "45 3,6,9,12,15 * * *") W=ig-reply.yml ;;
             "25 */3 * * *") W=inventory-update.yml ;;
