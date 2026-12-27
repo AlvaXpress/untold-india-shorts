@@ -10,6 +10,10 @@ on:
     - cron: "12 14 * * *"          # Challenge reel, ~7:42 pm India
     - cron: "12 15 * * *"          # Challenge reel backup (skips if posted)
     - cron: "42 16 * * *"          # Challenge reel last backup
+    - cron: "22 4 * * *"           # Morning reel, waits for 11 am India (desmon 27 Dec)
+    - cron: "52 4 * * *"           # Morning reel backup (skips if posted)
+    - cron: "22 10 * * *"          # 5 pm reel (colour types; skips Wed/Sat and story days)
+    - cron: "52 10 * * *"          # 5 pm reel backup
     - cron: "12 16 * * 0,3"        # Shop guide, Wed + Sun
     - cron: "37 16 * * 0,3"        # Shop guide backup
     - cron: "45 3,6,9,12,15 * * *" # Comment replies
@@ -36,12 +40,14 @@ jobs:
           R=AlvaXpress/alvaxpress-autopost; ARGS=()
           case "$S" in
             "12 14 * * *"|"12 15 * * *"|"42 16 * * *") W=challengereel.yml; ARGS=(-f "inputs[dry]=no") ;;
+            "22 4 * * *"|"52 4 * * *") W=morningreel.yml; ARGS=(-f "inputs[dry]=no") ;;
+            "22 10 * * *"|"52 10 * * *") W=colourreel.yml; ARGS=(-f "inputs[dry]=no") ;;
             "12 16 * * 0,3"|"37 16 * * 0,3") W="" ;;  # shop guide dropped 25 Dec 2026 (weakest format, 3 views)
             "45 3,6,9,12,15 * * *") W=ig-reply.yml ;;
             "25 */3 * * *") W=inventory-update.yml ;;
             "42 4 * * *") W=growth-stats.yml ;;
             "5 2 1 * *") W=keep-alive.yml ;;
-            *) W="$WHICH"; [ "$W" = challengereel.yml ] && ARGS=(-f "inputs[dry]=no") ;;
+            *) W="$WHICH"; case "$W" in challengereel.yml|morningreel.yml|colourreel.yml) ARGS=(-f "inputs[dry]=no") ;; esac ;;
           esac
           [ -n "$W" ] || { echo "nothing picked"; exit 0; }
           echo "Starting $W"
