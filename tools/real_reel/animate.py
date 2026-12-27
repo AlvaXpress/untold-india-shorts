@@ -59,6 +59,10 @@ def local(engine, photo, prompt, out, frames):
                  "--vae", get(["Comfy-Org/Wan_2.1_ComfyUI_repackaged"], r"wan_2\.1_vae\.safetensors$")]
     if os.environ.get("SIZE"):  # e.g. 480x832, quicker
         w, h = map(int, os.environ["SIZE"].split("x"))
+    if os.environ.get("TAE") == "yes":  # small, much quicker picture decoder (taehv, MIT)
+        tae = MODELS / ("taew2_2.safetensors" if engine == "turbo5b" else "taew2_1.safetensors")
+        subprocess.run(["curl", "-sfL", "--create-dirs", "-o", str(tae), f"https://github.com/madebyollin/taehv/raw/refs/heads/main/safetensors/{tae.name}"], check=True)
+        model = model[:model.index("--vae")] + ["--tae", str(tae)]
     work = Path(tempfile.mkdtemp())
     fit(photo, w, h, work / "first.png")
     t = time.time()

@@ -1,4 +1,3 @@
 [
-  {"id": "teal-saree", "photo": "front", "engine": "turbo5b", "frames": 49, "size": "480x832"},
-  {"id": "teal-saree", "photo": "front", "engine": "a14b", "frames": 33}
+  {"id": "teal-saree", "photo": "front", "engine": "turbo5b", "frames": 25, "size": "480x832", "tae": "yes"}
 ]
