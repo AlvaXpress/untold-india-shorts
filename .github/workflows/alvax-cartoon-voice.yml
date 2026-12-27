@@ -2,7 +2,7 @@ name: alvax.in cartoon voice (never posts)
 on:
   push:
     branches: [alvax-cartoon]
-    paths: ["content/alvaxcartoon/**/story.py"]
+    paths: ["content/alvaxcartoon/**/story.py", ".github/workflows/alvax-cartoon-voice.yml"]
 permissions: {contents: write}
 jobs:
   voice:
@@ -14,6 +14,6 @@ jobs:
         with: {python-version: "3.12"}
       - run: |
           pip install -q edge-tts
-          for d in $(git diff-tree --no-commit-id --name-only -r HEAD | grep 'alvaxcartoon/.*story.py' | xargs -n1 dirname); do python tools/cartoon_reel/voice.py "$d"; done
+          for d in content/alvaxcartoon/*/; do python tools/cartoon_reel/voice.py "$d"; done
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add content/alvaxcartoon && git commit -qm "alvax.in cartoon voice" && git push -q
