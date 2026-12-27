@@ -10,11 +10,16 @@ VERSE = [[74, 0, 78, 76, 74, 0, 71, 0, 74, 0, 76, 78, 76, 0, 0, 0], [74, 0, 78, 
 HOOK = [[81, 0, 81, 78, 0, 78, 76, 78, 79, 0, 78, 76, 73, 0, 76, 0], [81, 0, 83, 81, 0, 78, 76, 74, 76, 0, 78, 76, 74, 0, 0, 0]]  # eighth notes, 0 = rest
 
 
+SHIFT = 0  # semitones up or down, set by make()
+
+
 def hz(m):
-    return 440 * 2 ** ((m - 69) / 12)
+    return 440 * 2 ** ((m + SHIFT - 69) / 12)
 
 
-def make(bpm, lines, hits, tail):
+def make(bpm, lines, hits, tail, shift=0):
+    global SHIFT
+    SHIFT = shift
     rng, beat = np.random.default_rng(7), 60 / bpm
     n = int(SR * (lines * 8 * beat + tail))
     dry, wet, drums = (np.zeros((n + 4 * SR, 2), np.float32) for _ in range(3))

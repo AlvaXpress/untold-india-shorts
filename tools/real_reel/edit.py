@@ -72,7 +72,7 @@ def swayed(im, field, t):
 def text_layer(lines, size=0, y=1330):
     im = Image.new("RGBA", (W, H))
     d = ImageDraw.Draw(im)
-    font = str(next((HERE / "assets").glob("*.ttf")))
+    font = str(HERE / "assets/Poppins-SemiBold.ttf")
     for n, line in enumerate(lines):
         px = size or (92 if n == 0 else 58)
         f = ImageFont.truetype(font, px)
@@ -88,7 +88,7 @@ def text_layer(lines, size=0, y=1330):
 
 def lyric_layers(text, size=88, y=1375):
     """One layer per sung word: words so far in white, the word being sung in yellow. Rows are centred for the whole line, so nothing jumps."""
-    font = str(next((HERE / "assets").glob("*.ttf")))
+    font = str(HERE / "assets/Poppins-SemiBold.ttf")
     rows = [x.split() for x in text.split(",")]
     while max(ImageFont.truetype(font, size).getlength(" ".join(x)) for x in rows) > 900:
         size -= 2
