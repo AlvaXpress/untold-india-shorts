@@ -1,0 +1,59 @@
+{
+ "bpm": 160,
+ "beats": 8,
+ "song": "bgm.mp3",
+ "cover": 1.8,
+ "label": "Kaunsa pasand? Number likho",
+ "looks": [
+  {
+   "photo": 0,
+   "word": "Saree",
+   "colour": "Wine"
+  },
+  {
+   "photo": 1,
+   "word": "Lehenga",
+   "colour": "Peacock"
+  },
+  {
+   "photo": 2,
+   "word": "Saree",
+   "colour": "Bottle green"
+  },
+  {
+   "photo": 3,
+   "word": "Lehenga",
+   "colour": "Mustard"
+  },
+  {
+   "photo": 4,
+   "word": "Saree",
+   "colour": "Rust orange"
+  },
+  {
+   "photo": 5,
+   "word": "Lehenga",
+   "colour": "Maroon"
+  },
+  {
+   "photo": 6,
+   "word": "Saree",
+   "colour": "Off white"
+  },
+  {
+   "photo": 7,
+   "word": "Lehenga",
+   "colour": "Onion pink"
+  },
+  {
+   "photo": 8,
+   "word": "Saree",
+   "colour": "Black"
+  },
+  {
+   "photo": 9,
+   "word": "Lehenga",
+   "colour": "Dusty peach"
+  }
+ ]
+}

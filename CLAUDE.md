@@ -43,6 +43,12 @@
    - Real incidents (desmon asked 26 Dec 2026, same format): only events confirmed by several news sources, nothing invented, no real person shown, `ai_label` in the story puts "AI VISUALS, NOT REAL FOOTAGE" on the pictures. `content/facts/next.txt` names a story that must go first.
    - `local-pictures.yml` makes a story's pictures with the same FLUX model on GitHub's own CPU (no Cloudflare use), 20-50 minutes; the daily job then re-uses them.
 
+8. **@alvax.in: two music-only reels a day (desmon, 27 Dec 2026; replaces section 7, the Challenge and all older @alvax.in reels):**
+   - `alvax-reels.yml` + `tools/real_reel/daily.py`: 11 AM and 5 PM India, every time another format and another track. Queue `content/alvaxreal/queue/<NNN-id>/`, posted ones in `done/`. Spare reels are made ahead as releases `alvaxready-<id>`; the day's reels are `alvaxfacts-<India date>-am|pm-<id>`; alvaxpress-autopost `alvax-facts-post.yml` posts them. No old reel fills an empty slot.
+   - `gold.json` = design reel (`gold.py`: scenes hook, wipe, moves, strip, pair, grid, fan, views, details, ready, colours, where, comment; "theme" sets colours and photo shape). `shop.json` = 3D boutique with the ALVAX sign (`boutique.py`; background picture from `shop_scene.py`; outfits cut out with masks). `hold.txt` in a folder keeps it from posting.
+   - Rules: real alvax.in products exactly as in the shop photos (never redrawn, no see-through), no voice, no singing, loud CC0 music only (`song.py`, about -9.5 LUFS, source and licence noted in the caption), 30 s or more, HD (under 14.4 MB so the poster never re-encodes the picture), no price, at most 5 hashtags, strong first second, proper cover, end card visit alvax.in / follow @alvax.in. Facts only from the product page. Avoid photos with supplier codes, watermarks or people who may be real or famous.
+   - The queue does not refill itself: crops, words and tracks are chosen by Claude and checked by eye. An empty queue fails the job.
+
 7. **@alvax.in product reel in the facts format (LIVE from 26 Dec 2026, desmon approved):**
    - Real alvax.in products only, for @alvax.in only (never desmon_alva). Same maker as section 6, own queue `content/alvaxfacts/queue/`.
    - Scenes with "photo" use the product's own shop photo (`tools/facts_reel/photos.py`, untouched, no depth warp, gentle zoom); no AI pictures. Facts only from the product page, plus true fabric origin. No price. Avoid watermarked photos. A story can carry a `cover` dict for a proper thumbnail (boards inside the 3:4 grid crop).

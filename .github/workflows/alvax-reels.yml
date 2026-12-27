@@ -1,0 +1,45 @@
+name: alvax.in reels (morning + evening)
+# desmon 27 Dec 2026: "Post this style reel per day one morning and one evening ensure everytime format will change music is
+# differnt no more challange video". 11 AM and 5 PM India on @alvax.in, see tools/real_reel/daily.py. Free only.
+# Every run makes missing spare reels first, then loads today's slots; repeat runs change nothing that is already loaded.
+on:
+  push:
+    branches: [main]
+    paths: ["content/alvaxreal/queue/**", "tools/real_reel/**"]
+  schedule:
+    - cron: "17 20 * * *"   # 1:47 AM India: makes spare reels, loads the day
+    - cron: "23 3 * * *"    # 8:53 AM India: starts the morning poster
+    - cron: "11 5 * * *"    # 10:41 AM India, backup
+    - cron: "19 6 * * *"    # 11:49 AM India, last backup
+    - cron: "23 9 * * *"    # 2:53 PM India: starts the evening poster
+    - cron: "13 11 * * *"   # 4:43 PM India, backup
+    - cron: "29 12 * * *"   # 5:59 PM India, last backup
+  workflow_dispatch:
+    inputs:
+      live:
+        description: "yes = also load and start today's slots, no = only make spare reels"
+        default: "no"
+        type: choice
+        options: ["no", "yes"]
+permissions: {contents: write}
+concurrency: {group: alvax-reels, cancel-in-progress: false}
+jobs:
+  reels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      AUTOPOST_TOKEN: ${{ secrets.AUTOPOST_TOKEN }}
+      LIVE: ${{ (github.event_name != 'workflow_dispatch' || github.event.inputs.live == 'yes') && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: main}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: |
+          which ffmpeg || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
+          pip install -q numpy pillow "opencv-python-headless<5"
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python tools/real_reel/daily.py

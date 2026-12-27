@@ -1,0 +1,28 @@
+{
+ "slug": "space-silk-embroidered-lehenga-choli-set",
+ "bpm": 128, "song": "bgm.mp3", "hd": true, "cover": 7.9,
+ "theme": {"bg": [5, 14, 34], "glow": [18, 62, 112], "text": [246, 248, 255], "accent": [240, 210, 150], "ink": [10, 24, 52], "shape": "round", "border": "rings"},
+ "models": [
+  {"photo": 3, "name": "Peacock", "hex": "#0e5f8c", "x": 0.52, "top": 0.05, "wide": 0.8, "crop": [0.14, 0, 0.75]},
+  {"photo": 4, "name": "Mustard", "hex": "#d9a514", "x": 0.52, "top": 0.05, "wide": 0.8, "crop": [0.14, 0, 0.75]},
+  {"photo": 1, "name": "Maroon", "hex": "#7a1022", "x": 0.52, "top": 0.05, "wide": 0.8, "crop": [0.14, 0, 0.75]},
+  {"photo": 6, "name": "Onion Pink", "hex": "#d8a0c0", "x": 0.52, "top": 0.05, "wide": 0.8, "crop": [0.14, 0, 0.75]},
+  {"photo": 0, "name": "Kaala", "hex": "#14141a", "x": 0.52, "top": 0.05, "wide": 0.8, "crop": [0.14, 0, 0.75]},
+  {"photo": 5, "name": "Peach", "hex": "#d8a79a", "x": 0.52, "top": 0.05, "wide": 0.8, "crop": [0.14, 0, 0.75]},
+  {"photo": 2, "name": "Coffee", "hex": "#55301c", "x": 0.52, "top": 0.05, "wide": 0.8, "crop": [0.14, 0, 0.75]}
+ ],
+ "scenes": [
+  {"type": "wipe", "title": ["Rang badlo,", "look badlo"], "last": ["Ek lehenga.", "Saat rang."]},
+  {"type": "moves", "moves": [
+   {"photo": 3, "from": [0.32, 0.12, 0.34], "to": [0.28, 0.30, 0.34], "tag": ["Sequin", "border dupatta"]},
+   {"photo": 4, "from": [0.14, 0.44, 0.40], "to": [0.42, 0.44, 0.40], "tag": ["Chamak", "har ghoom mein"]}]},
+  {"type": "strip", "label": "SAAT RANG", "title": ["Space silk", "lehenga choli"]},
+  {"type": "pair", "title": ["Comment karo"], "pairs": [[1, 0], [2, 3]]},
+  {"type": "ready", "label": "POORA SET", "title": ["Sila hua,", "taiyaar"], "photo": 1, "crop": [0.13, 0.05, 0.78], "points": [["Flair", "3 metre"], ["Blouse", "poora sila hua"], ["Dupatta", "2.5 metre"]]},
+  {"type": "moves", "moves": [
+   {"photo": 0, "from": [0.28, 0.08, 0.38], "to": [0.31, 0.12, 0.32], "tag": ["Blouse par", "kadhai"]},
+   {"photo": 6, "from": [0.42, 0.45, 0.40], "to": [0.16, 0.45, 0.40], "tag": ["Ghera", "3 metre ka"]}]},
+  {"type": "where", "label": "KAHAN PEHNOGI?", "title": ["Har function", "aapka"], "where": [{"model": 2, "tag": "SHAADI"}, {"model": 1, "tag": "SANGEET"}, {"model": 5, "tag": "SAGAI"}]},
+  {"type": "comment", "label": "COMMENT KARO", "title": ["Apna", "rang"], "typed": "Peacock blue", "hex": "#0e5f8c"}
+ ]
+}
