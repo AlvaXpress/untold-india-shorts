@@ -1,4 +1,4 @@
-"""Boutique reel: one fixed shop scene with the AlvaX logo on the wall; a mannequin changes outfit on the beat behind a line of light.
+"""Boutique reel: one fixed shop scene with the glowing ALVAX sign; a mannequin changes outfit on the beat behind a line of light.
 
   python tools/real_reel/boutique.py content/alvaxreal/queue/<id>/shop.json <out folder>      (add stills=0.5,7 for pictures only)
 The outfits are the shop's own mannequin photos, cut out with the masks saved next to shop.json (mask<N>.png) and never redrawn: they only
@@ -21,7 +21,6 @@ from gold import FPS, H, SANS, W, ease, font, pop, pre, put
 
 FLOOR, TALL, BOX_W, BOX_H, LOW = 1625, 1230, 1080, 1420, 130  # where the feet stand (the middle of the round stage), height of an outfit, size of the outfit layer and its room below the feet
 YELLOW = (255, 200, 60)
-SIGN = 792, 408, 152  # middle and half width of the logo on the wall
 S, SRC, OUT = {}, None, None
 
 
@@ -29,21 +28,7 @@ S, SRC, OUT = {}, None, None
 def shop():
     f = np.array(Image.open(gold.A / "boutique.jpg").convert("RGB").resize((W, H), Image.LANCZOS))
     keep = np.interp(np.arange(H), (1380, 1520), (0, 1))[:, None, None]  # the room behind is a little out of focus, the stage is sharp
-    f = (f * keep + cv2.GaussianBlur(f, (0, 0), 2.6) * (1 - keep)).astype(np.uint8)
-    # the owner's round logo hangs on the wall as a sign, never redrawn: soft shadow, a warm halo, a little less bright than the outfit
-    x, y, r = SIGN
-    gy, gx = np.mgrid[0:H, 0:W].astype(np.float32)
-    glow = np.exp(-np.clip(np.hypot(gx - x, gy - y) - r, 0, None) / 42)
-    dark = np.clip((r + 16 - np.hypot(gx - x - 7, gy - y - 13)) / 26, 0, 1)
-    f = np.clip((f + glow[..., None] * np.float32([46, 29, 12])) * (1 - .5 * dark[..., None]), 0, 255).astype(np.uint8)
-    lay = pre(logo(2 * r))
-    lay[..., :3] = (lay[..., :3] * np.float32([.93, .89, .83])).astype(lay.dtype)
-    put(f, lay, x, y)
-    return f
-
-
-def logo(size):
-    return Image.open(gold.A / "alvax-logo-badge.png").convert("RGBA").resize((size, size), Image.LANCZOS)
+    return (f * keep + cv2.GaussianBlur(f, (0, 0), 2.6) * (1 - keep)).astype(np.uint8)
 
 
 @functools.lru_cache(None)
@@ -277,7 +262,8 @@ def draw(i):
     else:
         u = t - last
         f = cv2.convertScaleAbs(f, alpha=1 - .45 * ease(u / .4))
-        put(f, pre(logo(460)), W / 2, 705, pop(u / .4))
+        logo = Image.open(gold.A / "alvax-logo-badge.png").convert("RGBA").resize((280, 280), Image.LANCZOS)
+        put(f, pre(logo), W / 2, 760, pop(u / .4))
         put(f, gold.text("visit alvax.in", SANS, 104, (255, 255, 255), 0, 940, True), W / 2, 1010, 1, 0, ease((u - .15) / .3))
         put(f, gold.text("follow @alvax.in", SANS, 66, YELLOW, 0, 940, True), W / 2, 1130, 1, 0, ease((u - .3) / .3))
     return f.tobytes()

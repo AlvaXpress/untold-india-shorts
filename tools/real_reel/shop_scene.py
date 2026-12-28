@@ -1,4 +1,4 @@
-"""The 3D boutique behind boutique.py (our own room: brown wall, ring light, bulbs, palms, shelves, the logo sign is added by boutique.py), built from code in Blender (pip install bpy): python shop_scene.py boutique.png 40 100   (picture, samples, size in percent)."""
+"""The 3D boutique behind boutique.py (our own room: brown wall, ring light, bulbs, palms, shelves, ALVAX in gold), built from code in Blender (pip install bpy): python shop_scene.py boutique.png 40 100   (picture, samples, size in percent)."""
 import bpy,math,random,sys
 from mathutils import Vector
 random.seed(4)
@@ -83,9 +83,15 @@ planter(.74,-.50,.13,.26); palm(.74,-.50,.25,.66,22,math.pi*.5)
 bpy.ops.mesh.primitive_cylinder_add(vertices=180,radius=.62,depth=.045,location=(0,-1.6,.0475)); o=bpy.context.object; o.data.materials.append(dark)
 b=o.modifiers.new('b','BEVEL'); b.width=.012; b.segments=4; b.limit_method='ANGLE'; bpy.ops.object.shade_auto_smooth()
 bpy.ops.mesh.primitive_cylinder_add(vertices=180,radius=.585,depth=.026,location=(0,-1.6,.013)); bpy.context.object.data.materials.append(brass)
+# the name in soft gold
+t=bpy.data.curves.new('sign','FONT'); t.body='ALVAX'; t.font=bpy.data.fonts.load(str(__import__('pathlib').Path(__file__).resolve().parent/'assets/PlayfairDisplay-wght.ttf')); t.size=.235; t.extrude=.010; t.bevel_depth=.0012; t.align_x='CENTER'; t.space_character=1.16
+name=mat('name',(1,.70,.34),.35,.6,1.1)
+o=bpy.data.objects.new('sign',t); C.objects.link(o); o.location=(.41,-.016,1.93); o.rotation_euler=(math.pi/2,0,0); t.materials.append(name)
+for x0,x1 in((.13,.33),(.49,.69)): tube([(x0,-.008,1.865),(x1,-.008,1.865)],.0022,name)
+bpy.ops.mesh.primitive_cube_add(size=.020,location=(.41,-.010,1.865),rotation=(0,math.pi/4,0)); bpy.context.object.data.materials.append(name)
 def area(loc,rot,e,sx,sy,c=(1,.84,.66),spec=False):
     l=bpy.data.lights.new('a','AREA'); l.energy=e; l.size=sx; l.size_y=sy; l.shape='RECTANGLE'; l.color=c; o=bpy.data.objects.new('a',l); o.location=loc; o.rotation_euler=rot; o.visible_glossy=spec; C.objects.link(o)
-area((.49,-.75,2.75),(math.radians(28),0,0),5,.5,.3,(1,.74,.44))   # small spot light where boutique.py hangs the logo sign
+area((.42,-.75,2.75),(math.radians(28),0,0),5,.5,.3,(1,.74,.44))   # small spot light on the name
 area((0,-2.6,3.3),(math.radians(12),0,0),34,1.6,1.2)                 # light over the outfit
 area((-1.0,-4.2,2.4),(math.radians(62),0,math.radians(-18)),20,1.6,1.6)  # soft light from the front
 # camera
