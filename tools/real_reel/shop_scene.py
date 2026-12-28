@@ -15,7 +15,7 @@ def mat(name,col,rough=.6,metal=0,emit=0,noise=0):
         g=t.nodes.new('ShaderNodeTexCoord'); t.links.new(g.outputs['Object'],nx.inputs['Vector']); t.links.new(nx.outputs['Fac'],r.inputs['Fac']); t.links.new(r.outputs['Color'],b.inputs['Base Color'])
     return m
 wall=mat('wall',(.55,.40,.25),.75); inner=mat('inner',(.62,.46,.30),.8); floor=mat('floor',(.50,.40,.30),.16,0,0,1.6)
-gold=mat('gold',(.80,.52,.22),.28,1); led=mat('led',(1,.72,.36),.5,0,9); ledsoft=mat('ledsoft',(1,.70,.36),.5,0,4.5); sign=mat('sign',(1,.88,.68),.5,0,14); wood=mat('wood',(.20,.11,.055),.45); ceil=mat('ceil',(.42,.30,.19),.8)
+gold=mat('gold',(.80,.52,.22),.28,1); led=mat('led',(1,.72,.36),.5,0,9); ledsoft=mat('ledsoft',(1,.70,.36),.5,0,4.5); sign=mat('sign',(1,.84,.58),.5,0,5); wood=mat('wood',(.20,.11,.055),.45); ceil=mat('ceil',(.42,.30,.19),.8)
 def mesh(name,v,f,m,smooth=False):
     d=bpy.data.meshes.new(name); d.from_pydata(v,[],f); o=bpy.data.objects.new(name,d); C.objects.link(o); d.materials.append(m)
     if smooth:
@@ -120,15 +120,15 @@ for s in(-1,1):
         # gold hem
         mesh('hem',[(x,y-.002,z) for x,y,z in vv[(nv-1)*(nu+1):]],[(i,i+1,nu+2+i,nu+1+i) for i in range(nu)],gold,True)
         tube([(s*gx,.26,1.90),(s*gx,.26,1.945)],.003,gold)
-# round stage the outfit stands on: 2.8 m from the camera, 7 cm high, light strip under its edge
+# round stage the outfit stands on: 4 m from the camera, 7 cm high, light strip under its edge
 stage=mat('stage',(.60,.47,.34),.32,0,0,2.2)
-bpy.ops.mesh.primitive_cylinder_add(vertices=160,radius=.70,depth=.052,location=(0,-2.8,.044)); o=bpy.context.object; o.data.materials.append(stage)
+bpy.ops.mesh.primitive_cylinder_add(vertices=160,radius=.66,depth=.052,location=(0,-7.1,.044)); o=bpy.context.object; o.data.materials.append(stage)
 b=o.modifiers.new('b','BEVEL'); b.width=.008; b.segments=3; b.limit_method='ANGLE'
 bpy.ops.object.shade_auto_smooth()
-tube([(.70*math.cos(a),-2.8+.70*math.sin(a),.074-.012) for a in [math.pi*2*i/160 for i in range(160)]],.004,gold,True)
-tube([(.665*math.cos(a),-2.8+.665*math.sin(a),.010) for a in [math.pi*2*i/160 for i in range(160)]],.009,led,True)
+tube([(.66*math.cos(a),-7.1+.66*math.sin(a),.074-.012) for a in [math.pi*2*i/160 for i in range(160)]],.004,gold,True)
+tube([(.625*math.cos(a),-7.1+.625*math.sin(a),.010) for a in [math.pi*2*i/160 for i in range(160)]],.009,led,True)
 # floor, ceiling, side
-box(-4,4,-6,1,-.05,0,floor); box(-4,4,-6,1,H,H+.05,ceil)
+box(-6,6,-14,1,-.05,0,floor); box(-6,6,-14,1,H,H+.05,ceil)
 for x in(-1.55,1.55):
     box(x-.03,x+.03,-4,0,H-.10,H,wood); 
 for y in(-.35,-1.3,-2.3):
@@ -137,18 +137,19 @@ for y in(-.35,-1.3,-2.3):
         l=bpy.data.lights.new('s','SPOT'); l.energy=70; l.spot_size=1.1; l.spot_blend=.8; l.shadow_soft_size=.06; l.color=(1,.80,.58); o=bpy.data.objects.new('s',l); o.location=(x,y,H-.03); C.objects.link(o)
 tube([(-.92,-.03,H-.22),(.92,-.03,H-.22)],.006,ledsoft)
 # sign
-t=bpy.data.curves.new('sign','FONT'); t.body='ALVAX'; t.font=bpy.data.fonts.load('/home/user/untold-india-shorts/tools/real_reel/assets/Poppins-SemiBold.ttf'); t.size=.37; t.extrude=.02; t.align_x='CENTER'; t.space_character=1.28
+t=bpy.data.curves.new('sign','FONT'); t.body='ALVAX'; t.font=bpy.data.fonts.load('/home/user/untold-india-shorts/tools/real_reel/assets/Poppins-SemiBold.ttf'); t.size=.31; t.extrude=.02; t.align_x='CENTER'; t.space_character=1.28
 o=bpy.data.objects.new('sign',t); C.objects.link(o); o.location=(.04,-.05,2.97); o.rotation_euler=(math.pi/2,0,0); t.materials.append(sign)
 l=bpy.data.lights.new('sg','AREA'); l.energy=1.0; l.size=1.4; l.size_y=.1; l.shape='RECTANGLE'; l.color=(1,.8,.5); o=bpy.data.objects.new('sg',l); o.location=(0,-.15,3.05); o.rotation_euler=(math.pi/2,0,0); C.objects.link(o)
 def area(loc,rot,e,sx,sy,c=(1,.84,.66)):
     l=bpy.data.lights.new('a','AREA'); l.energy=e; l.size=sx; l.size_y=sy; l.shape='RECTANGLE'; l.color=c; o=bpy.data.objects.new('a',l); o.location=loc; o.rotation_euler=rot; o.visible_glossy=False; C.objects.link(o)
-area((0,-3.5,3.4),(math.radians(50),0,0),70,3,1.5)
+area((0,-3.5,3.4),(math.radians(50),0,0),34,3,1.5)
+area((0,-7.4,3.6),(0,0,0),46,1.4,1.4)  # light over the stage
 area((0,.15,2.6),(math.radians(-8),0,0),14,.9,.2)
 # camera
-c=bpy.data.cameras.new('c'); cam=bpy.data.objects.new('c',c); C.objects.link(cam); cam.location=(0,-5.6,1.15); cam.rotation_euler=(math.radians(90),0,0); c.sensor_fit='VERTICAL'; c.sensor_height=36; c.lens=31.9; c.shift_y=0.0
+c=bpy.data.cameras.new('c'); cam=bpy.data.objects.new('c',c); C.objects.link(cam); cam.location=(0,-11.1,1.15); cam.rotation_euler=(math.radians(90),0,0); c.sensor_fit='VERTICAL'; c.sensor_height=36; c.lens=55.9; c.shift_y=-140/1920
 S.camera=cam
 w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.9,.7,.5,1); w.node_tree.nodes['Background'].inputs[1].default_value=.12
 S.render.engine='CYCLES'; S.cycles.device='CPU'; S.cycles.samples=int(sys.argv[2]); S.cycles.use_denoising=True; S.cycles.max_bounces=6
 S.render.resolution_x=1080; S.render.resolution_y=1920; S.render.resolution_percentage=int(sys.argv[3]); S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast' if 'AgX - Medium High Contrast' in [l.name for l in []] else 'None'
-S.view_settings.exposure=-.25
+S.view_settings.exposure=-.45
 S.render.filepath=sys.argv[1]; bpy.ops.render.render(write_still=True)

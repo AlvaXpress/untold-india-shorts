@@ -19,14 +19,16 @@ import edit
 import gold
 from gold import FPS, H, SANS, W, ease, font, pop, pre, put
 
-FLOOR, TALL, BOX_W, BOX_H, LOW = 1625, 1040, 1080, 1230, 130  # where the feet stand (the middle of the round stage), height of an outfit, size of the outfit layer and its room below the feet
+FLOOR, TALL, BOX_W, BOX_H, LOW = 1625, 1230, 1080, 1420, 130  # where the feet stand (the middle of the round stage), height of an outfit, size of the outfit layer and its room below the feet
 YELLOW = (255, 200, 60)
 S, SRC, OUT = {}, None, None
 
 
 @functools.lru_cache(None)
 def shop():
-    return np.array(Image.open(gold.A / "boutique.jpg").convert("RGB").resize((W, H), Image.LANCZOS))
+    f = np.array(Image.open(gold.A / "boutique.jpg").convert("RGB").resize((W, H), Image.LANCZOS))
+    keep = np.interp(np.arange(H), (1380, 1520), (0, 1))[:, None, None]  # the room behind is a little out of focus, the stage is sharp
+    return (f * keep + cv2.GaussianBlur(f, (0, 0), 2.6) * (1 - keep)).astype(np.uint8)
 
 
 @functools.lru_cache(None)
@@ -40,21 +42,26 @@ def outfit(k, big=1):
     m = np.clip((m.astype(np.float32) - 40) * 255 / 190, 0, 255).astype(np.uint8)
     m = cv2.erode(m, np.ones((3, 3), np.uint8))  # leaves the old background outside
     ys, xs = np.where(m > 128)
-    q = big * TALL / (ys.max() - ys.min())
-    top = m[ys.min():ys.min() + (ys.max() - ys.min()) // 12]  # stands on the middle of the neck
+    q = big * min(TALL / (ys.max() - ys.min()), 1050 / (xs.max() - xs.min()))  # as big as the screen allows
+    top = m[ys.min():ys.min() + (ys.max() - ys.min()) // 12]
     cx = np.where(top > 128)[1].mean()
+    light = np.percentile(im[m > 200].max(1), 97)
+    im = np.clip(im * float(np.clip(238 / light, 1, 1.14)), 0, 255).astype(np.uint8)  # an even, bright light; the colour itself stays the same
+    # stands on the middle of the neck, moved only as far as a wide skirt or dupatta needs to stay on the screen
+    side = big * BOX_W / 2 / q - big * 12 / q
+    middle = min(max(cx, xs.max() - side), xs.min() + side)
     a = np.dstack([edit.sharpen(im), m]).astype(np.float32)
     a[..., :3] *= a[..., 3:] / 255
     small = cv2.resize(a, None, fx=q, fy=q, interpolation=cv2.INTER_AREA if q < 1 else cv2.INTER_CUBIC)
-    move = np.float32([[1, 0, big * BOX_W / 2 - cx * q], [0, 1, big * (BOX_H - LOW + v.get("rest", 0)) - ys.max() * q]])
+    move = np.float32([[1, 0, big * BOX_W / 2 - middle * q], [0, 1, big * (BOX_H - LOW + v.get("rest", 0)) - ys.max() * q]])
     return np.clip(cv2.warpAffine(small, move, (big * BOX_W, big * BOX_H), flags=cv2.INTER_LINEAR), 0, 255).astype(np.uint8)
 
 
 @functools.lru_cache(None)
 def field():
     y, x = np.mgrid[0:BOX_H, 0:BOX_W].astype(np.float32)
-    low = np.clip((y - 330) / (BOX_H - 330), 0, 1) ** 1.6
-    return x, y, low * (1 - np.clip((y - 900) / 170, 0, 1) ** 2 * (3 - 2 * np.clip((y - 900) / 170, 0, 1)))  # feet and hem stay still on the stage
+    low = np.clip((y - 400) / (BOX_H - 400), 0, 1) ** 1.6
+    return x, y, low * (1 - np.clip((y - 1080) / 170, 0, 1) ** 2 * (3 - 2 * np.clip((y - 1080) / 170, 0, 1)))  # feet and hem stay still on the stage
 
 
 def hung(k, t):
@@ -154,7 +161,7 @@ def detail(n, crop, t):
     h, w = im.shape[:2]
     q = W / w * (1 + .12 * t)
     f = cv2.warpAffine(im, np.float32([[q, 0, (W - w * q) / 2], [0, q, (H - h * q) * .42]]), (W, H), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
-    dark = np.interp(np.arange(H), (1120, 1330, 1500, 1720), (1, .62, .62, .85))[:, None, None]
+    dark = np.interp(np.arange(H), (1330, 1500, 1640, 1800), (1, .66, .66, .8))[:, None, None]
     return cv2.multiply(f, np.repeat(np.repeat(dark, W, 1), 3, 2).astype(np.float32), dtype=cv2.CV_8U)
 
 
@@ -167,7 +174,7 @@ def near(k, t):
     w *= 1 - .10 * t
     o = outfit(k, 2)
     q = W / (w * BOX_W)  # zoom of the whole room, so the floor and the stage stay under the outfit
-    top = min(H * .42 - (FLOOR - BOX_H + LOW + y * 1160) * q, 0)
+    top = min(H * .42 - (FLOOR - BOX_H + LOW + y * 1350) * q, 0)
     top = max(top, H - H * q)
     left = min(0, max(W - W * q, W / 2 - x * W * q))
     f = cv2.warpAffine(ground(k), np.float32([[q, 0, left], [0, q, top]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
@@ -192,36 +199,48 @@ def scene(t):
 
 @functools.lru_cache(None)
 def letter(ch, size, fill):
-    return gold.text(ch, SANS, size, fill, 0, 940, True)
+    return gold.text(ch, gold.ITALIC, size, fill, 0, 940, True)
 
 
-def word(f, k, u):
-    """The letters tumble in from all sides, some in yellow, and settle into the outfit's name."""
-    w, size = S["looks"][k]["word"], 128
-    fnt = font(SANS, size)
-    x, rng = (W - fnt.getlength(w)) / 2, np.random.default_rng(k + 11)
+def word(f, k, u, close):
+    """Small serif words beside the outfit, never on it: the letters fly in and settle on the left, number above, colour below. In a close-up one line at the bottom."""
+    v, size = S["looks"][k], 78
+    if close:
+        put(f, gold.text(v["colour"], gold.ITALIC, 84, (255, 255, 255), 0, 980, True), W / 2, 1535, 1, 0, 1)
+        return
     out = 1 - ease((u - S["each"] + .16) / .16)
+    put(f, gold.text(str(k + 1), gold.SERIF, 150, YELLOW, 0, 940, True), 112, 480, .7 + .3 * pop(u / .3), 0, out)
+    w, fnt = v["word"], font(gold.ITALIC, size)
+    size = round(size * min(1, 285 / fnt.getlength(w)))
+    fnt = font(gold.ITALIC, size)
+    x, rng = 56, np.random.default_rng(k + 11)
     for i, ch in enumerate(w):
         adv = fnt.getlength(ch)
-        a, r, spin, big = rng.random() * 6.28, 520 + 420 * rng.random(), rng.uniform(-260, 260), rng.uniform(.8, 1.35)
-        e = ease((u - .10 - .045 * i) / .62)
+        a, r, spin, big = rng.random() * 6.28, 420 + 320 * rng.random(), rng.uniform(-220, 220), rng.uniform(.9, 1.5)
+        e = ease((u - .06 - .04 * i) / .55)
         go = 1 - e
-        gx, gy = x + adv / 2 + np.cos(a) * r * go, 1330 + np.sin(a) * r * .75 * go
-        fly = letter(ch, size, YELLOW if rng.random() < .4 else (255, 255, 255))
-        put(f, fly, gx, gy, 1 + (big - 1) * go, spin * go, min(1, go * 3) * out * ease((u - .04) / .12))
-        put(f, letter(ch, size, (255, 255, 255)), gx, gy, 1 + (big - 1) * go, spin * go, (1 - min(1, go * 3)) * out)
+        put(f, letter(ch, size, YELLOW if rng.random() < .4 * (go > .02) else (255, 255, 255)), x + adv / 2 + np.cos(a) * r * go, 612 + np.sin(a) * r * go, 1 + (big - 1) * go, spin * go, out * ease((u - .04) / .12))
         x += adv
-    put(f, gold.pill(S["looks"][k]["colour"].upper(), True, False, 36), W / 2, 1455, pop((u - .7) / .3), 0, ease((u - .7) / .12) * out)
+    for i, row in enumerate(rows(v["colour"])):
+        im = gold.text(row, SANS, 34, YELLOW, 1, 940, True)
+        put(f, im, 56 + font(SANS, 34).getlength(row) / 2 + len(row) / 2, 688 + 44 * i, 1, 0, ease((u - .5) / .2) * out)
+
+
+@functools.lru_cache(None)
+def rows(words):
+    """The colour name in short lines that fit beside the outfit."""
+    out, f = [""], font(SANS, 34)
+    for w in words.split():
+        if out[-1] and f.getlength(out[-1] + " " + w) > 250:
+            out.append(w)
+        else:
+            out[-1] = (out[-1] + " " + w).strip()
+    return out
 
 
 @functools.lru_cache(None)
 def label(words):
-    f = font(SANS, 46)
-    im = Image.new("RGBA", (int(f.getlength(words)) + 72, 92))
-    d = ImageDraw.Draw(im)
-    d.rounded_rectangle([0, 0, im.width - 1, 91], 18, fill=(12, 8, 6, 235))
-    d.text((36, 46), words, font=f, fill="white", anchor="lm")
-    return pre(im)
+    return gold.text(words, gold.SERIF, 56, (255, 255, 255), 0, 980, True)
 
 
 def draw(i):
@@ -236,10 +255,9 @@ def draw(i):
     else:
         f = scene(t)
     if t < last:
-        word(f, k, t - k * S["each"])
-        put(f, label(S["label"]), W / 2, 232, pop(t / .3 + .4))
-        if u < cut:
-            put(f, gold.text(str(k + 1), SANS, 150, YELLOW, 0, 940, True), 150, 770, .7 + .3 * pop((t - k * S["each"]) / .3))
+        word(f, k, u, u >= cut and bool(S.get("near")))
+        if u < cut or not S.get("near"):
+            put(f, label(S["label"]), W / 2, 215, pop(t / .3 + .4))
     else:
         u = t - last
         f = cv2.convertScaleAbs(f, alpha=1 - .45 * ease(u / .4))

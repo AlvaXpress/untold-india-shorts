@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path("content/alvaxreal")
 SLOTS = {"am": (11 * 60, 12 * 60 + 30), "pm": (17 * 60, 19 * 60 + 30)}  # India time, the poster's own windows
-LOOK = "-stage"  # part of the ready tag of boutique reels: change it when the shop itself changes, and all waiting ones are made again
+LOOK = "-big"  # part of the ready tag of boutique reels: change it when the shop itself changes, and all waiting ones are made again
 ASSETS = ("reel.mp4", "cover.jpg", "caption.txt")
 
 
