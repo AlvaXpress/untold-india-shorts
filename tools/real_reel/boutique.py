@@ -1,4 +1,4 @@
-"""Boutique reel: one fixed shop scene with the glowing ALVAX sign; a mannequin changes outfit on the beat behind a line of light.
+"""Boutique reel: one fixed shop scene with the AlvaX logo on the wall; a mannequin changes outfit on the beat behind a line of light.
 
   python tools/real_reel/boutique.py content/alvaxreal/queue/<id>/shop.json <out folder>      (add stills=0.5,7 for pictures only)
 The outfits are the shop's own mannequin photos, cut out with the masks saved next to shop.json (mask<N>.png) and never redrawn: they only
@@ -21,6 +21,8 @@ from gold import FPS, H, SANS, W, ease, font, pop, pre, put
 
 FLOOR, TALL, BOX_W, BOX_H, LOW = 1625, 1230, 1080, 1420, 130  # where the feet stand (the middle of the round stage), height of an outfit, size of the outfit layer and its room below the feet
 YELLOW = (255, 200, 60)
+SIGN = 800, 392, 122  # middle and half width of the logo on the wall
+GOLD_ON_WALL = (236, 192, 132), .80  # its colour and strength
 S, SRC, OUT = {}, None, None
 
 
@@ -28,7 +30,21 @@ S, SRC, OUT = {}, None, None
 def shop():
     f = np.array(Image.open(gold.A / "boutique.jpg").convert("RGB").resize((W, H), Image.LANCZOS))
     keep = np.interp(np.arange(H), (1380, 1520), (0, 1))[:, None, None]  # the room behind is a little out of focus, the stage is sharp
-    return (f * keep + cv2.GaussianBlur(f, (0, 0), 2.6) * (1 - keep)).astype(np.uint8)
+    f = (f * keep + cv2.GaussianBlur(f, (0, 0), 2.6) * (1 - keep)).astype(np.uint8)
+    # the owner's logo, small and in the wall's own gold: the same drawing without its white disc, slightly raised, lit by the wall lamp
+    x, y, r = SIGN
+    im = np.array(logo(2 * r)).astype(np.float32)
+    line = np.clip((np.abs(np.float32([254, 247, 241]) - im[..., :3]).max(-1) - 10) / 120, 0, 1) ** .8 * im[..., 3] / 255
+    lines = np.zeros((H, W), np.float32)
+    lines[y - r:y + r, x - r:x + r] = line
+    under = cv2.GaussianBlur(np.roll(lines, (3, 2), (0, 1)), (0, 0), 1.8)[..., None]
+    f = f * (1 - .45 * under)
+    k = GOLD_ON_WALL[1] * lines[..., None]
+    return np.clip(f * (1 - k) + np.float32(GOLD_ON_WALL[0]) * k, 0, 255).astype(np.uint8)
+
+
+def logo(size):
+    return Image.open(gold.A / "alvax-logo-badge.png").convert("RGBA").resize((size, size), Image.LANCZOS)
 
 
 @functools.lru_cache(None)
@@ -262,8 +278,7 @@ def draw(i):
     else:
         u = t - last
         f = cv2.convertScaleAbs(f, alpha=1 - .45 * ease(u / .4))
-        logo = Image.open(gold.A / "alvax-logo-badge.png").convert("RGBA").resize((280, 280), Image.LANCZOS)
-        put(f, pre(logo), W / 2, 760, pop(u / .4))
+        put(f, pre(logo(460)), W / 2, 705, pop(u / .4))
         put(f, gold.text("visit alvax.in", SANS, 104, (255, 255, 255), 0, 940, True), W / 2, 1010, 1, 0, ease((u - .15) / .3))
         put(f, gold.text("follow @alvax.in", SANS, 66, YELLOW, 0, 940, True), W / 2, 1130, 1, 0, ease((u - .3) / .3))
     return f.tobytes()
