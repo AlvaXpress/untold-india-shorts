@@ -209,11 +209,11 @@ def word(f, k, u, close):
         put(f, gold.text(v["colour"], gold.ITALIC, 84, (255, 255, 255), 0, 980, True), W / 2, 1535, 1, 0, 1)
         return
     out = 1 - ease((u - S["each"] + .16) / .16)
-    put(f, gold.text(str(k + 1), gold.SERIF, 150, YELLOW, 0, 940, True), 112, 480, .7 + .3 * pop(u / .3), 0, out)
+    put(f, gold.text(str(k + 1), gold.SERIF, 150, YELLOW, 0, 940, True), 140, 480, .7 + .3 * pop(u / .3), 0, out)
     w, fnt = v["word"], font(gold.ITALIC, size)
-    size = round(size * min(1, 285 / fnt.getlength(w)))
+    size = round(size * min(1, 255 / fnt.getlength(w)))
     fnt = font(gold.ITALIC, size)
-    x, rng = 56, np.random.default_rng(k + 11)
+    x, rng = 88, np.random.default_rng(k + 11)
     for i, ch in enumerate(w):
         adv = fnt.getlength(ch)
         a, r, spin, big = rng.random() * 6.28, 420 + 320 * rng.random(), rng.uniform(-220, 220), rng.uniform(.9, 1.5)
@@ -223,7 +223,7 @@ def word(f, k, u, close):
         x += adv
     for i, row in enumerate(rows(v["colour"])):
         im = gold.text(row, SANS, 34, YELLOW, 1, 940, True)
-        put(f, im, 56 + font(SANS, 34).getlength(row) / 2 + len(row) / 2, 688 + 44 * i, 1, 0, ease((u - .5) / .2) * out)
+        put(f, im, 88 + font(SANS, 34).getlength(row) / 2 + len(row) / 2, 688 + 44 * i, 1, 0, ease((u - .5) / .2) * out)
 
 
 @functools.lru_cache(None)
@@ -231,7 +231,7 @@ def rows(words):
     """The colour name in short lines that fit beside the outfit."""
     out, f = [""], font(SANS, 34)
     for w in words.split():
-        if out[-1] and f.getlength(out[-1] + " " + w) > 250:
+        if out[-1] and f.getlength(out[-1] + " " + w) > 225:
             out.append(w)
         else:
             out[-1] = (out[-1] + " " + w).strip()
