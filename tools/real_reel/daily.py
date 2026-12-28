@@ -96,10 +96,21 @@ def save(words):
     sh("git", "push", "-q")
 
 
+def small_cover(f):
+    """The store takes covers up to about 1 MB."""
+    from PIL import Image
+    im = Image.open(f).convert("RGB")
+    for q in (92, 88, 84, 80, 75, 70):
+        if f.stat().st_size <= 900_000:
+            return
+        im.save(f, quality=q, optimize=True)
+
+
 def load(day, slot, d):
     tag, tmp = f"alvaxfacts-{day}-{slot}-{d.name}", Path("load") / d.name
     make(d)
     gh("release", "download", ready(d), "-D", str(tmp))
+    small_cover(tmp / "cover.jpg")
     gh("release", "create", tag, *[str(tmp / a) for a in ASSETS], "--prerelease", "--title", f"@alvax.in {slot} reel {day}: {d.name}", "--notes", "Posted by alvaxpress-autopost alvax-facts-post.yml")
     (ROOT / "done").mkdir(exist_ok=True)
     sh("git", "mv", str(d), str(ROOT / "done"))
