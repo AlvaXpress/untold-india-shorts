@@ -2,6 +2,7 @@
 
   python tools/facts_reel/pick.py releases.json [story folder asked for by hand]   -> lines for $GITHUB_OUTPUT
 releases.json = the repo's releases from the GitHub API. Order of choice:
+  0. a timer before 8 AM Dubai (GitHub runs them hours late, so an evening one can land after midnight) -> nothing
   1. a reel already went out today (ig-posted.txt marker, Dubai date)      -> nothing
   2. a finished cartoon, release cartoon-YYYYMMDD-<id>, dated today or before, not posted yet -> post it, make nothing
   3. a true story made today or yesterday that is not posted yet           -> post it, make nothing
@@ -20,7 +21,7 @@ MARKER = "ig-posted.txt"
 QUEUE = Path("content/facts/queue")
 
 
-def choose(releases, now, want=""):
+def choose(releases, now, want="", timer=False):
     day = now.astimezone(DUBAI).strftime("%Y%m%d")
     before = (now.astimezone(DUBAI) - timedelta(days=1)).strftime("%Y%m%d")
 
@@ -28,6 +29,8 @@ def choose(releases, now, want=""):
         return {"make": "1", "kind": "facts", "id": i, "tag": f"facts-{day}-{i}"}
     if want:  # started by hand for one story: no other rule applies
         return story(want)
+    if timer and now.astimezone(DUBAI).hour < 8:
+        return {"why": "a late timer before 8 AM Dubai; today's reel waits for the morning"}
     cartoons, facts = [], []
     for r in releases:
         a = {x["name"]: x for x in r["assets"]}
@@ -61,7 +64,8 @@ def choose(releases, now, want=""):
 
 
 if __name__ == "__main__":
-    out = choose(json.loads(Path(sys.argv[1]).read_text()), datetime.now(timezone.utc), sys.argv[2] if len(sys.argv) > 2 else "")
+    out = choose(json.loads(Path(sys.argv[1]).read_text()), datetime.now(timezone.utc), sys.argv[2] if len(sys.argv) > 2 else "",
+                 os.environ.get("GITHUB_EVENT_NAME") == "schedule")
     print("Today's choice:", out, file=sys.stderr)
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:
