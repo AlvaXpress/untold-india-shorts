@@ -3,8 +3,8 @@
 Queue: content/alvaxreal/queue/<NNN-id>/ with reel.json + gold.json (design reel) or shop.json (boutique reel); a hold.txt keeps a folder waiting.
 1. ready: every queued reel that has no "alvaxready-<id>" release yet is made and checked, so spare reels wait ahead of time (done last in a run).
 2. load: today's am and pm slot each get the next ready reel as release alvaxfacts-<India date>-<slot>-<id>; the folder moves to done/.
-   Evening = the ALVAX boutique (shop.json: one product in all its colours, desmon 28 Dec 2026), morning = the changing formats (gold.json);
-   if one kind has run out, the other kind fills the slot. swap.txt ("<India date> <slot> <id>") changes a loaded reel before it is posted.
+   Both slots = the ALVAX boutique (shop.json), nothing else (desmon 28 Dec 2026: "morning and evening will be this format only").
+   Folders with only gold.json stay unused. swap.txt ("<India date> <slot> <id>") changes a loaded reel before it is posted.
 3. start: near a slot, the poster in alvaxpress-autopost is started for it (it waits for the slot and never posts a reel twice).
 """
 import json
@@ -45,7 +45,7 @@ def new_music(d):
 
 
 def waiting():
-    return [d for d in sorted((ROOT / "queue").iterdir()) if ((d / "gold.json").exists() or (d / "shop.json").exists()) and not (d / "hold.txt").exists()]
+    return [d for d in sorted((ROOT / "queue").iterdir()) if (d / "shop.json").exists() and not (d / "hold.txt").exists()]
 
 
 def check(out):
@@ -136,8 +136,7 @@ def main():
             continue
         tag = next((t for t in tags if t.startswith(f"alvaxfacts-{day}-{slot}-")), None)
         if not tag:
-            kind = "shop.json" if slot == "pm" else "gold.json"
-            d = next(iter(sorted(waiting(), key=lambda d: (not (d / kind).exists(), d.name))), None)
+            d = next(iter(waiting()), None)
             if not d:
                 empty.append(slot)
                 continue
@@ -148,10 +147,8 @@ def main():
                env={**os.environ, "GH_TOKEN": os.environ["AUTOPOST_TOKEN"]})
             print("poster started for", tag, flush=True)
     spares()  # after today's slots, so making spare reels never delays a post
-    for kind in ("shop.json", "gold.json"):
-        left = sum((d / kind).exists() for d in waiting())
-        if left < 3:
-            print(f"::warning::only {left} spare {kind} reels left in {ROOT}/queue")
+    if len(waiting()) < 6:
+        print(f"::warning::only {len(waiting())} spare reels left in {ROOT}/queue")
     if empty:
         raise SystemExit(f"::error::no reel left for today's {' and '.join(empty)} slot")
 
