@@ -240,7 +240,8 @@ def rows(words):
 
 @functools.lru_cache(None)
 def label(words):
-    return gold.text(words, gold.SERIF, 56, (255, 255, 255), 0, 980, True)
+    size = int(56 * min(1, 880 / font(gold.SERIF, 56).getlength(words)))  # long lines keep clear of the edges
+    return gold.text(words, gold.SERIF, size, (255, 255, 255), 0, 980, True)
 
 
 def draw(i):
