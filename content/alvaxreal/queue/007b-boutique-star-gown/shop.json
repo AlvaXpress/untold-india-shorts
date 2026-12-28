@@ -1,0 +1,89 @@
+{
+ "song": "bgm.mp3",
+ "cover": 1.7,
+ "bpm": 96,
+ "beats": 8,
+ "near": 4,
+ "label": "Ek gown, 6 khoobiyan. Number likho",
+ "close": [
+  [
+   0.5,
+   0.33,
+   0.5
+  ]
+ ],
+ "looks": [
+  {
+   "photo": 8,
+   "word": "Gown",
+   "colour": "Salsa silk",
+   "close": [
+    0.5,
+    0.34,
+    0.5
+   ]
+  },
+  {
+   "photo": 8,
+   "word": "Neckline",
+   "colour": "Sweetheart cut",
+   "detail": {
+    "photo": 2,
+    "crop": [
+     0.32,
+     0.22,
+     0.44
+    ]
+   }
+  },
+  {
+   "photo": 8,
+   "word": "Kadhai",
+   "colour": "Thread aur stone",
+   "detail": {
+    "photo": 5,
+    "crop": [
+     0.4,
+     0.3,
+     0.4
+    ]
+   }
+  },
+  {
+   "photo": 7,
+   "word": "Back",
+   "colour": "Dori ke saath",
+   "close": [
+    0.5,
+    0.32,
+    0.48
+   ]
+  },
+  {
+   "photo": 8,
+   "word": "Dupatta",
+   "colour": "Kaam wali kinari",
+   "detail": {
+    "photo": 5,
+    "crop": [
+     0.12,
+     0.42,
+     0.4
+    ]
+   }
+  },
+  {
+   "photo": 8,
+   "word": "Ghera",
+   "colour": "4.5 metre",
+   "detail": {
+    "photo": 6,
+    "crop": [
+     0.36,
+     0.28,
+     0.5
+    ]
+   }
+  }
+ ]
+}

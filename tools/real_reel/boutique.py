@@ -106,9 +106,36 @@ def far(z):
     return cv2.resize(cv2.GaussianBlur(im, (0, 0), 7), (W, H), interpolation=cv2.INTER_CUBIC)
 
 
+@functools.lru_cache(16)
+def part_of(n, crop):
+    """Part of a shop photo that fills the screen: left, top and width as fractions of the photo."""
+    f = OUT / f"photo{n}_x4.png"
+    im = np.array(Image.open(f if f.exists() else OUT / f"photo{n}.png").convert("RGB"))
+    ph, pw = im.shape[:2]
+    x, y, w = round(crop[0] * pw), round(crop[1] * ph), round(crop[2] * pw)
+    h = round(w * H / W)
+    if x + w > pw + 1 or y + h > ph + 1:
+        raise SystemExit(f"photo {n}: crop {crop} runs past the photo")
+    im = im[y:y + h, x:x + w]
+    k = 1.14 * W / im.shape[1]
+    return edit.sharpen(cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_LANCZOS4))
+
+
+def detail(n, crop, t):
+    im = part_of(n, crop)
+    h, w = im.shape[:2]
+    q = W / w * (1 + .12 * t)
+    f = cv2.warpAffine(im, np.float32([[q, 0, (W - w * q) / 2], [0, q, (H - h * q) * .42]]), (W, H), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
+    dark = np.interp(np.arange(H), (1120, 1330, 1500, 1720), (1, .62, .62, .85))[:, None, None]
+    return cv2.multiply(f, np.repeat(np.repeat(dark, W, 1), 3, 2).astype(np.float32), dtype=cv2.CV_8U)
+
+
 def near(k, t):
     """Close-up of the same outfit for the last beats of its turn, with a slow push in. t runs from 0 to 1."""
-    x, y, w = S["close"][k % len(S["close"])]  # middle and width of what is shown, as fractions of the outfit layer
+    v = S["looks"][k]
+    if "detail" in v:  # a real detail photo of the same product fills the screen
+        return detail(v["detail"]["photo"], tuple(v["detail"]["crop"]), t)
+    x, y, w = v.get("close") or S["close"][k % len(S["close"])]  # middle and width of what is shown, as fractions of the outfit layer
     w *= 1 - .10 * t
     o = outfit(k, 2)
     q = W / (w * o.shape[1])
@@ -215,7 +242,7 @@ def main():
     gold.LOOK.update(text=[255, 255, 255], accent=list(YELLOW), ink=[40, 22, 6])
     gold.GOLD = YELLOW
     S["each"] = 60 / S["bpm"] * S["beats"]
-    for n in sorted({v["photo"] for v in S["looks"]}):
+    for n in sorted({v["photo"] for v in S["looks"]} | {v["detail"]["photo"] for v in S["looks"] if "detail" in v}):
         edit.picture(story, {"photo": n, "crop": [0, 0, 1]}, OUT)
     total = S["each"] * len(S["looks"]) + 3.2
     if sys.argv[-1].startswith("stills="):

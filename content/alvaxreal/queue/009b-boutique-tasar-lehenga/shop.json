@@ -1,0 +1,80 @@
+{
+ "song": "bgm.mp3",
+ "cover": 1.7,
+ "bpm": 136,
+ "beats": 12,
+ "near": 6,
+ "label": "Ek lehenga, 6 khoobiyan. Number likho",
+ "close": [
+  [
+   0.5,
+   0.5,
+   0.5
+  ]
+ ],
+ "looks": [
+  {
+   "photo": 0,
+   "word": "Lehenga",
+   "colour": "Off white",
+   "close": [
+    0.5,
+    0.5,
+    0.62
+   ]
+  },
+  {
+   "photo": 3,
+   "word": "Dupatta",
+   "colour": "Carika silk",
+   "detail": {
+    "photo": 4,
+    "crop": [
+     0.3,
+     0.3,
+     0.45
+    ]
+   }
+  },
+  {
+   "photo": 2,
+   "word": "Border",
+   "colour": "Zari bunai",
+   "close": [
+    0.42,
+    0.66,
+    0.46
+   ]
+  },
+  {
+   "photo": 5,
+   "word": "Back",
+   "colour": "Peeche se bhi",
+   "close": [
+    0.5,
+    0.42,
+    0.5
+   ]
+  },
+  {
+   "photo": 1,
+   "word": "Print",
+   "colour": "Foil ka kaam",
+   "close": [
+    0.6,
+    0.36,
+    0.4
+   ]
+  },
+  {
+   "photo": 3,
+   "word": "Ghera",
+   "colour": "4 metre",
+   "close": [
+    0.42,
+    0.62,
+    0.6
+   ]
+  }
+ ]
+}

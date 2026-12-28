@@ -1,0 +1,105 @@
+{
+ "song": "bgm.mp3",
+ "cover": 1.7,
+ "bpm": 122,
+ "beats": 8,
+ "near": 4,
+ "label": "Ek anarkali, 7 khoobiyan. Number likho",
+ "close": [
+  [
+   0.5,
+   0.33,
+   0.5
+  ]
+ ],
+ "looks": [
+  {
+   "photo": 0,
+   "word": "Anarkali",
+   "colour": "Gulabi shades",
+   "close": [
+    0.5,
+    0.45,
+    0.55
+   ]
+  },
+  {
+   "photo": 1,
+   "word": "Gala",
+   "colour": "Sequence kinari",
+   "detail": {
+    "photo": 4,
+    "crop": [
+     0.5,
+     0.14,
+     0.42
+    ]
+   }
+  },
+  {
+   "photo": 0,
+   "word": "Aasteen",
+   "colour": "Full sleeves",
+   "detail": {
+    "photo": 4,
+    "crop": [
+     0.2,
+     0.26,
+     0.36
+    ]
+   }
+  },
+  {
+   "photo": 1,
+   "word": "Border",
+   "colour": "Bhaari kadhai",
+   "detail": {
+    "photo": 2,
+    "crop": [
+     0.1,
+     0.5,
+     0.37
+    ]
+   }
+  },
+  {
+   "photo": 0,
+   "word": "Dupatta",
+   "colour": "Faux georgette",
+   "detail": {
+    "photo": 3,
+    "crop": [
+     0.55,
+     0.42,
+     0.42
+    ]
+   }
+  },
+  {
+   "photo": 1,
+   "word": "Butti",
+   "colour": "Chamak wali",
+   "detail": {
+    "photo": 3,
+    "crop": [
+     0.28,
+     0.25,
+     0.4
+    ]
+   }
+  },
+  {
+   "photo": 0,
+   "word": "Ghera",
+   "colour": "3.5 metre",
+   "detail": {
+    "photo": 2,
+    "crop": [
+     0.08,
+     0.18,
+     0.6
+    ]
+   }
+  }
+ ]
+}

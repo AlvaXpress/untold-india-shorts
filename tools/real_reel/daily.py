@@ -90,10 +90,9 @@ def load(day, slot, d):
 
 def main():
     tags = releases()
-    for d in waiting()[:8]:
-        if f"alvaxready-{d.name}" not in tags:
-            print("making", d.name, flush=True)
-            make(d)
+    for d in [d for d in waiting() if f"alvaxready-{d.name}" not in tags][:8]:
+        print("making", d.name, flush=True)
+        make(d)
     if os.environ.get("LIVE") != "1":
         return
     swap()
