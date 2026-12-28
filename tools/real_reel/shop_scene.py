@@ -66,6 +66,7 @@ mesh('reveal',[(x,0,z) for x,z in arch]+[(x,D,z) for x,z in arch],[(i,n+i,n+i+1,
 box(-1.2,1.2,D,D+.05,0,3,inner)
 tube([(x*1.012,-.012,z+.006*(z>1)) for x,z in arch],.012,led)
 tube([(x*.985,D-.03,z*.994) for x,z in arch],.008,ledsoft)
+for s in(-1,1): box(min(s*.70,s*XW),max(s*.70,s*XW),-.003,.0,3.2,H,wall)
 # raised frame round the arch
 tube([(x*1.07,-.01,z+.055*(z>1)) for x,z in arch],.012,gold)
 box(-1.05,1.05,.03,.04,2.85,H,wall)
@@ -119,6 +120,13 @@ for s in(-1,1):
         # gold hem
         mesh('hem',[(x,y-.002,z) for x,y,z in vv[(nv-1)*(nu+1):]],[(i,i+1,nu+2+i,nu+1+i) for i in range(nu)],gold,True)
         tube([(s*gx,.26,1.90),(s*gx,.26,1.945)],.003,gold)
+# round stage the outfit stands on: 2.8 m from the camera, 7 cm high, light strip under its edge
+stage=mat('stage',(.60,.47,.34),.32,0,0,2.2)
+bpy.ops.mesh.primitive_cylinder_add(vertices=160,radius=.70,depth=.052,location=(0,-2.8,.044)); o=bpy.context.object; o.data.materials.append(stage)
+b=o.modifiers.new('b','BEVEL'); b.width=.008; b.segments=3; b.limit_method='ANGLE'
+bpy.ops.object.shade_auto_smooth()
+tube([(.70*math.cos(a),-2.8+.70*math.sin(a),.074-.012) for a in [math.pi*2*i/160 for i in range(160)]],.004,gold,True)
+tube([(.665*math.cos(a),-2.8+.665*math.sin(a),.010) for a in [math.pi*2*i/160 for i in range(160)]],.009,led,True)
 # floor, ceiling, side
 box(-4,4,-6,1,-.05,0,floor); box(-4,4,-6,1,H,H+.05,ceil)
 for x in(-1.55,1.55):
@@ -137,7 +145,7 @@ def area(loc,rot,e,sx,sy,c=(1,.84,.66)):
 area((0,-3.5,3.4),(math.radians(50),0,0),70,3,1.5)
 area((0,.15,2.6),(math.radians(-8),0,0),14,.9,.2)
 # camera
-c=bpy.data.cameras.new('c'); cam=bpy.data.objects.new('c',c); C.objects.link(cam); cam.location=(0,-5.6,1.62); cam.rotation_euler=(math.radians(90),0,0); c.sensor_fit='VERTICAL'; c.sensor_height=36; c.lens=36; c.shift_y=0.0
+c=bpy.data.cameras.new('c'); cam=bpy.data.objects.new('c',c); C.objects.link(cam); cam.location=(0,-5.6,1.15); cam.rotation_euler=(math.radians(90),0,0); c.sensor_fit='VERTICAL'; c.sensor_height=36; c.lens=31.9; c.shift_y=0.0
 S.camera=cam
 w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.9,.7,.5,1); w.node_tree.nodes['Background'].inputs[1].default_value=.12
 S.render.engine='CYCLES'; S.cycles.device='CPU'; S.cycles.samples=int(sys.argv[2]); S.cycles.use_denoising=True; S.cycles.max_bounces=6

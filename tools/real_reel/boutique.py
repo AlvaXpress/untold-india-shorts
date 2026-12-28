@@ -19,7 +19,7 @@ import edit
 import gold
 from gold import FPS, H, SANS, W, ease, font, pop, pre, put
 
-FLOOR, TALL, BOX_W, BOX_H = 1590, 1060, 1080, 1180  # where the hem stands, height of an outfit, size of the outfit layer
+FLOOR, TALL, BOX_W, BOX_H, LOW = 1625, 1040, 1080, 1230, 130  # where the feet stand (the middle of the round stage), height of an outfit, size of the outfit layer and its room below the feet
 YELLOW = (255, 200, 60)
 S, SRC, OUT = {}, None, None
 
@@ -31,7 +31,7 @@ def shop():
 
 @functools.lru_cache(None)
 def outfit(k, big=1):
-    """The cut-out outfit on its own layer, premultiplied, hem on the lowest row but 60. big=2 is the sharper copy for close-ups."""
+    """The cut-out outfit on its own layer, premultiplied, hem LOW above the last row. "rest" lowers an outfit whose dupatta trails in front, so the feet and not the dupatta touch the stage. big=2 is the sharper copy for close-ups."""
     v = S["looks"][k]
     f = OUT / f"photo{v['photo']}_x4.png"
     im = np.array(Image.open(f if big > 1 and f.exists() else OUT / f"photo{v['photo']}.png").convert("RGB"))
@@ -46,20 +46,21 @@ def outfit(k, big=1):
     a = np.dstack([edit.sharpen(im), m]).astype(np.float32)
     a[..., :3] *= a[..., 3:] / 255
     small = cv2.resize(a, None, fx=q, fy=q, interpolation=cv2.INTER_AREA if q < 1 else cv2.INTER_CUBIC)
-    move = np.float32([[1, 0, big * BOX_W / 2 - cx * q], [0, 1, big * (BOX_H - 60) - ys.max() * q]])
+    move = np.float32([[1, 0, big * BOX_W / 2 - cx * q], [0, 1, big * (BOX_H - LOW + v.get("rest", 0)) - ys.max() * q]])
     return np.clip(cv2.warpAffine(small, move, (big * BOX_W, big * BOX_H), flags=cv2.INTER_LINEAR), 0, 255).astype(np.uint8)
 
 
 @functools.lru_cache(None)
 def field():
     y, x = np.mgrid[0:BOX_H, 0:BOX_W].astype(np.float32)
-    return x, y, np.clip((y - 330) / (BOX_H - 330), 0, 1) ** 1.6
+    low = np.clip((y - 330) / (BOX_H - 330), 0, 1) ** 1.6
+    return x, y, low * (1 - np.clip((y - 900) / 170, 0, 1) ** 2 * (3 - 2 * np.clip((y - 900) / 170, 0, 1)))  # feet and hem stay still on the stage
 
 
 def hung(k, t):
-    """The outfit swings from the shoulders like cloth on a stand: nothing at the top, a few pixels at the hem."""
+    """The cloth moves a little in the middle; shoulders, feet and hem stand still."""
     x, y, low = field()
-    turn = .012 * np.sin(t * 1.5)
+    turn = .010 * np.sin(t * 1.5) * low
     dx = low * (13 * np.sin(t * 2.6) + 5 * np.sin(t * 4.1 - x / 90)) + (x - BOX_W / 2) * turn
     return cv2.remap(outfit(k), x + dx.astype(np.float32), y + low * 3 * np.sin(t * 5.2 - x / 120).astype(np.float32), cv2.INTER_LINEAR)
 
@@ -98,12 +99,39 @@ def layer(t):
     return mix, light
 
 
-@functools.lru_cache(None)
-def far(z):
-    """The shop out of focus behind a close-up."""
-    w, h = round(W / z), round(H / z)
-    im = cv2.resize(shop()[600:600 + h, (W - w) // 2:(W + w) // 2], (W // 4, H // 4), interpolation=cv2.INTER_AREA)
-    return cv2.resize(cv2.GaussianBlur(im, (0, 0), 7), (W, H), interpolation=cv2.INTER_CUBIC)
+def shadows(f, a):
+    """Darkens the wall behind and, above all, the stage exactly under the feet and the hem, so the outfit stands and never floats."""
+    x0, y0 = (W - BOX_W) // 2, FLOOR - (BOX_H - LOW)
+    foot = np.zeros((H, W), np.float32)
+    solid = a > 90
+    cols = np.where(solid.any(0))[0]
+    base_y = BOX_H - 1 - np.argmax(solid[::-1], 0)  # lowest point of the outfit in every column
+    lift = (BOX_H - LOW) - base_y
+    for x in cols:
+        if lift[x] < 130:
+            y = y0 + base_y[x]
+            foot[y - 16:y + 7, x0 + x] = 1 - lift[x] / 150
+    small = cv2.resize(foot, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
+    wide = cv2.resize(cv2.GaussianBlur(small, (0, 0), 9, sigmaY=5), (W, H)) * 1.5
+    tight = cv2.GaussianBlur(foot, (0, 0), 6, sigmaY=4)
+    low = cols[lift[cols] < 130]
+    pool = np.zeros((H // 4, W // 4), np.float32)
+    mid, half = (x0 + (low.min() + low.max()) / 2) / 4, (low.max() - low.min()) / 8
+    cv2.ellipse(pool, (int(mid) + 4, (FLOOR - 26) // 4), (int(half * 1.02) + 6, int(half * .30) + 4), 0, 0, 360, 1, -1)
+    pool = cv2.resize(cv2.GaussianBlur(pool, (0, 0), 7), (W, H))
+    dark = 1 - np.clip(.72 * np.clip(tight, 0, 1) + .42 * np.clip(wide, 0, 1) + .38 * pool, 0, .86)
+    part = slice(FLOOR - 330, FLOOR + 200)
+    f[part] = (f[part] * dark[part][..., None]).astype(np.uint8)
+    return f
+
+
+@functools.lru_cache(4)
+def ground(k):
+    """The room behind a close-up, with the shadow under this outfit, slightly out of focus."""
+    f = shadows(shop().copy(), outfit(k)[..., 3])
+    soft = cv2.GaussianBlur(f, (0, 0), 4)
+    keep = np.interp(np.arange(H), (1240, 1420), (0, 1))[:, None, None]  # the stage itself stays sharp
+    return (f * keep + soft * (1 - keep)).astype(np.uint8)
 
 
 @functools.lru_cache(16)
@@ -138,34 +166,23 @@ def near(k, t):
     x, y, w = v.get("close") or S["close"][k % len(S["close"])]  # middle and width of what is shown, as fractions of the outfit layer
     w *= 1 - .10 * t
     o = outfit(k, 2)
-    q = W / (w * o.shape[1])
-    m = np.float32([[q, 0, W / 2 - x * o.shape[1] * q], [0, q, H * .42 - y * o.shape[0] * q]])
-    lay = cv2.warpAffine(o, m, (W, H), flags=cv2.INTER_CUBIC if q > 1 else cv2.INTER_AREA)
-    f = cv2.convertScaleAbs(far(1.8), alpha=.86)
+    q = W / (w * BOX_W)  # zoom of the whole room, so the floor and the stage stay under the outfit
+    top = min(H * .42 - (FLOOR - BOX_H + LOW + y * 1160) * q, 0)
+    top = max(top, H - H * q)
+    left = min(0, max(W - W * q, W / 2 - x * W * q))
+    f = cv2.warpAffine(ground(k), np.float32([[q, 0, left], [0, q, top]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    m = np.float32([[q / 2, 0, left], [0, q / 2, top + (FLOOR - BOX_H + LOW) * q]])
+    lay = cv2.warpAffine(o, m, (W, H), flags=cv2.INTER_CUBIC if q > 2 else cv2.INTER_AREA)
     return cv2.add(cv2.multiply(f, cv2.merge([255 - lay[..., 3]] * 3), scale=1 / 255), lay[..., :3])
 
 
 def scene(t):
     f = shop().copy()
     lay, light = layer(t)
-    x0, y0 = (W - BOX_W) // 2, FLOOR - (BOX_H - 60)
+    x0, y0 = (W - BOX_W) // 2, FLOOR - (BOX_H - LOW)
     a = lay[..., 3]
-    # soft shadow on the wall, a dark spot under the hem and a faint mirror image on the polished floor
-    tiny = cv2.GaussianBlur(cv2.resize(a, (BOX_W // 6, BOX_H // 6), interpolation=cv2.INTER_AREA), (0, 0), 7)
-    wall = cv2.resize(tiny, (BOX_W, BOX_H))
+    shadows(f, a)
     part = f[y0:y0 + BOX_H, x0:x0 + BOX_W]
-    dark = np.roll(wall, (14, 34), (0, 1)).astype(np.float32) / 255 * .34
-    dark[BOX_H - 170:] *= np.linspace(1, 0, 170)[:, None]
-    part[:] = (part * (1 - dark[..., None])).astype(np.uint8)
-    foot = np.zeros((H // 4, W // 4), np.uint8)
-    xs = np.where(a[BOX_H - 160:BOX_H - 62].max(0) > 60)[0]
-    cv2.ellipse(foot, ((xs.min() + xs.max()) // 8, (FLOOR - 8) // 4), (int((xs.max() - xs.min()) / 8 * 1.04), 9), 0, 0, 360, 190, -1)
-    foot = cv2.resize(cv2.GaussianBlur(foot, (0, 0), 5), (W, H))[FLOOR - 120:FLOOR + 120].astype(np.float32) / 255 * .75
-    f[FLOOR - 120:FLOOR + 120] = (f[FLOOR - 120:FLOOR + 120] * (1 - foot[..., None])).astype(np.uint8)
-    deep = 300
-    mirror = cv2.GaussianBlur(lay[BOX_H - 60 - deep:BOX_H - 62][::-1], (0, 0), 6).astype(np.float32) * np.linspace(.30, 0, deep - 2)[:, None, None]
-    here = f[FLOOR - 4:FLOOR - 6 + deep]
-    here[:] = np.clip(here * (1 - mirror[..., 3:] / 255) + mirror[..., :3], 0, 255).astype(np.uint8)
     keep = cv2.merge([255 - a] * 3)
     part[:] = cv2.add(cv2.multiply(part, keep, scale=1 / 255), lay[..., :3])
     if light is not None:

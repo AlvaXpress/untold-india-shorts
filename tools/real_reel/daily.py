@@ -1,7 +1,7 @@
 """Two music-only reels a day for @alvax.in (desmon, 27 Dec 2026): "am" posts at 11 AM India, "pm" at 5 PM India. Run by .github/workflows/alvax-reels.yml.
 
 Queue: content/alvaxreal/queue/<NNN-id>/ with reel.json + gold.json (design reel) or shop.json (boutique reel); a hold.txt keeps a folder waiting.
-1. ready: every queued reel that has no "alvaxready-<id>" release yet is made and checked, so spare reels wait ahead of time.
+1. ready: every queued reel that has no "alvaxready-<id>" release yet is made and checked, so spare reels wait ahead of time (done last in a run).
 2. load: today's am and pm slot each get the next ready reel as release alvaxfacts-<India date>-<slot>-<id>; the folder moves to done/.
    Evening = the ALVAX boutique (shop.json: one product in all its colours, desmon 28 Dec 2026), morning = the changing formats (gold.json);
    if one kind has run out, the other kind fills the slot. swap.txt ("<India date> <slot> <id>") changes a loaded reel before it is posted.
@@ -16,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path("content/alvaxreal")
 SLOTS = {"am": (11 * 60, 12 * 60 + 30), "pm": (17 * 60, 19 * 60 + 30)}  # India time, the poster's own windows
+LOOK = "-stage"  # part of the ready tag of boutique reels: change it when the shop itself changes, and all waiting ones are made again
 ASSETS = ("reel.mp4", "cover.jpg", "caption.txt")
 
 
@@ -29,6 +30,18 @@ def gh(*a, **k):
 
 def releases():
     return [r["tagName"] for r in json.loads(gh("release", "list", "-L", "200", "--json", "tagName"))]
+
+
+def ready(d):
+    return f"alvaxready-{d.name}" + (LOOK if (d / "shop.json").exists() else "")
+
+
+def new_music(d):
+    """Every reel has its own track (desmon, 28 Dec 2026: "change music everytime"): stops when another reel already uses it."""
+    track = lambda x: next((w for w in json.loads((x / "reel.json").read_text(encoding="utf-8"))["caption"].splitlines() if w.startswith("🎵")), x.name)
+    same = [x.name for x in [*(ROOT / "queue").iterdir(), *(ROOT / "done").iterdir()] if x.name != d.name and (x / "reel.json").exists() and track(x) == track(d)]
+    if same:
+        raise SystemExit(f"::error::{d.name} uses the same track as {', '.join(same)}: {track(d)}")
 
 
 def waiting():
@@ -45,13 +58,17 @@ def check(out):
 
 
 def make(d):
+    if ready(d) in releases():
+        return
+    print("making", d.name, flush=True)
+    new_music(d)
     out = Path("out") / d.name
     if json.loads((d / "reel.json").read_text(encoding="utf-8")).get("hd") or "shots" in (d / "reel.json").read_text(encoding="utf-8"):
         sh(sys.executable, "tools/real_reel/upscale.py", str(d / "reel.json"), str(out))
     shop = d / "shop.json"
     sh(sys.executable, f"tools/real_reel/{'boutique' if shop.exists() else 'gold'}.py", str(shop if shop.exists() else d / "gold.json"), str(out))
     check(out)
-    gh("release", "create", f"alvaxready-{d.name}", *[str(out / a) for a in ASSETS], "--prerelease", "--title", f"@alvax.in reel ready: {d.name}", "--notes", "Checked and waiting for its slot.")
+    gh("release", "create", ready(d), *[str(out / a) for a in ASSETS], "--prerelease", "--title", f"@alvax.in reel ready: {d.name}", "--notes", "Checked and waiting for its slot.")
 
 
 def swap():
@@ -60,11 +77,12 @@ def swap():
     if not f.exists():
         return
     day, slot, new = f.read_text().split()
+    make(ROOT / "queue" / new)
     for t in releases():
-        if t.startswith(f"alvaxfacts-{day}-{slot}-") and not t.endswith(new):
+        if t.startswith(f"alvaxfacts-{day}-{slot}-"):
             old = t.split("-", 3)[3]
             gh("release", "delete", t, "--yes", "--cleanup-tag")
-            if (ROOT / "done" / old).exists():
+            if old != new and (ROOT / "done" / old).exists():
                 sh("git", "mv", str(ROOT / "done" / old), str(ROOT / "queue"))
     if day == time.strftime("%Y%m%d", time.gmtime(time.time() + 19800)):
         load(day, slot, ROOT / "queue" / new)
@@ -80,7 +98,8 @@ def save(words):
 
 def load(day, slot, d):
     tag, tmp = f"alvaxfacts-{day}-{slot}-{d.name}", Path("load") / d.name
-    gh("release", "download", f"alvaxready-{d.name}", "-D", str(tmp))
+    make(d)
+    gh("release", "download", ready(d), "-D", str(tmp))
     gh("release", "create", tag, *[str(tmp / a) for a in ASSETS], "--prerelease", "--title", f"@alvax.in {slot} reel {day}: {d.name}", "--notes", "Posted by alvaxpress-autopost alvax-facts-post.yml")
     (ROOT / "done").mkdir(exist_ok=True)
     sh("git", "mv", str(d), str(ROOT / "done"))
@@ -88,13 +107,15 @@ def load(day, slot, d):
     return tag
 
 
-def main():
+def spares():
     tags = releases()
-    for d in [d for d in waiting() if f"alvaxready-{d.name}" not in tags][:8]:
-        print("making", d.name, flush=True)
+    for d in [d for d in waiting() if ready(d) not in tags][:8]:
         make(d)
+
+
+def main():
     if os.environ.get("LIVE") != "1":
-        return
+        return spares()
     swap()
     india = time.gmtime(time.time() + 19800)
     day, now, tags = time.strftime("%Y%m%d", india), india.tm_hour * 60 + india.tm_min, releases()
@@ -115,6 +136,7 @@ def main():
             gh("api", "-X", "POST", "repos/AlvaXpress/alvaxpress-autopost/actions/workflows/alvax-facts-post.yml/dispatches", "-f", "ref=main", "-f", f"inputs[tag]={tag}",
                env={**os.environ, "GH_TOKEN": os.environ["AUTOPOST_TOKEN"]})
             print("poster started for", tag, flush=True)
+    spares()  # after today's slots, so making spare reels never delays a post
     for kind in ("shop.json", "gold.json"):
         left = sum((d / kind).exists() for d in waiting())
         if left < 3:
