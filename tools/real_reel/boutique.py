@@ -21,7 +21,8 @@ from gold import FPS, H, SANS, W, ease, font, pop, pre, put
 
 FLOOR, TALL, BOX_W, BOX_H, LOW = 1625, 1230, 1080, 1420, 130  # where the feet stand (the middle of the round stage), height of an outfit, size of the outfit layer and its room below the feet
 YELLOW = (255, 200, 60)
-SIGN = 792, 408, 152  # middle and half width of the logo on the wall
+SIGN = 800, 392, 122  # middle and half width of the logo on the wall
+GOLD_ON_WALL = (236, 192, 132), .80  # its colour and strength
 S, SRC, OUT = {}, None, None
 
 
@@ -30,16 +31,16 @@ def shop():
     f = np.array(Image.open(gold.A / "boutique.jpg").convert("RGB").resize((W, H), Image.LANCZOS))
     keep = np.interp(np.arange(H), (1380, 1520), (0, 1))[:, None, None]  # the room behind is a little out of focus, the stage is sharp
     f = (f * keep + cv2.GaussianBlur(f, (0, 0), 2.6) * (1 - keep)).astype(np.uint8)
-    # the owner's round logo hangs on the wall as a sign, never redrawn: soft shadow, a warm halo, a little less bright than the outfit
+    # the owner's logo, small and in the wall's own gold: the same drawing without its white disc, slightly raised, lit by the wall lamp
     x, y, r = SIGN
-    gy, gx = np.mgrid[0:H, 0:W].astype(np.float32)
-    glow = np.exp(-np.clip(np.hypot(gx - x, gy - y) - r, 0, None) / 42)
-    dark = np.clip((r + 16 - np.hypot(gx - x - 7, gy - y - 13)) / 26, 0, 1)
-    f = np.clip((f + glow[..., None] * np.float32([46, 29, 12])) * (1 - .5 * dark[..., None]), 0, 255).astype(np.uint8)
-    lay = pre(logo(2 * r))
-    lay[..., :3] = (lay[..., :3] * np.float32([.93, .89, .83])).astype(lay.dtype)
-    put(f, lay, x, y)
-    return f
+    im = np.array(logo(2 * r)).astype(np.float32)
+    line = np.clip((np.abs(np.float32([254, 247, 241]) - im[..., :3]).max(-1) - 10) / 120, 0, 1) ** .8 * im[..., 3] / 255
+    lines = np.zeros((H, W), np.float32)
+    lines[y - r:y + r, x - r:x + r] = line
+    under = cv2.GaussianBlur(np.roll(lines, (3, 2), (0, 1)), (0, 0), 1.8)[..., None]
+    f = f * (1 - .45 * under)
+    k = GOLD_ON_WALL[1] * lines[..., None]
+    return np.clip(f * (1 - k) + np.float32(GOLD_ON_WALL[0]) * k, 0, 255).astype(np.uint8)
 
 
 def logo(size):
