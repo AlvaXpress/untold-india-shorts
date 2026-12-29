@@ -255,14 +255,46 @@ def rows(words):
 
 
 @functools.lru_cache(None)
-def label(words):
-    size = int(56 * min(1, 880 / font(gold.SERIF, 56).getlength(words)))  # long lines keep clear of the edges
+def label(words, size=56):
+    size = int(size * min(1, 880 / font(gold.SERIF, size).getlength(words)))  # long lines keep clear of the edges
     return gold.text(words, gold.SERIF, size, (255, 255, 255), 0, 980, True)
+
+
+def opening(t):
+    """The first four beats: every colour (or, for one colour, the close-ups) goes by on the beat under a question, so the reel starts with movement."""
+    beat, n = 60 / S["bpm"], len(S["looks"])
+    colours = "rang" in S["label"]
+    step = beat / 2 if colours and S["bpm"] < 130 else beat
+    i, steps = int(t / step + 1e-6), round(4 * beat / step)
+    k, u = (i + 1 - steps) % n, t / step - i
+    if colours or i == steps - 1:
+        f = still(k).copy()
+        put(f, gold.text(str(k + 1), gold.SERIF, 150, YELLOW, 0, 940, True), 140, 480, 1.25 - .25 * ease(u / .5))
+    else:
+        f = near(k, .3 * u)
+    q = 1 + .05 * (1 - ease(u / .8))  # every change lands with a small push
+    f = cv2.warpAffine(f, np.float32([[q, 0, W / 2 * (1 - q)], [0, q, 900 * (1 - q)]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    put(f, label(S.get("question") or ("Kaunsa rang pehnogi?" if colours else "Zoom karke dekho"), 84), W / 2, 215 if colours or i == steps - 1 else 1535)  # never across the neckline
+    return f
+
+
+@functools.lru_cache(None)
+def still(k):
+    f = shop().copy()
+    lay = outfit(k)
+    shadows(f, lay[..., 3])
+    x0, y0 = (W - BOX_W) // 2, FLOOR - (BOX_H - LOW)
+    part = f[y0:y0 + BOX_H, x0:x0 + BOX_W]
+    part[:] = cv2.add(cv2.multiply(part, cv2.merge([255 - lay[..., 3]] * 3), scale=1 / 255), lay[..., :3])
+    return f
 
 
 def draw(i):
     cv2.setNumThreads(1)
-    t, last = i / FPS, S["each"] * len(S["looks"])
+    t, last = i / FPS - S["open"], S["each"] * len(S["looks"])
+    if t < -1e-6:
+        return opening(t + S["open"]).tobytes()
+    t = max(t, 0)
     k = look_at(t)
     u, cut = t - k * S["each"], S["each"] - S.get("near", 0) * 60 / S["bpm"]
     if S.get("near") and t < last and u >= cut:
@@ -293,14 +325,15 @@ def main():
     gold.LOOK.update(text=[255, 255, 255], accent=list(YELLOW), ink=[40, 22, 6])
     gold.GOLD = YELLOW
     S["each"] = 60 / S["bpm"] * S["beats"]
+    S["open"] = 60 / S["bpm"] * 4
     for n in sorted({v["photo"] for v in S["looks"]} | {v["detail"]["photo"] for v in S["looks"] if "detail" in v}):
         edit.picture(story, {"photo": n, "crop": [0, 0, 1]}, OUT)
-    total = S["each"] * len(S["looks"]) + 3.2
+    total = S["open"] + S["each"] * len(S["looks"]) + 3.2
     if sys.argv[-1].startswith("stills="):
         for t in map(float, sys.argv[-1][7:].split(",")):
             Image.frombytes("RGB", (W, H), draw(round(t * FPS))).save(OUT / f"still_{t:05.1f}.jpg", quality=90)
         return
-    gold.write(OUT, draw, total, gold.song(SRC / S["song"], total), S["cover"])
+    gold.write(OUT, draw, total, gold.song(SRC / S["song"], total), S["cover"] + S["open"])
     (OUT / "caption.txt").write_text(story["caption"], encoding="utf-8")
 
 
