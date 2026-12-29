@@ -22,11 +22,11 @@ async def speak(text, path):
 
 allw = {}
 for i, vo, _ in S["LINES"]:
-    for k in range(6):
+    for k in range(20):
         try:
             allw[i] = asyncio.run(speak(vo, out / f"{i}.mp3")); break
         except Exception as e:
-            print("retry", type(e).__name__); time.sleep(8 * (k + 1))
+            print("retry", type(e).__name__); time.sleep(min(8 * (k + 1), 40))
     else:
         raise SystemExit("voice failed")
     print(i, len(allw[i]), len(vo.split()))
