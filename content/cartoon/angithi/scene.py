@@ -253,6 +253,7 @@ def reset(t):
         put(O[k], FAR, None, 1e-4)
     for k in ("btn_h", "ang"):
         put(O[k], FAR, None, 1)
+    put(O["ydoor"], None, (0, 0, 0))
     for s in (-1, 1):
         put(O[f"sash{s}"], None, (0, 0, 0))
     for n in ("man", "kid"):
@@ -482,7 +483,7 @@ def shot_h(t, d):
     card(0, "DHUAAN", "big", (.62, -1.1, 2.18), .27, u, 1.45)
     put(O["cross"], (1.30, -1.35, 2.24), None, .17 * max(1e-3, pop((t - w("h", 1)) / .25)))
     v = pop((t - w("h", 8)) / .3)
-    card(1, "GAS: HAAN!", "tag2", (.62, -1.1, 1.86), .27, v, 1.9)
+    card(1, "GAS: HAAN!", "tag2", (.62, -1.1, 1.86), .24, v, 1.65)
 
 
 def shot_i1(t, d):
@@ -545,7 +546,7 @@ def shot_j1(t, d):
             put(O[f"star{i}"], (Y + .35 * math.cos(a), 3.4, 2.75 + .1 * math.sin(a)), (0, t * 4, 0), .10)
     e = ease(t / d)
     cam((Y + lerp(1.6, .5, e), lerp(-4.2, -5.6, e), lerp(1.8, 1.6, e)), (Y, 1.5, lerp(1.55, 1.40, e)), 38, 0, t)
-    card(0, "BAHAR!", "big", (Y, -.9, 2.55), .42, pop((t - w("j", 6)) / .3), 2.1)
+    card(0, "BAHAR!", "big", (Y, -.9, 2.50), .32, pop((t - w("j", 6)) / .3), 1.6)
 
 
 def shot_j2(t, d):
