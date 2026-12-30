@@ -1,4 +1,4 @@
-"""The 3D boutique behind boutique.py (our own room: brown wall, ring light, bulbs, palms, shelves, the logo sign is added by boutique.py), built from code in Blender (pip install bpy): python shop_scene.py boutique.png 40 100   (picture, samples, size in percent)."""
+"""The 3D boutique behind boutique.py (our own room: brown wall, bulbs, palms, shelves, the logo sign is added by boutique.py), built from code in Blender (pip install bpy): python shop_scene.py boutique.png 40 100   (picture, samples, size in percent)."""
 import bpy,math,random,sys
 from mathutils import Vector
 random.seed(4)
@@ -41,10 +41,6 @@ plaster=mat('plaster',(.30,.165,.080),.85,0,0,1.1); dark=mat('dark',(.10,.045,.0
 ground=mat('ground',(.34,.215,.125),.30,0,0,1.3); pot=mat('pot',(.62,.52,.42),.6); brass=mat('brass',(.86,.58,.26),.30,1); glow=mat('glow',(1,.62,.27),.5,0,26); filament=mat('filament',(1,.55,.18),.5,0,60); cord=mat('cord',(.02,.012,.008),.6)
 glass=mat('glass',(1,.80,.52),.05); g=glass.node_tree.nodes['Principled BSDF']; g.inputs['Transmission Weight'].default_value=1; g.inputs['IOR'].default_value=1.12
 box(-4,4,0,.1,0,4,plaster); box(-6,6,-10,.1,-.05,0,ground); box(-4,4,-.02,0,0,.10,mat('skirt',(.22,.12,.06),.6),.004)
-# ring light on the wall
-RX,RZ,RR=-.44,1.56,.50
-ring=[(RX+RR*math.cos(a),-.05,RZ+RR*math.sin(a)) for a in [math.pi*2*i/160 for i in range(160)]]
-tube(ring,.013,glow,True); tube([(x,-.03,z) for x,_,z in ring],.019,brass,True)
 # upright wooden slats
 for i in range(3): box(.765+i*.032,.781+i*.032,-.028,0,.10,4,mat('slat',(.20,.105,.050),.5),.003)
 # shelves with folded fabric on the right edge
@@ -86,6 +82,7 @@ bpy.ops.mesh.primitive_cylinder_add(vertices=180,radius=.585,depth=.026,location
 def area(loc,rot,e,sx,sy,c=(1,.84,.66),spec=False):
     l=bpy.data.lights.new('a','AREA'); l.energy=e; l.size=sx; l.size_y=sy; l.shape='RECTANGLE'; l.color=c; o=bpy.data.objects.new('a',l); o.location=loc; o.rotation_euler=rot; o.visible_glossy=spec; C.objects.link(o)
 area((.49,-.75,2.75),(math.radians(28),0,0),5,.5,.3,(1,.74,.44))   # small spot light where boutique.py hangs the logo sign
+area((-.15,-1.0,3.0),(math.radians(38),0,0),16,1.4,.3,(1,.72,.42))    # warm wash down the plain wall behind the outfit
 area((0,-2.6,3.3),(math.radians(12),0,0),34,1.6,1.2)                 # light over the outfit
 area((-1.0,-4.2,2.4),(math.radians(62),0,math.radians(-18)),20,1.6,1.6)  # soft light from the front
 # camera

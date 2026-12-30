@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path("content/alvaxreal")
 SLOTS = {"am": (11 * 60, 12 * 60 + 30), "pm": (17 * 60, 19 * 60 + 30)}  # India time, the poster's own windows
-LOOK = "-open"  # part of the ready tag of boutique reels: change it when the shop itself changes, and all waiting ones are made again
+LOOK = "-plain"  # part of the ready tag of boutique reels: change it when the shop itself changes, and all waiting ones are made again
 ASSETS = ("reel.mp4", "cover.jpg", "caption.txt")
 
 
@@ -72,22 +72,23 @@ def make(d):
 
 
 def swap():
-    """Puts another queued reel into a slot that is already loaded; the reel that was there goes back to the queue."""
+    """Puts another queued reel, or a new version of the same one, into slots that are already loaded; a reel that was replaced goes back to the queue. One slot per line."""
     f = ROOT / "swap.txt"
     if not f.exists():
         return
-    day, slot, new = f.read_text().split()
-    make(ROOT / "queue" / new)
-    for t in releases():
-        if t.startswith(f"alvaxfacts-{day}-{slot}-"):
-            old = t.split("-", 3)[3]
-            gh("release", "delete", t, "--yes", "--cleanup-tag")
-            if old != new and (ROOT / "done" / old).exists():
-                sh("git", "mv", str(ROOT / "done" / old), str(ROOT / "queue"))
-    if day == time.strftime("%Y%m%d", time.gmtime(time.time() + 19800)):
-        load(day, slot, ROOT / "queue" / new)
+    lines = [x.split() for x in f.read_text().splitlines() if x.strip()]
+    for day, slot, new in lines:
+        make(ROOT / "queue" / new)
+        for t in releases():
+            if t.startswith(f"alvaxfacts-{day}-{slot}-"):
+                old = t.split("-", 3)[3]
+                gh("release", "delete", t, "--yes", "--cleanup-tag")
+                if old != new and (ROOT / "done" / old).exists():
+                    sh("git", "mv", str(ROOT / "done" / old), str(ROOT / "queue"))
+        if day == time.strftime("%Y%m%d", time.gmtime(time.time() + 19800)):
+            load(day, slot, ROOT / "queue" / new)
     sh("git", "rm", "-q", str(f))
-    save(f"@alvax.in {slot} reel {day} is now {new}")
+    save("@alvax.in reels changed: " + ", ".join(" ".join(x) for x in lines))
 
 
 def save(words):
