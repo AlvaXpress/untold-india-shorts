@@ -1,0 +1,62 @@
+{
+ "bpm": 120,
+ "beats": 8,
+ "near": 3,
+ "close": [
+  [
+   0.5,
+   0.45,
+   0.42
+  ],
+  [
+   0.5,
+   0.62,
+   0.48
+  ],
+  [
+   0.46,
+   0.52,
+   0.4
+  ]
+ ],
+ "song": "bgm.mp3",
+ "cover": 2.0,
+ "label": "Ek gown, 7 rang. Number likho",
+ "looks": [
+  {
+   "photo": 0,
+   "word": "Gown",
+   "colour": "Teal"
+  },
+  {
+   "photo": 1,
+   "word": "Gown",
+   "colour": "Orange"
+  },
+  {
+   "photo": 2,
+   "word": "Gown",
+   "colour": "Purple"
+  },
+  {
+   "photo": 3,
+   "word": "Gown",
+   "colour": "Yellow"
+  },
+  {
+   "photo": 4,
+   "word": "Gown",
+   "colour": "Black"
+  },
+  {
+   "photo": 5,
+   "word": "Gown",
+   "colour": "Navy blue"
+  },
+  {
+   "photo": 6,
+   "word": "Gown",
+   "colour": "Mustard"
+  }
+ ]
+}

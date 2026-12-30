@@ -1,0 +1,67 @@
+{
+ "bpm": 128,
+ "beats": 8,
+ "near": 3,
+ "close": [
+  [
+   0.5,
+   0.45,
+   0.42
+  ],
+  [
+   0.5,
+   0.62,
+   0.48
+  ],
+  [
+   0.46,
+   0.52,
+   0.4
+  ]
+ ],
+ "song": "bgm.mp3",
+ "cover": 2.0,
+ "label": "Ek set, 8 rang. Number likho",
+ "looks": [
+  {
+   "photo": 0,
+   "word": "Set",
+   "colour": "Royal blue"
+  },
+  {
+   "photo": 1,
+   "word": "Set",
+   "colour": "Red"
+  },
+  {
+   "photo": 2,
+   "word": "Set",
+   "colour": "Lime"
+  },
+  {
+   "photo": 3,
+   "word": "Set",
+   "colour": "Lavender"
+  },
+  {
+   "photo": 4,
+   "word": "Set",
+   "colour": "Black"
+  },
+  {
+   "photo": 5,
+   "word": "Set",
+   "colour": "Rani pink"
+  },
+  {
+   "photo": 6,
+   "word": "Set",
+   "colour": "Powder blue"
+  },
+  {
+   "photo": 7,
+   "word": "Set",
+   "colour": "Bottle green"
+  }
+ ]
+}

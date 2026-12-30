@@ -1,0 +1,57 @@
+{
+ "bpm": 102,
+ "beats": 8,
+ "near": 3,
+ "close": [
+  [
+   0.5,
+   0.45,
+   0.42
+  ],
+  [
+   0.5,
+   0.62,
+   0.48
+  ],
+  [
+   0.46,
+   0.52,
+   0.4
+  ]
+ ],
+ "song": "bgm.mp3",
+ "cover": 2.0,
+ "label": "Ek kurta set, 6 rang. Number likho",
+ "looks": [
+  {
+   "photo": 0,
+   "word": "Kurta set",
+   "colour": "Blue"
+  },
+  {
+   "photo": 1,
+   "word": "Kurta set",
+   "colour": "Yellow"
+  },
+  {
+   "photo": 2,
+   "word": "Kurta set",
+   "colour": "Wine"
+  },
+  {
+   "photo": 3,
+   "word": "Kurta set",
+   "colour": "Red"
+  },
+  {
+   "photo": 4,
+   "word": "Kurta set",
+   "colour": "Olive"
+  },
+  {
+   "photo": 5,
+   "word": "Kurta set",
+   "colour": "Brown maroon"
+  }
+ ]
+}
