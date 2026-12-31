@@ -143,6 +143,10 @@ def sfx(name, d=None):
     if name == "sizzle":
         t = tt(d); x = rng.normal(size=len(t)); x = x - lp(x, 4)
         return x * (.5 + .5 * lp(np.abs(rng.normal(size=len(t))), 900) * 1.6) * np.clip(np.minimum(t / .3, (d - t) / .3), 0, 1) * .28
+    if name == "zap":
+        t = tt(d or .5); x = np.sign(np.sin(2 * np.pi * 100 * t)) * .35 + np.sign(np.sin(2 * np.pi * 237 * t + 3 * np.sin(2 * np.pi * 31 * t))) * .25 + rng.normal(size=len(t)) * .3
+        g = lp(np.abs(rng.normal(size=len(t))), 700) * 1.25
+        return lp(x, 3) * g ** 3 * np.clip(np.minimum(t / .01, (t[-1] - t) / .05), 0, 1) * .75
     if name == "splash":
         t = tt(1.5); x = rng.normal(size=len(t)); a = lp(x, 5) - lp(x, 90)
         return a * (np.exp(-t * 5) * 1.6 + .5 * np.exp(-t * 1.9) * np.clip(t / .2, 0, 1)) * 1.5 + np.sin(2 * np.pi * np.cumsum(60 + 130 * np.exp(-t * 14)) / SR) * np.exp(-t * 9)
