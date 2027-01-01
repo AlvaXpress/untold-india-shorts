@@ -161,3 +161,83 @@ def shell(name, r, a, b, m, parent=None):
     me.loops.foreach_get("vertex_index", idx)
     uv.data.foreach_set("uv", np.stack([P_.ravel()[idx] / (2 * np.pi), 1 - T_.ravel()[idx] / np.pi], 1).astype(np.float32).ravel())
     return add(name, me, m, parent)
+
+
+# ------------------------------------------------------------------ helpers used by most stories
+FAR = (0, 500, -500)
+
+
+def person(shirt, pant, big=1.12):
+    """Another original grown-up from the same kit, no glasses or moustache."""
+    k = child()
+    a, b = mat("p" + shirt, shirt, .75, sheen=.3, bump=(26, .28, .012)), mat("p" + pant, pant, .8, sheen=.3)
+    for o in k.root.children_recursive:
+        if o.type == "MESH" and o.data.materials:
+            nm = o.data.materials[0].name
+            if nm in ("kshirt", "kpant"):
+                o.data.materials[0] = a if nm == "kshirt" else b
+    k.mats = {**k.mats, "shirt": a, "pant": b}
+    k.head.scale = (big,) * 3
+    return k
+
+
+def who(n, p, loc, rot=0., k=None):
+    O[n].pose(p)
+    put(O[n].root, loc, rot if isinstance(rot, Quaternion) else ((0, 0, rot) if np.isscalar(rot) else rot), k or (.95 if n == "man" else .92))
+
+
+def world(n, v):
+    """Point of somebody's own frame in the scene."""
+    r = O[n].root
+    return r.location + r.rotation_quaternion @ (Vector(v) * r.scale[0])
+
+
+def local(p, loc, yaw, k=.95):
+    """Scene point as seen by somebody standing at loc."""
+    return tuple(Euler((0, 0, -yaw)).to_quaternion() @ (Vector(p) - Vector(loc)) / k)
+
+
+def signs(crosses=2, ticks=2):
+    """card0..2, cross0.., tick0.., phone. Hide them with hide_signs()."""
+    navy, r, wh, g = mat("navy", "#111C44", .5, coat=.3), mat("ared", RED), mat("twhite", "#FFFFFF", .4, emit=.5), mat("tickg", "#2FD65B", .35, emit=.4, coat=.3)
+    for i in range(3):
+        O[f"card{i}"] = box("card", (1, .1, .30), (0, 0, 0), navy, None, .05, True)
+    for n in range(crosses):
+        x = O[f"cross{n}"] = empty("cross")
+        for m, k, y in ((wh, 1.0, .06), (r, .82, 0)):
+            for s in (-1, 1):
+                b = box("cr", (1.9 * (k + .06), .10, .42 * k), (0, y, 0), m, x, .06)
+                b.rotation_quaternion = Euler((0, s * math.pi / 4, 0)).to_quaternion()
+    for n in range(ticks):
+        c = O[f"tick{n}"] = empty("tick")
+        for m, k, y in ((wh, .13, .06), (g, 0, 0)):
+            for (x, z), L_, a in (((-.36, -.16), .72, math.pi / 4), ((.20, .10), 1.45, -math.pi / 4 - .12)):
+                b = box("tk", (L_ + k, .10, .26 + k), (x, y, z), m, c, .05)
+                b.rotation_quaternion = Euler((0, a, 0)).to_quaternion()
+    p = O["phone"] = empty("phone")
+    box("ph", (.085, .016, .17), (0, 0, 0), mat("dark", "#22252B", .4), p, .012)
+    box("phs", (.075, .004, .15), (0, -.009, 0), mat("screen", "#7FE0FF", .2, emit=1.2), p, .004)
+
+
+def hide_signs():
+    for k in O:
+        if k[:-1] in ("card", "cross", "tick") or k == "phone":
+            put(O[k], FAR, (0, 0, 0), 1e-4)
+
+
+def card(i, txt, s, loc, size=.42, a=1., wide=None, rot=(0, 0, 0)):
+    """Navy board with text; s = which text object (big, sub, tag, tag2)."""
+    say(s, txt)
+    w_ = wide or (.62 * len(txt) + .7) * size
+    put(O[f"card{i}"], loc, rot, (max(w_ * a, 1e-4), 1, max(size * 4.1 * a, 1e-4)))
+    put(O[s + "_h"], Vector(loc) + Vector((0, -.10, -.10 * size)), rot, max(size * a, 1e-4))
+
+
+def phone_pose(t, **k):
+    return P(STAND, **{**dict(hr=(.255, -.10, 1.20), hrd=(-.15, 0, 1), hrn=(-1, 0, 0), sr="fist", er=(1, .1, -.5), hl=(-.36, -.30, 1.05), hld=(-.3, -.7, .5), hln=(0, -.4, 1), sl="open",
+                              mo=.25 + .25 * abs(math.sin(t * 12)), brow=.9, anger=-.5, mw=.05, head=(.08, -.10, -.15), look=(-.3, -.4), blink=blinkt(t, .9)), **k})
+
+
+def hold_phone(n="man"):
+    r = O[n].root
+    put(O["phone"], r.location + r.rotation_quaternion @ (Vector((.234, -.105, 1.30)) * r.scale[0]), r.rotation_quaternion @ Euler((0, .1, math.pi / 2)).to_quaternion(), 1.25)
