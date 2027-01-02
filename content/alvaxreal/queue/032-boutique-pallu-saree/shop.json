@@ -1,0 +1,57 @@
+{
+ "bpm": 85,
+ "beats": 8,
+ "near": 4,
+ "close": [
+  [
+   0.5,
+   0.45,
+   0.42
+  ],
+  [
+   0.5,
+   0.62,
+   0.48
+  ],
+  [
+   0.46,
+   0.52,
+   0.4
+  ]
+ ],
+ "song": "bgm.mp3",
+ "cover": 2.0,
+ "label": "Ek saree, 6 rang. Number likho",
+ "looks": [
+  {
+   "photo": 0,
+   "word": "Saree",
+   "colour": "Pink"
+  },
+  {
+   "photo": 1,
+   "word": "Saree",
+   "colour": "Peach"
+  },
+  {
+   "photo": 2,
+   "word": "Saree",
+   "colour": "Yellow"
+  },
+  {
+   "photo": 3,
+   "word": "Saree",
+   "colour": "Sky blue"
+  },
+  {
+   "photo": 4,
+   "word": "Saree",
+   "colour": "Off white"
+  },
+  {
+   "photo": 5,
+   "word": "Saree",
+   "colour": "Pista green"
+  }
+ ]
+}

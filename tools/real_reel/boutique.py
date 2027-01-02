@@ -218,14 +218,20 @@ def letter(ch, size, fill):
     return gold.text(ch, gold.ITALIC, size, fill, 0, 940, True)
 
 
+def number(k):
+    """The number viewers comment. "n" in a look keeps the same number for a second photo of the same colour."""
+    return str(S["looks"][k].get("n", k + 1))
+
+
 def word(f, k, u, close):
     """Small serif words beside the outfit, never on it: the letters fly in and settle on the left, number above, colour below. In a close-up one line at the bottom."""
     v, size = S["looks"][k], 78
+    up = v.get("up", 0)  # lifts the words where a sleeve reaches them
     if close:
         put(f, gold.text(v["colour"], gold.ITALIC, 84, (255, 255, 255), 0, 980, True), W / 2, 1535, 1, 0, 1)
         return
     out = 1 - ease((u - S["each"] + .16) / .16)
-    put(f, gold.text(str(k + 1), gold.SERIF, 150, YELLOW, 0, 940, True), 140, 480, .7 + .3 * pop(u / .3), 0, out)
+    put(f, gold.text(number(k), gold.SERIF, 150, YELLOW, 0, 940, True), 140, 480 - up, .7 + .3 * pop(u / .3), 0, out)
     w, fnt = v["word"], font(gold.ITALIC, size)
     size = round(size * min(1, 255 / fnt.getlength(w)))
     fnt = font(gold.ITALIC, size)
@@ -235,11 +241,11 @@ def word(f, k, u, close):
         a, r, spin, big = rng.random() * 6.28, 420 + 320 * rng.random(), rng.uniform(-220, 220), rng.uniform(.9, 1.5)
         e = ease((u - .06 - .04 * i) / .55)
         go = 1 - e
-        put(f, letter(ch, size, YELLOW if rng.random() < .4 * (go > .02) else (255, 255, 255)), x + adv / 2 + np.cos(a) * r * go, 612 + np.sin(a) * r * go, 1 + (big - 1) * go, spin * go, out * ease((u - .04) / .12))
+        put(f, letter(ch, size, YELLOW if rng.random() < .4 * (go > .02) else (255, 255, 255)), x + adv / 2 + np.cos(a) * r * go, 612 - up + np.sin(a) * r * go, 1 + (big - 1) * go, spin * go, out * ease((u - .04) / .12))
         x += adv
     for i, row in enumerate(rows(v["colour"])):
         im = gold.text(row, SANS, 34, YELLOW, 1, 940, True)
-        put(f, im, 88 + font(SANS, 34).getlength(row) / 2 + len(row) / 2, 688 + 44 * i, 1, 0, ease((u - .5) / .2) * out)
+        put(f, im, 88 + font(SANS, 34).getlength(row) / 2 + len(row) / 2, 688 - up + 44 * i, 1, 0, ease((u - .5) / .2) * out)
 
 
 @functools.lru_cache(None)
@@ -269,7 +275,7 @@ def opening(t):
     k, u = (i + 1 - steps) % n, t / step - i
     if colours or i == steps - 1:
         f = still(k).copy()
-        put(f, gold.text(str(k + 1), gold.SERIF, 150, YELLOW, 0, 940, True), 140, 480, 1.25 - .25 * ease(u / .5))
+        put(f, gold.text(number(k), gold.SERIF, 150, YELLOW, 0, 940, True), 140, 480, 1.25 - .25 * ease(u / .5))
     else:
         f = near(k, .3 * u)
     q = 1 + .05 * (1 - ease(u / .8))  # every change lands with a small push

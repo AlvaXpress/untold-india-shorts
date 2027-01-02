@@ -1,0 +1,57 @@
+{
+ "bpm": 112,
+ "beats": 8,
+ "near": 3,
+ "close": [
+  [
+   0.5,
+   0.45,
+   0.42
+  ],
+  [
+   0.5,
+   0.62,
+   0.48
+  ],
+  [
+   0.46,
+   0.52,
+   0.4
+  ]
+ ],
+ "song": "bgm.mp3",
+ "cover": 2.0,
+ "label": "Ek anarkali, 6 rang. Number likho",
+ "looks": [
+  {
+   "photo": 0,
+   "word": "Anarkali",
+   "colour": "Rani pink"
+  },
+  {
+   "photo": 1,
+   "word": "Anarkali",
+   "colour": "Lime green"
+  },
+  {
+   "photo": 2,
+   "word": "Anarkali",
+   "colour": "Red"
+  },
+  {
+   "photo": 3,
+   "word": "Anarkali",
+   "colour": "Lavender"
+  },
+  {
+   "photo": 4,
+   "word": "Anarkali",
+   "colour": "Dark olive"
+  },
+  {
+   "photo": 5,
+   "word": "Anarkali",
+   "colour": "Grey"
+  }
+ ]
+}

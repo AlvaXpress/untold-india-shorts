@@ -1,0 +1,75 @@
+{
+ "bpm": 130,
+ "beats": 8,
+ "near": 3,
+ "close": [
+  [
+   0.5,
+   0.45,
+   0.42
+  ],
+  [
+   0.5,
+   0.62,
+   0.48
+  ],
+  [
+   0.46,
+   0.52,
+   0.4
+  ]
+ ],
+ "song": "bgm.mp3",
+ "cover": 2.0,
+ "label": "Ek lehenga, 4 rang. Number likho",
+ "looks": [
+  {
+   "photo": 0,
+   "word": "Lehenga",
+   "colour": "Teal blue",
+   "up": 90
+  },
+  {
+   "photo": 1,
+   "word": "Lehenga",
+   "colour": "Mustard yellow",
+   "up": 90
+  },
+  {
+   "photo": 2,
+   "word": "Lehenga",
+   "colour": "Olive green",
+   "up": 90
+  },
+  {
+   "photo": 3,
+   "word": "Lehenga",
+   "colour": "Rust orange",
+   "up": 90
+  },
+  {
+   "photo": 4,
+   "word": "Lehenga",
+   "colour": "Teal blue",
+   "n": 1
+  },
+  {
+   "photo": 5,
+   "word": "Lehenga",
+   "colour": "Mustard yellow",
+   "n": 2
+  },
+  {
+   "photo": 6,
+   "word": "Lehenga",
+   "colour": "Olive green",
+   "n": 3
+  },
+  {
+   "photo": 7,
+   "word": "Lehenga",
+   "colour": "Rust orange",
+   "n": 4
+  }
+ ]
+}
