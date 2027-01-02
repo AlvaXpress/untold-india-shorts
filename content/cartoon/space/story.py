@@ -1,7 +1,7 @@
 """What happens without a spacesuit in space. vo and cap have the same word count on each line.
 Facts: 10 to 15 seconds until you faint, never hold your breath, the body swells but the skin holds, saliva and tears boil, no instant freezing because a vacuum
 does not carry heat away (Live Science and Space.com with ESA's experts); about 90 seconds to a couple of minutes to be brought back, a technician in a vacuum
-chamber in 1965 recovered (Scientific American). Sound needs air or another material to travel (NASA)."""
+chamber in 1965 recovered (Scientific American). Sound needs air or another material to travel (Smithsonian, How Things Fly)."""
 VOICE, RATE = "hi-IN-MadhurNeural", "+14%"
 LINES = [
     ("a", "अगर आप बिना स्पेससूट के, अंतरिक्ष में चले जाएँ, तो क्या होगा?", "Agar aap bina SPACESUIT ke, ANTARIKSH mein chale jayein, to kya hoga?"),

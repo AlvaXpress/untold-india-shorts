@@ -169,6 +169,8 @@ def torus(name, R, r, loc, m, parent=None, anim=False, axis="y"):
     A, B = np.meshgrid(a, b, indexing="ij")
     v = np.stack([(R + r * np.cos(B)) * np.cos(A), r * np.sin(B), (R + r * np.cos(B)) * np.sin(A)], 2).reshape(-1, 3)
     f = [(i * 12 + j, i * 12 + (j + 1) % 12, ((i + 1) % 48) * 12 + (j + 1) % 12, ((i + 1) % 48) * 12 + j) for i in range(48) for j in range(12)]
+    if axis == "x":
+        v = v[:, [1, 0, 2]] * [1, -1, 1]
     if axis == "z":
         v = v[:, [0, 2, 1]]
     o = add(name, mesh(name, v, f), m, parent, anim)
